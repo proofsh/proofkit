@@ -1,5 +1,12 @@
 # @proofkit/typegen
 
+## 1.1.8
+
+### Patch Changes
+
+- Updated dependencies [d1d765f]
+  - @proofkit/fmdapi@5.2.2
+
 ## 1.1.7
 
 ### Patch Changes

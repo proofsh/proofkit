@@ -9,7 +9,7 @@ description: >
 metadata:
   type: core
   library: proofkit
-  library_version: "5.2.1"
+  library_version: "5.2.2"
 requires:
   - typegen-fmdapi
 sources:
