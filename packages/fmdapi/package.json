@@ -72,12 +72,20 @@
     "@tanstack/intent": "^0.0.19",
     "@types/fs-extra": "^11.0.4",
     "@types/node": "^22.19.5",
-    "@upstash/redis": "^1.36.1",
+    "@upstash/redis": "^1.41.1",
     "knip": "^5.80.2",
     "publint": "^0.3.16",
     "ts-toolbelt": "^9.6.0",
     "typescript": "^5.9.3",
     "vitest": "^4.0.17"
+  },
+  "peerDependencies": {
+    "@upstash/redis": "^1.41.1"
+  },
+  "peerDependenciesMeta": {
+    "@upstash/redis": {
+      "optional": true
+    }
   },
   "engines": {
     "node": "^22.0.0 || ^24.0.0 || ^26.0.0"
