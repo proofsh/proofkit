@@ -30,7 +30,7 @@ $HOME/Library/Application Support/ADK/agent-plugin/skills/filemaker-standards/SK
 $HOME/Library/Application Support/ADK/agent-plugin/skills/filemaker-help/SKILL.md
 ```
 
-If these installed instructions are missing or unreadable, you can't proceed with the migration. Ask the user to install ADK, then stop. Don't inventory missing paths, troubleshoot the installation, or substitute instructions from a cached Codex plugin, an older ADT install under `Application Support/ADT`, another checkout, or memory.
+If these installed instructions are missing or unreadable, you can't proceed with the migration. Ask the user to install ADK, pointing them to https://www.claris.com/filemaker/agentic-development/ for access, then stop. Don't inventory missing paths, troubleshoot the installation, or substitute instructions from a cached Codex plugin, an older ADT install under `Application Support/ADT`, another checkout, or memory.
 
 Follow the references those skills require. Resolve the active FileMaker standards before editing scripts.
 

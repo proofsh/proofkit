@@ -6,7 +6,7 @@ description: Use a coding agent to migrate a ProofKit Web Viewer project and its
 
 import { Callout } from "fumadocs-ui/components/callout";
 
-This migration moves a ProofKit Web Viewer project and its connected FileMaker file to the Agentic Development Kit from Claris (ADK). A coding agent performs the migration by following a detailed set of instructions.
+This migration moves a ProofKit Web Viewer project and its connected FileMaker file to the [Agentic Development Kit from Claris](https://www.claris.com/filemaker/agentic-development/) (ADK). A coding agent performs the migration by following a detailed set of instructions.
 
 <Callout type="warn" title="Migrate a copy first">
   Don't run this migration directly on a production system. Use a development or
@@ -33,7 +33,7 @@ After the migration, the project and FileMaker file will no longer be compatible
 
 ## Before you start
 
-- Install ADK 0.18 or later on the Mac where you will run the migration. If an older release is installed, update it with `adk upgrade` or the ADK installer.
+- Install ADK 0.18 or later on the Mac where you will run the migration. To get access to ADK, see Claris's [agentic development page](https://www.claris.com/filemaker/agentic-development/). If an older release is installed, update it with `adk upgrade` or the ADK installer.
 - Open a development or backup copy of your FileMaker file in FileMaker Pro 26.1 or later.
 - Turn on Agent Access in FileMaker Pro: **Tools → Agentic Development Kit → Manage Agent Access**, set the connection port to **19080**, then turn on the **Agent Access** switch. If there is no **Tools** menu, enable **Use advanced tools** in FileMaker Pro's settings and restart FileMaker Pro.
 - Open your coding agent in the root of the ProofKit project's Git repository.
