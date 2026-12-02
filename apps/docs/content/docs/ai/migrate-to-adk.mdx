@@ -8,14 +8,20 @@ import { Callout } from "fumadocs-ui/components/callout";
 
 This migration moves a ProofKit Web Viewer project and its connected FileMaker file to the [Agentic Development Kit from Claris](https://www.claris.com/filemaker/agentic-development/) (ADK). A coding agent performs the migration by following a detailed set of instructions.
 
+<Callout type="error" title="Requires FileMaker Pro 26.1.1 or later for every user">
+  Don't run this migration if anyone who uses your solution still runs a version
+  of FileMaker older than 26.1.1. ADK Web Viewer apps call FileMaker scripts with
+  `PerformScriptAsync`, which older versions don't have. After the migration, the
+  Web Viewer app breaks for those users because its FileMaker script calls fail.
+
+  This applies to every machine that opens the migrated app, not just yours.
+  Upgrade all users to FileMaker Pro 26.1.1 or later before you migrate.
+</Callout>
+
 <Callout type="warn" title="Migrate a copy first">
   Don't run this migration directly on a production system. Use a development or
   backup copy of the FileMaker file, and make sure you can restore both the file
   and the web project before you begin.
-
-  ADK was previously called the Agentic Development Toolkit (ADT). If you started
-  this migration with an ADT build, install the current ADK release and start
-  again from a restored copy.
 </Callout>
 
 ## What the migration changes
@@ -23,18 +29,11 @@ This migration moves a ProofKit Web Viewer project and its connected FileMaker f
 The agent will edit your existing FileMaker scripts in place, update the web project for ADK, and replace its ProofKit integration. It does not create a second set of FileMaker scripts for you to switch between.
 
 After the migration, the project and FileMaker file will no longer be compatible with ProofKit. Once you have verified the ADK version, the agent will guide you through removing ProofKit deployment data and uninstalling the ProofKit add-on from the FileMaker file. Restoring the ProofKit version requires restoring your backups.
-
-<Callout type="info" title="FileMaker Pro 26.1 or later for your users">
-  ADK Web Viewer apps call FileMaker scripts with `PerformScriptAsync`, which
-  first appears in FileMaker Pro 26.1. Every machine that opens the migrated app
-  needs FileMaker Pro 26.1 or later, not just the developer's. Don't migrate a
-  solution that users still open in older versions.
-</Callout>
-
 ## Before you start
 
 - Install ADK 0.18 or later on the Mac where you will run the migration. To get access to ADK, see Claris's [agentic development page](https://www.claris.com/filemaker/agentic-development/). If an older release is installed, update it with `adk upgrade` or the ADK installer.
-- Open a development or backup copy of your FileMaker file in FileMaker Pro 26.1 or later.
+- Confirm that everyone who uses the solution runs FileMaker Pro 26.1.1 or later. If anyone doesn't, stop here.
+- Open a development or backup copy of your FileMaker file in FileMaker Pro 26.1.1 or later.
 - Turn on Agent Access in FileMaker Pro: **Tools → Agentic Development Kit → Manage Agent Access**, set the connection port to **19080**, then turn on the **Agent Access** switch. If there is no **Tools** menu, enable **Use advanced tools** in FileMaker Pro's settings and restart FileMaker Pro.
 - Open your coding agent in the root of the ProofKit project's Git repository.
 - Make sure you have current, restorable backups of both the repository and the FileMaker file.

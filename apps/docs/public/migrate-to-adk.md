@@ -30,7 +30,7 @@ $HOME/Library/Application Support/ADK/agent-plugin/skills/filemaker-standards/SK
 $HOME/Library/Application Support/ADK/agent-plugin/skills/filemaker-help/SKILL.md
 ```
 
-If these installed instructions are missing or unreadable, you can't proceed with the migration. Ask the user to install ADK, pointing them to https://www.claris.com/filemaker/agentic-development/ for access, then stop. Don't inventory missing paths, troubleshoot the installation, or substitute instructions from a cached Codex plugin, an older ADT install under `Application Support/ADT`, another checkout, or memory.
+If these installed instructions are missing or unreadable, you can't proceed with the migration. Ask the user to install ADK, pointing them to https://www.claris.com/filemaker/agentic-development/ for access, then stop. Don't inventory missing paths, troubleshoot the installation, or substitute instructions from a cached Codex plugin, another checkout, or memory.
 
 Follow the references those skills require. Resolve the active FileMaker standards before editing scripts.
 
@@ -64,12 +64,12 @@ Redeclare `ADK_BIN` in every new shell process that uses it. Don't add ADK to th
 - After the user verifies the migrated app, inspect and remove its confirmed ProofKit deployment data from FileMaker persistent data with `filemaker`, then have the user uninstall the ProofKit add-on from the FileMaker file.
 - Use `filemaker update:script` step edits addressed by `uuid`, with a current `token` and `expect` checks. Never replace an existing script's whole `body`.
 - `filemaker` writes scripts but never runs them. Run a script with `adk script run`, which performs it in the file FileMaker Pro has open over Agent Access and prints its `Exit Script` result.
-- Agent Access must be on in FileMaker Pro 26.1 or later (**Tools → Agentic Development Kit → Manage Agent Access**, port 19080). `adk init`, `adk connect`, `adk script run`, `adk typegen`, and the dev server's `fmBridge()` all depend on it. If ADK reports nothing open, tell the user "Agent Access doesn't appear to be enabled in FileMaker Pro" and ask them to turn it on.
+- Agent Access must be on in FileMaker Pro 26.1.1 or later (**Tools → Agentic Development Kit → Manage Agent Access**, port 19080). `adk init`, `adk connect`, `adk script run`, `adk typegen`, and the dev server's `fmBridge()` all depend on it. If ADK reports nothing open, tell the user "Agent Access doesn't appear to be enabled in FileMaker Pro" and ask them to turn it on.
 - For every protected-file `filemaker` run, reuse the exact `target` and `username` stored in `adk.json` with `--keychain --prompt`. When the file's entry records `credentialsFrom`, use that file's username and also pass `--credentials-from=<that file's target>`. The prompt is fallback only; repeated password windows are a connection or Keychain problem to resolve before continuing.
 - Dry-run every FileMaker write batch, require `"errors":0`, apply it, require `"rolledBack":false`, and verify from a fresh `filemaker` process.
 - Clean up every dev server or watcher started during the migration.
 
-Stop only when the target changes, the backup isn't confirmed, credentials or a FileMaker lock require human action, a tool reports an unknown write outcome, a required operation is unsupported, or the migration has reached the required final user-verification and add-on-uninstall checkpoint. A failed check inside the approved migration scope is work to fix, not a reason to ask permission again.
+Stop only when the target changes, the backup isn't confirmed, the user can't confirm that every user runs FileMaker Pro 26.1.1 or later, credentials or a FileMaker lock require human action, a tool reports an unknown write outcome, a required operation is unsupported, or the migration has reached the required final user-verification and add-on-uninstall checkpoint. A failed check inside the approved migration scope is work to fix, not a reason to ask permission again.
 
 ## 1. Inspect the repository and choose the source mode
 
@@ -155,7 +155,7 @@ Initialize ADK at the monorepo root. ADK will create the destination separately 
 
 ## 2. Initialize ADK, discover the file, and establish credentials
 
-Initialize ADK at the repository root as soon as the source mode is prepared. Let `adk init` perform FileMaker discovery and connect the first file automatically when exactly one file is open. `adk init` never prompts, and a connect failure doesn't fail it. If `adk.json` already exists, validate that it belongs to this migration instead of recreating it. If the repository still has an `adt.json` from an earlier ADT migration attempt, stop and ask the user whether to continue that project or start over; don't merge the two.
+Initialize ADK at the repository root as soon as the source mode is prepared. Let `adk init` perform FileMaker discovery and connect the first file automatically when exactly one file is open. `adk init` never prompts, and a connect failure doesn't fail it. If `adk.json` already exists, validate that it belongs to this migration instead of recreating it.
 
 ```sh
 ADK_BIN="$HOME/Library/Application Support/ADK/bin/adk"
@@ -247,9 +247,9 @@ The inventory is complete only when it includes the script and persistent-data r
 
 After the authenticated read-only inventory, ask one combined question:
 
-> I found `<count>` application-owned FileMaker scripts to update in place, these write or external-side-effect flows to test: `<list with safe test inputs and cleanup>`, and these possible ProofKit deployment entries in persistent data: `<exact instance and key pairs, or none>`. Before I continue, confirm that `<FileMaker target>` has a current restorable backup or is a disposable copy, and authorize me to complete the migration end-to-end, including provisioning the ADK web viewer app, editing those existing scripts, exercising the listed flows, and deleting only confirmed ProofKit deployment entries after you verify the migrated app. At the end, I will ask you to verify the app and uninstall the ProofKit add-on; otherwise I will continue without asking for routine migration approvals.
+> I found `<count>` application-owned FileMaker scripts to update in place, these write or external-side-effect flows to test: `<list with safe test inputs and cleanup>`, and these possible ProofKit deployment entries in persistent data: `<exact instance and key pairs, or none>`. Before I continue, confirm that everyone who opens this solution runs FileMaker Pro 26.1.1 or later (the migrated Web Viewer app breaks on older versions), confirm that `<FileMaker target>` has a current restorable backup or is a disposable copy, and authorize me to complete the migration end-to-end, including provisioning the ADK web viewer app, editing those existing scripts, exercising the listed flows, and deleting only confirmed ProofKit deployment entries after you verify the migrated app. At the end, I will ask you to verify the app and uninstall the ProofKit add-on; otherwise I will continue without asking for routine migration approvals.
 
-Include every known side effect in this one prompt. If a flow needs a test recipient, account, record, or cleanup value, request it in the same question. Don't split backup confirmation, app provisioning, script authorization, write-flow authorization, and confirmed persistent-data cleanup authorization into separate prompts.
+Include every known side effect in this one prompt. Never drop the FileMaker Pro 26.1.1 confirmation from it. If a flow needs a test recipient, account, record, or cleanup value, request it in the same question. Don't split backup confirmation, app provisioning, script authorization, write-flow authorization, and confirmed persistent-data cleanup authorization into separate prompts.
 
 After confirmation, proceed through all remaining phases without asking again for each script, batch, call-site edit, or write-flow test. FileMaker's native credential or Agent Access windows aren't new approval gates; tell the user when one is waiting and continue after they answer it.
 
@@ -265,11 +265,11 @@ ProofKit and ADK use different FileMaker script contracts:
 | Script parameter | `{ data: <payload>, callback: { fetchId, fn, webViewerName } }` | The payload is the top-level JSON value; a string is passed through verbatim |
 | Script result | Sent back through `PK_send_callback` / `SendCallback` | `Exit Script [ Result ]` on every exit path; an empty result resolves as `undefined`, and a non-JSON result is returned as a string |
 | `setWebViewerName()` | Selects the callback target | Compatibility no-op |
-| Minimum FileMaker Pro for users | Any version the ProofKit add-on supports | 26.1 or later on every machine that opens the app; on older versions `fmFetch` rejects |
+| Minimum FileMaker Pro for users | Any version the ProofKit add-on supports | 26.1.1 or later on every machine that opens the app; on older versions `fmFetch` rejects and the Web Viewer app breaks |
 
 Current ADK `fmFetch` handles result transport and parsing. Preserve the value and shape the app expects; don't reproduce its internal Promise, callback, or parsing behavior in migrated application code.
 
-Include the FileMaker Pro 26.1 requirement in the section 4 approval question when repository or file evidence shows users on older FileMaker Pro versions.
+The FileMaker Pro 26.1.1 requirement is a hard gate, confirmed in the section 4 approval question. If the user says anyone who opens the solution runs an older FileMaker version, or can't confirm, stop the migration: it would break their Web Viewer app for those users.
 
 For every application-owned wrapper, keep its name and edit it in place:
 
