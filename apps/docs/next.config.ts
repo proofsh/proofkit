@@ -34,6 +34,16 @@ const config: NextConfig = {
       permanent: true,
     },
     {
+      source: "/docs/ai/migrate-to-adt",
+      destination: "/docs/ai/migrate-to-adk",
+      permanent: true,
+    },
+    {
+      source: "/migrate-to-adt.md",
+      destination: "/migrate-to-adk.md",
+      permanent: true,
+    },
+    {
       source: "/docs/cli/:path*",
       destination: "/docs/ai",
       permanent: true,
