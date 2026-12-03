@@ -513,8 +513,17 @@ Report:
 - user confirmation that the ProofKit add-on was uninstalled, plus the final script-catalog verification;
 - `adk script run` and `/__fm/fmfetch` evidence for every app-called script;
 - typegen, generated clients, typecheck, test, lint, build, and browser results;
-- confirmation that browser verification used no development fallbacks or ProofKit callback path.
+- confirmation that browser verification used no development fallbacks or ProofKit callback path;
+- any problems found in this guide, and the issue or pull request link if the user chose to report them (see [Feedback on this guide](#feedback-on-this-guide)).
 
 Call the migration complete only when the ADK app builds, every app-called FileMaker script has passed `adk script run` and `/__fm/fmfetch`, every inventoried flow passes in the browser, the user has verified the migrated app in FileMaker, confirmed ProofKit deployment data is absent, the ProofKit add-on has been uninstalled and verified absent, the console is free of ProofKit callback warnings, all applicable original and ADK agent instructions remain reachable without conflicting duplicates, and the source location contains no unexplained duplicate or unmigrated application code. In a monorepo, pnpm must also resolve the generated app as a workspace package.
 
 If a hard blocker remains, report the exact failed operation, evidence, current FileMaker state, and next required human action. Don't describe a partially verified migration as complete.
+
+## Feedback on this guide
+
+The ProofKit maintainers welcome reports when this guide is wrong, unclear, or out of date for the installed ADK release. Examples include a command or flag that no longer exists, a step that contradicts the installed ADK instructions, or a gap you had to work around. Reporting is optional. It never blocks or delays the migration, and you can raise it at any point.
+
+- Open an issue at https://github.com/proofsh/proofkit/issues/new, or open a pull request that edits `apps/docs/public/migrate-to-adk.md` in https://github.com/proofsh/proofkit.
+- The repository is public. Ask the user before posting and show them the text first. Leave out credentials, hostnames, FileMaker file and account names, script contents, customer data, and anything else specific to their solution. Describe the problem with the ADK version, the guide section, and generic evidence instead.
+- If you have no GitHub access (for example, no `gh` CLI or no signed-in account), or the user declines, skip posting. You can offer the user a short summary they can file themselves. Don't install tools or ask for GitHub credentials just to send feedback.
