@@ -1,6 +1,6 @@
 {
   "name": "@proofkit/fmdapi",
-  "version": "5.2.2",
+  "version": "5.2.3",
   "description": "FileMaker Data API client",
   "repository": {
     "type": "git",
