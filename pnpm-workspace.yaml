@@ -21,8 +21,6 @@ trustPolicyIgnoreAfter: 43200
 blockExoticSubdeps: true
 overrides:
   '@next/env': npm:@varlock/nextjs-integration@^1.1.0
-  shiki: 3.13.0
-  '@shikijs/types': 3.13.0
   glob: ^11.1.0
   '@modelcontextprotocol/sdk': ^1.25.2
   preact: ^10.26.10
