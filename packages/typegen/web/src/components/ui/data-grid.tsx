@@ -1,11 +1,21 @@
 "use client";
 
-import type { ColumnFiltersState, RowData, SortingState, Table } from "@tanstack/react-table";
+import type {
+  CellData,
+  ColumnFiltersState,
+  ReactTable,
+  RowData,
+  SortingState,
+  TableFeatures,
+} from "@tanstack/react-table";
 import { createContext, type ReactNode, useContext } from "react";
+import type { DataGridFeatures } from "@/lib/data-grid-features";
 import { cn } from "@/lib/utils";
 
+type Table<TData extends RowData> = ReactTable<DataGridFeatures, TData>;
+
 declare module "@tanstack/react-table" {
-  interface ColumnMeta<TData extends RowData, _TValue> {
+  interface ColumnMeta<TFeatures extends TableFeatures, TData extends RowData, TValue extends CellData = CellData> {
     headerTitle?: string;
     headerClassName?: string;
     cellClassName?: string;
@@ -31,7 +41,7 @@ export interface DataGridApiResponse<T> {
   };
 }
 
-export interface DataGridContextProps<TData extends object> {
+export interface DataGridContextProps<TData extends RowData> {
   props: DataGridProps<TData>;
   table: Table<TData>;
   recordCount: number;
@@ -45,7 +55,7 @@ export interface DataGridRequestParams {
   columnFilters?: ColumnFiltersState;
 }
 
-export interface DataGridProps<TData extends object> {
+export interface DataGridProps<TData extends RowData> {
   className?: string;
   table?: Table<TData>;
   recordCount: number;
@@ -95,26 +105,27 @@ function useDataGrid() {
   return context;
 }
 
-function DataGridProvider<TData extends object>({
+function DataGridProvider<TData extends RowData>({
   children,
   table,
   ...props
 }: DataGridProps<TData> & { table: Table<TData> }) {
+  const value: DataGridContextProps<TData> = {
+    props,
+    table,
+    recordCount: props.recordCount,
+    isLoading: props.isLoading ?? false,
+  };
   return (
-    <DataGridContext.Provider
-      value={{
-        props,
-        table,
-        recordCount: props.recordCount,
-        isLoading: props.isLoading ?? false,
-      }}
-    >
+    // v9 table types are invariant in TData; the context erases it like before
+    // biome-ignore lint/suspicious/noExplicitAny: matches the untyped context above
+    <DataGridContext.Provider value={value as unknown as DataGridContextProps<any>}>
       {children}
     </DataGridContext.Provider>
   );
 }
 
-function DataGrid<TData extends object>({ children, table, ...props }: DataGridProps<TData>) {
+function DataGrid<TData extends RowData>({ children, table, ...props }: DataGridProps<TData>) {
   const defaultProps: Partial<DataGridProps<TData>> = {
     loadingMode: "skeleton",
     tableLayout: {

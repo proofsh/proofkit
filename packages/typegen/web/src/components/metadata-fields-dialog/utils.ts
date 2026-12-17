@@ -1,12 +1,3 @@
-import { getCoreRowModel, getFilteredRowModel, getSortedRowModel } from "@tanstack/react-table";
-
-/**
- * Memoized model functions for react-table to ensure stable references
- */
-export const coreRowModel = getCoreRowModel();
-export const sortedRowModel = getSortedRowModel();
-export const filteredRowModel = getFilteredRowModel();
-
 /**
  * Maps OData types to readable field type labels
  * Based on the mappings in generateODataTypes.ts

@@ -1,9 +1,10 @@
-import { useReactTable } from "@tanstack/react-table";
+import { useTable } from "@tanstack/react-table";
 import { Search, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useFormContext } from "react-hook-form";
 import { useTableMetadata } from "../../hooks/useTableMetadata";
 import type { SingleConfig } from "../../lib/config-utils";
+import { dataGridFeatures } from "../../lib/data-grid-features";
 import { Dialog, DialogBody, DialogClose, DialogContent, DialogHeader, DialogTitle } from "../ui/dialog";
 import { Input, InputWrapper } from "../ui/input";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
@@ -13,7 +14,6 @@ import { TableOptionsForm } from "./TableOptionsForm";
 import type { MetadataFieldsDialogProps, TableConfig } from "./types";
 import { useFieldsConfig } from "./useFieldsConfig";
 import { useFieldsData } from "./useFieldsData";
-import { coreRowModel, filteredRowModel, sortedRowModel } from "./utils";
 
 export function MetadataFieldsDialog({ open, onOpenChange, tableName, configIndex }: MetadataFieldsDialogProps) {
   // Fetch metadata - query is paused when dialog is not open
@@ -118,12 +118,10 @@ export function MetadataFieldsDialog({ open, onOpenChange, tableName, configInde
   );
 
   // Create fields table instance
-  const fieldsTable = useReactTable({
+  const fieldsTable = useTable({
+    features: dataGridFeatures,
     data: fieldsData,
     columns: fieldsColumns,
-    getCoreRowModel: coreRowModel,
-    getSortedRowModel: sortedRowModel,
-    getFilteredRowModel: filteredRowModel,
     globalFilterFn: "includesString",
     state: {
       globalFilter,
