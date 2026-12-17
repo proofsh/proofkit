@@ -336,12 +336,12 @@ const buttonVariants = cva(
       {
         size: "xs",
         mode: "icon",
-        className: "h-7 w-7 p-0 [[&_svg:not([class*=size-])]:size-3.5",
+        className: "h-7 w-7 p-0 [&_svg:not([class*=size-])]:size-3.5",
       },
       {
         size: "sm",
         mode: "icon",
-        className: "h-8 w-8 p-0 [[&_svg:not([class*=size-])]:size-3.5",
+        className: "h-8 w-8 p-0 [&_svg:not([class*=size-])]:size-3.5",
       },
       {
         size: "md",

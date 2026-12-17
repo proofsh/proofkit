@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/style/useReadonlyClassProperties: properties are reassigned on cloned builders */
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 /**
