@@ -13,9 +13,10 @@ import {
   type WebhookAddResponse,
   type WebhookInfo,
   type WebhookListResponse,
+  type WebhookPendingOperation,
 } from "@proofkit/fmodata";
 import { MockFMServerConnection } from "@proofkit/fmodata/testing";
-import { assert, describe, expect, it } from "vitest";
+import { assert, describe, expect, expectTypeOf, it } from "vitest";
 import { mockResponses } from "./fixtures/responses";
 import { createMockFetch } from "./utils/mock-fetch";
 
@@ -63,7 +64,22 @@ describe("WebhookManager", () => {
       expect(firstWebhook.notifySchemaChanges).toBe(false);
       expect(firstWebhook.select).toBe("");
       expect(firstWebhook.filter).toBe("");
-      expect(Array.isArray(firstWebhook.pendingOperations)).toBe(true);
+      const pending = firstWebhook.pendingOperations[0];
+      expectTypeOf(pending).toEqualTypeOf<WebhookPendingOperation | undefined>();
+      expectTypeOf<WebhookPendingOperation>().toEqualTypeOf<{
+        operation?: string;
+        rowIDs?: number[];
+        status?: string;
+        lastErrorCode?: number;
+        lastErrorMessage?: string;
+        sendAttempts?: number;
+      }>();
+      // Server 26.2.1 counted failures on the registration while sendAttempts remained zero.
+      expect(firstWebhook.failedAttempts).toBe(5);
+      expect(firstWebhook.maxFailedAttempts).toBe(0);
+      expect(pending?.sendAttempts).toBe(0);
+      expect(pending?.lastErrorCode).toBe(1627);
+      expect(pending?.rowIDs).toEqual([5, 4, 3]);
     });
 
     it("should have correct TypeScript types", async () => {

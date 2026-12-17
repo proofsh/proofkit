@@ -267,13 +267,13 @@ export class FMServerConnection implements ExecutionContext {
       preferValues.push("fmodata.include-specialcolumns");
     }
 
-    // TEMPORARY WORKAROUND: Hopefully this feature will be fixed in the ffetch library
-    // Extract fetchHandler and headers separately, only for tests where we're overriding the fetch handler per-request
-    const fetchHandler = options?.fetchHandler ?? this._fetchClientOptions?.fetchHandler;
-    const { headers: _headers, fetchHandler: _fetchHandler, ...restOptions } = options || {};
+    const { headers: _headers, ...restOptions } = options || {};
     const buildHeaders = async () => {
       const headers = new Headers(options?.headers);
-      headers.set("Authorization", await this._getAuthorizationHeader(fetchHandler));
+      headers.set(
+        "Authorization",
+        await this._getAuthorizationHeader(restOptions.fetchHandler ?? this._fetchClientOptions?.fetchHandler),
+      );
       if (!headers.has("Content-Type")) {
         headers.set("Content-Type", "application/json");
       }
@@ -297,10 +297,6 @@ export class FMServerConnection implements ExecutionContext {
       return headers;
     };
 
-    // If fetchHandler is provided, create a temporary client with it
-    // Otherwise use the existing client
-    const clientToUse = fetchHandler ? createClient({ retries: 0, fetchHandler }) : this.fetchClient;
-
     // Step 1: Execute the HTTP request
     const fetchEffect = Effect.tryPromise({
       try: async () => {
@@ -313,7 +309,7 @@ export class FMServerConnection implements ExecutionContext {
           headers,
         };
 
-        return clientToUse(fullUrl, finalOptions);
+        return this.fetchClient(fullUrl, finalOptions);
       },
       catch: (err) => this._classifyError(err, fullUrl),
     });

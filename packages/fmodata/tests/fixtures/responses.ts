@@ -665,7 +665,18 @@ export const mockResponses = {
           notifySchemaChanges: false,
           select: "",
           filter: "",
-          pendingOperations: [],
+          failedAttempts: 5,
+          maxFailedAttempts: 0,
+          pendingOperations: [
+            {
+              operation: "ADD",
+              rowIDs: [5, 4, 3],
+              status: "NOT_SENT",
+              lastErrorCode: 1627,
+              lastErrorMessage: "Authentication failed",
+              sendAttempts: 0,
+            },
+          ],
         },
         {
           webhookID: 2,

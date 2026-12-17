@@ -1,44 +1,35 @@
-/**
- * FileMaker OData API sometimes returns invalid JSON containing unquoted `?`
- * characters as field values (e.g., `"fieldName": ?`), which causes JSON.parse()
- * to fail. This module provides utilities to sanitize such responses before parsing.
- */
-
 import { ResponseParseError } from "../errors";
 
-/**
- * Sanitizes FileMaker OData JSON responses by replacing unquoted `?` values with `null`.
- *
- * FileMaker uses `?` to represent undefined/null values in its OData responses,
- * but this is not valid JSON. This function converts those to proper `null` values.
- *
- * The regex uses two patterns:
- * 1. `/:\s*\?(?=\s*[,}\]])/g` - for values in objects (after `:`)
- * 2. `/(?<=[\[,])\s*\?(?=\s*[,\]])/g` - for values in arrays (after `[` or `,`)
- *
- * @param text - The raw response text from FileMaker OData API
- * @returns Sanitized JSON string with `?` values replaced by `null`
- *
- * @example
- * sanitizeFileMakerJson('{"field1": "valid", "field2": ?, "field3": null}')
- * // Returns: '{"field1": "valid", "field2": null, "field3": null}'
- */
+/** Repair FileMaker's bare null markers and raw control characters without changing string values. */
 export function sanitizeFileMakerJson(text: string): string {
-  // Replace unquoted ? values in objects (after colon)
-  // Also handles arrays when the array is a value in an object
-  let result = text.replace(/:\s*\?(?=\s*[,}\]])/g, ": null");
+  let inString = false;
+  let start = 0;
+  let output = "";
 
-  // Replace unquoted ? values directly in arrays (not after colon)
-  // e.g., [1, ?, 3] -> [1, null, 3]
-  result = result.replace(/(?<=[[,])\s*\?(?=\s*[,\]])/g, " null");
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    if (char === '"') {
+      inString = !inString;
+    } else if (inString && char === "\\") {
+      // Skip the escaped character so an escaped quote cannot end the string.
+      i++;
+    } else if (inString && text.charCodeAt(i) < 32) {
+      output += `${text.slice(start, i)}\\u${text.charCodeAt(i).toString(16).padStart(4, "0")}`;
+      start = i + 1;
+    } else if (!inString && char === "?") {
+      // Keep the existing single space before a replacement value.
+      output += `${text.slice(start, i).trimEnd()} null`;
+      start = i + 1;
+    }
+  }
 
-  return result;
+  return start === 0 ? text : output + text.slice(start);
 }
 
 /**
  * Safely parses a Response body as JSON, handling FileMaker's invalid JSON responses.
  *
- * This function reads the response as text first, sanitizes any invalid `?` values,
+ * This function reads the response as text first, repairs FileMaker JSON,
  * and then parses the sanitized JSON. This approach handles the case where FileMaker
  * returns a Content-Type of application/json but the body contains invalid JSON.
  *
