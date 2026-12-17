@@ -12,7 +12,6 @@ try {
   const validatorPath = path.resolve(__dirname, "../lib/validator.ts");
 
   const jiti = createJiti(__filename, {
-    interopDefault: true,
     requireCache: false,
   });
   const validatorModule = jiti(validatorPath);

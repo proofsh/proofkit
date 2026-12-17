@@ -105,7 +105,6 @@ export function validateRegistry(): void {
   const __dirname = path.dirname(__filename);
   const templatesPath = path.resolve(__dirname, "../templates");
   const jiti = createJiti(__filename, {
-    interopDefault: true,
     requireCache: false,
   });
 
