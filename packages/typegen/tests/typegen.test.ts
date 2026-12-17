@@ -365,7 +365,6 @@ describe("typegen unit tests", () => {
 
   it("uses FetchAdapter when username/password env vars are set", async () => {
     // Set username/password instead of API key
-    // biome-ignore lint/performance/noDelete: required to unset env vars
     delete process.env.OTTO_API_KEY;
     process.env.FM_USERNAME = "testuser";
     process.env.FM_PASSWORD = "testpass";

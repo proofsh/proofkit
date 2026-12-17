@@ -21,7 +21,7 @@ export async function formatAndSaveSourceFiles(project: Project, _cwd: string = 
       });
       file.replaceWithText(formatted);
     }
-  } catch (_error) {
+  } catch {
     // Ignore formatting errors and continue
   }
   await project.save();

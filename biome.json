@@ -43,6 +43,7 @@
         "useArrayLiterals": "error",
         "useAsConstAssertion": "error",
         "useConsistentArrayType": "error",
+        "useConsistentMethodSignatures": "off",
         "useConsistentTypeDefinitions": "error",
         "noExcessiveClassesPerFile": "off",
         "noIncrementDecrement": "off",
@@ -59,6 +60,7 @@
       "suspicious": {
         "noEmptyBlockStatements": "error",
         "noExplicitAny": "error",
+        "noEqualsToNull": "off",
         "noExtraNonNullAssertion": "error",
         "noImportCycles": "off",
         "noMisleadingInstantiator": "error",
@@ -124,15 +126,6 @@
             "noUnusedExpressions": "off"
           }
         }
-      }
-    },
-    {
-      "includes": ["apps/docs/env.d.ts", "env.d.ts"],
-      "formatter": {
-        "enabled": false
-      },
-      "linter": {
-        "enabled": false
       }
     },
     {
@@ -255,6 +248,15 @@
             "useGetterReturn": "off"
           }
         }
+      }
+    },
+    {
+      "includes": ["apps/docs/env.d.ts", "env.d.ts"],
+      "formatter": {
+        "enabled": false
+      },
+      "linter": {
+        "enabled": false
       }
     }
   ],

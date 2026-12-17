@@ -350,9 +350,7 @@ describe("typegen", () => {
     process.env.FM_SERVER = process.env.DIFFERENT_FM_SERVER || "test-server";
     process.env.FM_DATABASE = process.env.DIFFERENT_FM_DATABASE || "test-db";
     // Ensure username/password are NOT set to force API key usage
-    // biome-ignore lint/performance/noDelete: delete is required to unset environment variables
     delete process.env.FM_USERNAME;
-    // biome-ignore lint/performance/noDelete: delete is required to unset environment variables
     delete process.env.FM_PASSWORD;
 
     // Config without envNames - should use defaults

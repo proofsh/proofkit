@@ -78,6 +78,7 @@ function FormLabel({ className, ...props }: ComponentProps<typeof LabelPrimitive
   const { formItemId } = useFormField();
 
   return (
+    // biome-ignore lint/a11y/noLabelWithoutControl: htmlFor passed via props
     <Label
       className={cn("text-foreground font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-50", className)}
       data-slot="form-label"

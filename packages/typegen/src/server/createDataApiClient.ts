@@ -266,6 +266,8 @@ function getEnvVarsFromConfig(
         if (!hasAnyAuth) {
           return "auth";
         }
+        // biome-ignore lint/complexity/noUselessUndefined: tsconfig noImplicitReturns
+        return undefined;
       })(),
       message: (() => {
         if (!server) {

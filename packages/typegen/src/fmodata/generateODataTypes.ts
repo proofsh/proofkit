@@ -734,7 +734,7 @@ function parseExistingTableFile(sourceFile: SourceFile): ParsedTableOccurrence |
 
   // Get the fields object (second argument)
   const fieldsArg = args[1];
-  if (!fieldsArg || fieldsArg.getKindName() !== "ObjectLiteralExpression") {
+  if (fieldsArg?.getKindName() !== "ObjectLiteralExpression") {
     return null;
   }
   const fieldsObject = fieldsArg as ObjectLiteralExpression;

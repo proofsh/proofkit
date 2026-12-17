@@ -194,7 +194,7 @@ export class FilterExpression {
           // Validation succeeded, use transformed value
           value = result.value;
         }
-      } catch (_error) {
+      } catch {
         // If validation throws, use the original value (will likely cause a query error)
         // This maintains backward compatibility and allows the server to handle validation
         value = operand;

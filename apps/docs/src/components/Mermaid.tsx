@@ -1,5 +1,4 @@
 import { renderMermaidSVG } from "beautiful-mermaid";
-// biome-ignore lint/performance/noNamespaceImport: fumadocs-ui/components/codeblock doesn't export named exports
 import * as BaseCodeBlock from "fumadocs-ui/components/codeblock";
 import type { CSSProperties } from "react";
 

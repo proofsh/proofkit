@@ -10,7 +10,6 @@ export interface MockResponse {
     "content-type"?: string;
   };
   method: string;
-  // biome-ignore lint/suspicious/noExplicitAny: API responses vary by endpoint
   response: any;
   status: number;
   url: string;

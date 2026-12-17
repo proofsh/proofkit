@@ -1,6 +1,5 @@
 "use client";
 
-// biome-ignore lint/performance/noNamespaceImport: Radix UI uses namespace exports
 import * as SeparatorPrimitive from "@radix-ui/react-separator";
 import type * as React from "react";
 

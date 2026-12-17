@@ -19,7 +19,7 @@ function createBatchMockFetch(batchResponseBody: string): typeof fetch {
   return (_input: RequestInfo | URL, _init?: RequestInit): Promise<Response> => {
     // Extract boundary from the batch response body (first line starts with --)
     const firstLine = batchResponseBody.split("\r\n")[0] || batchResponseBody.split("\n")[0] || "";
-    const boundary = firstLine.startsWith("--") ? firstLine.substring(2) : "batch_test";
+    const boundary = firstLine.startsWith("--") ? firstLine.slice(2) : "batch_test";
 
     return Promise.resolve(
       new Response(batchResponseBody, {

@@ -206,7 +206,7 @@ const generateTypedClientsSingle = async (
         );
       }
     }
-  } catch (_e) {
+  } catch {
     // ignore
   }
 

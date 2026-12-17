@@ -1,5 +1,4 @@
 "use client";
-// biome-ignore lint/performance/noNamespaceImport: Radix UI uses namespace exports
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import React from "react";
 import { cn } from "../../lib/cn";

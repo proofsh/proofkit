@@ -93,7 +93,7 @@ function sanitizeUrl(url: string, actualServerUrl: string): string {
 
     // Replace all occurrences of the actual domain with the mock domain
     return url.replace(new RegExp(actualDomain.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"), MOCK_SERVER_URL);
-  } catch (_e) {
+  } catch {
     // If URL parsing fails, return original
     return url;
   }
@@ -278,7 +278,7 @@ const queriesToCapture: {
       if (contentType.includes("application/json") && listResponse.ok) {
         try {
           listData = await listResponse.json();
-        } catch (_e) {
+        } catch {
           // If JSON parsing fails, use fallback ID
         }
       }
@@ -660,7 +660,7 @@ async function main() {
           // Clone response to read without consuming
           const clonedResponse = response.clone();
           responseData = await clonedResponse.json();
-        } catch (_e) {
+        } catch {
           responseData = null;
         }
       } else {
@@ -713,7 +713,7 @@ async function main() {
               } else {
                 responseData = await clonedResponse.text();
               }
-            } catch (_e) {
+            } catch {
               responseData = null;
             }
 

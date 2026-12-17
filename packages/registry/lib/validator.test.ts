@@ -298,6 +298,7 @@ describe("validator", () => {
           files: [],
         };
 
+        // biome-ignore lint/suspicious/noLoopFunc: closure is invoked synchronously
         expect(() => validateTemplateMetadata(meta, mockContext)).not.toThrow();
       }
     });
@@ -322,6 +323,7 @@ describe("validator", () => {
           files: [],
         };
 
+        // biome-ignore lint/suspicious/noLoopFunc: closure is invoked synchronously
         expect(() => validateTemplateMetadata(meta, mockContext)).not.toThrow();
       }
     });

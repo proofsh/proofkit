@@ -137,6 +137,7 @@ function SelectContent({
 
 function SelectLabel({ className, ...props }: ComponentProps<typeof SelectPrimitive.Label>) {
   return (
+    // biome-ignore lint/a11y/noLabelWithoutControl: Radix select group label, not a form label
     <SelectPrimitive.Label
       className={cn("text-muted-foreground py-1.5 ps-8 pe-2 text-xs font-medium", className)}
       data-slot="select-label"

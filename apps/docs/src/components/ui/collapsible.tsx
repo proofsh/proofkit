@@ -1,5 +1,4 @@
 "use client";
-// biome-ignore lint/performance/noNamespaceImport: Radix UI uses namespace exports
 import * as CollapsiblePrimitive from "@radix-ui/react-collapsible";
 import { forwardRef, useEffect, useState } from "react";
 import { cn } from "../../lib/cn";

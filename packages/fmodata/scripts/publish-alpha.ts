@@ -252,7 +252,7 @@ function checkNpmAuth(): boolean {
       stdio: "pipe",
     });
     return true;
-  } catch (_error) {
+  } catch {
     return false;
   }
 }
@@ -283,7 +283,7 @@ async function ensureNpmAuth(): Promise<void> {
       stdio: "inherit",
     });
     console.log("\n✅ Successfully logged in to npm");
-  } catch (_error) {
+  } catch {
     console.error("\n❌ Failed to log in to npm");
     rl.close();
     process.exit(1);
@@ -311,11 +311,11 @@ async function main() {
 
       console.log(`   Published version: ${publishedVersion}`);
       if (publishedGitHash) {
-        console.log(`   Published git hash: ${publishedGitHash.substring(0, 7)}`);
+        console.log(`   Published git hash: ${publishedGitHash.slice(0, 7)}`);
       }
       console.log(`   Local version: ${version}`);
       if (localGitHash) {
-        console.log(`   Local git hash: ${localGitHash.substring(0, 7)}`);
+        console.log(`   Local git hash: ${localGitHash.slice(0, 7)}`);
       }
 
       const gitHashesMatch = publishedGitHash && localGitHash && publishedGitHash === localGitHash;

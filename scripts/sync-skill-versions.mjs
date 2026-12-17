@@ -54,7 +54,9 @@ for (const packageDir of packageDirs) {
       updatedCount += 1;
       console.log(`synced ${relative(root, skillFile)} -> ${packageJson.version}`);
     }
-  } catch {}
+  } catch {
+    // skip packages without package.json or skills
+  }
 }
 
 if (updatedCount === 0) {

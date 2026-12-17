@@ -1,4 +1,3 @@
-// biome-ignore lint/performance/noNamespaceImport: Radix UI uses namespace exports
 import * as ScrollAreaPrimitive from "@radix-ui/react-scroll-area";
 import React from "react";
 import { cn } from "../../lib/cn";

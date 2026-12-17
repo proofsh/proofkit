@@ -289,7 +289,7 @@ export function createApiApp(context: ApiContext) {
               const parsed = typegenConfig.parse(rawJson);
               postGenerateCommand = parsed.postGenerateCommand;
             }
-          } catch (_err) {
+          } catch {
             // Ignore errors reading config
           }
         }

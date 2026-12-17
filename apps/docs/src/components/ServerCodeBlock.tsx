@@ -1,5 +1,4 @@
 import { highlight } from "fumadocs-core/highlight";
-// biome-ignore lint/performance/noNamespaceImport: fumadocs-ui/components/codeblock doesn't export named exports
 import * as Base from "fumadocs-ui/components/codeblock";
 import type { HTMLAttributes } from "react";
 

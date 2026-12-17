@@ -18,6 +18,8 @@ function getGeneratedWebviewerScriptName(args: Pick<BuildSchemaArgs, "webviewerS
   if (args.fmMcp) {
     return defaultWebviewerScriptName;
   }
+  // biome-ignore lint/complexity/noUselessUndefined: tsconfig noImplicitReturns
+  return undefined;
 }
 
 export function buildLayoutClient(sourceFile: SourceFile, args: BuildSchemaArgs) {

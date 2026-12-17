@@ -42,7 +42,7 @@ export function ConnectionWarning({ onRefresh }: ConnectionWarningProps) {
                   // Note: This may not work in all browsers if the tab wasn't opened by script
                   try {
                     window.close();
-                  } catch (_err) {
+                  } catch {
                     // If closing fails, the user can manually close the tab
                     // Some browsers prevent closing tabs that weren't opened by script
                   }

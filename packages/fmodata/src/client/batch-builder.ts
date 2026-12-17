@@ -205,7 +205,7 @@ export class BatchBuilder<Builders extends readonly ExecutableBuilder<any>[]> {
 
       // Step 3: Parse multipart response
       const firstLine = responseData.split("\r\n")[0] || responseData.split("\n")[0] || "";
-      const actualBoundary = firstLine.startsWith("--") ? firstLine.substring(2) : boundary;
+      const actualBoundary = firstLine.startsWith("--") ? firstLine.slice(2) : boundary;
       const contentTypeHeader = `multipart/mixed; boundary=${actualBoundary}`;
       const parsedResponses = parseBatchResponse(responseData, contentTypeHeader);
 

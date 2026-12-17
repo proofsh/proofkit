@@ -1,4 +1,3 @@
-// biome-ignore lint/performance/noNamespaceImport: suggestion from docs
 import * as Twoslash from "fumadocs-twoslash/ui";
 import { createGenerator } from "fumadocs-typescript";
 import { AutoTypeTable } from "fumadocs-typescript/ui";

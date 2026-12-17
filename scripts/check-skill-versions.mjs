@@ -54,7 +54,9 @@ for (const packageDir of packageDirs) {
         file: relative(root, skillFile),
       });
     }
-  } catch {}
+  } catch {
+    // skip packages without package.json or skills
+  }
 }
 
 if (mismatches.length === 0) {

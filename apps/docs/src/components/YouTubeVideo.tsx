@@ -48,7 +48,7 @@ function getYouTubeVideoId({ url, videoId }: Pick<YouTubeVideoProps, "url" | "vi
   }
 
   if (hostname === "youtu.be") {
-    const idFromShortUrl = parsedUrl.pathname.split("/").filter(Boolean)[0];
+    const idFromShortUrl = parsedUrl.pathname.split("/").find(Boolean);
     if (idFromShortUrl) {
       return validateYouTubeVideoId(idFromShortUrl, parsedUrl.href);
     }
@@ -106,6 +106,7 @@ export function YouTubeVideo(props: YouTubeVideoProps) {
 
   const embed = (
     <div className="relative aspect-video">
+      {/* biome-ignore lint/security/useIframeSandbox: YouTube embed needs scripts/same-origin */}
       <iframe
         allow="accelerometer; autoplay *; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowFullScreen

@@ -51,7 +51,7 @@ export async function startServer(options: ServerOptions) {
           "Content-Type": contentType,
         });
       }
-    } catch (_err) {
+    } catch {
       // Fall through to SPA fallback
     }
 
@@ -62,7 +62,7 @@ export async function startServer(options: ServerOptions) {
         const content = readFileSync(indexPath);
         return c.html(content.toString());
       }
-    } catch (_err) {
+    } catch {
       // If we can't even serve index.html, return 404
     }
 

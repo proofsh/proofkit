@@ -45,7 +45,7 @@ export async function planMigration(db: Database, betterAuthSchema: BetterAuthSc
     }
   }
 
-  const existingTables = Object.entries(entitySetToType).reduce(
+  const existingTables = Object.entries(entitySetToType).reduce<Record<string, { name: string; type: string }[]>>(
     (acc, [entitySetName, entityTypeKey]) => {
       const entityType = metadata[entityTypeKey];
       if (!entityType) {
@@ -76,7 +76,7 @@ export async function planMigration(db: Database, betterAuthSchema: BetterAuthSc
       acc[entitySetName] = fields;
       return acc;
     },
-    {} as Record<string, { name: string; type: string }[]>,
+    {},
   );
 
   const baTables = Object.entries(betterAuthSchema)
@@ -102,13 +102,10 @@ export async function planMigration(db: Database, betterAuthSchema: BetterAuthSc
 
     if (tableExists) {
       const existingFields = (existingTables[baTable.modelName] || []).map((f) => f.name);
-      const existingFieldMap = (existingTables[baTable.modelName] || []).reduce(
-        (acc, f) => {
-          acc[f.name] = f.type;
-          return acc;
-        },
-        {} as Record<string, string>,
-      );
+      const existingFieldMap = (existingTables[baTable.modelName] || []).reduce<Record<string, string>>((acc, f) => {
+        acc[f.name] = f.type;
+        return acc;
+      }, {});
       for (const field of fields) {
         if (existingFields.includes(field.name) && existingFieldMap[field.name] !== field.type) {
           console.warn(
