@@ -33,14 +33,19 @@ pnpm add @proofkit/fmdapi
 
 Requires [OttoFMS](https://ottofms.com/) installed on the FileMaker Server. No token management needed — the proxy handles sessions.
 
-```ts no-check
+```ts
 import { DataApi, OttoAdapter } from "@proofkit/fmdapi";
+
+const { OTTO_API_KEY, FM_DATABASE, FM_SERVER } = process.env;
+if (!(OTTO_API_KEY && FM_DATABASE && FM_SERVER)) {
+  throw new Error("Missing OTTO_API_KEY, FM_DATABASE or FM_SERVER");
+}
 
 const client = DataApi({
   adapter: new OttoAdapter({
-    auth: { apiKey: process.env.OTTO_API_KEY as `dk_${string}` },
-    db: process.env.FM_DATABASE,
-    server: process.env.FM_SERVER, // must start with https://
+    auth: { apiKey: OTTO_API_KEY as `dk_${string}` },
+    db: FM_DATABASE,
+    server: FM_SERVER, // must start with https://
   }),
   layout: "API_Contacts",
 });
@@ -52,17 +57,23 @@ API keys must start with `dk_` (OttoFMS) or `KEY_` (Otto v3). OttoFMS keys use t
 
 Authenticates with username/password. Manages Data API session tokens automatically.
 
-```ts no-check
+```ts
 import { DataApi, FetchAdapter } from "@proofkit/fmdapi";
+import { fileTokenStore } from "@proofkit/fmdapi/tokenStore/file";
+
+const { FM_USERNAME, FM_PASSWORD, FM_DATABASE, FM_SERVER } = process.env;
+if (!(FM_USERNAME && FM_PASSWORD && FM_DATABASE && FM_SERVER)) {
+  throw new Error("Missing FM_USERNAME, FM_PASSWORD, FM_DATABASE or FM_SERVER");
+}
 
 const client = DataApi({
   adapter: new FetchAdapter({
     auth: {
-      username: process.env.FM_USERNAME,
-      password: process.env.FM_PASSWORD,
+      username: FM_USERNAME,
+      password: FM_PASSWORD,
     },
-    db: process.env.FM_DATABASE,
-    server: process.env.FM_SERVER,
+    db: FM_DATABASE,
+    server: FM_SERVER,
     tokenStore: fileTokenStore(), // IMPORTANT for production — see Common Mistakes
   }),
   layout: "API_Contacts",
