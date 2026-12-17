@@ -90,3 +90,36 @@ it("preserves FileMaker errors with throwOnHttpError enabled", async () => {
   const result = await db.from(contacts).list().execute();
   expect(result.error).toBeInstanceOf(SchemaLockedError);
 });
+
+it("separates concurrent metadata requests by Accept and Prefer", async () => {
+  const fetchHandler = vi.fn((input: RequestInfo | URL) => {
+    const { headers } = new Request(input);
+    if (headers.get("Accept") === "application/xml") {
+      return Promise.resolve(new Response("<metadata/>", { headers: { "Content-Type": "application/xml" } }));
+    }
+    return Promise.resolve(Response.json({ Test: { reduced: headers.has("Prefer") } }));
+  });
+  const db = new FMServerConnection({ ...config, fetchClientOptions: { fetchHandler, dedupe: true } }).database(
+    "Test.fmp12",
+  );
+  const results = await Promise.all([
+    db.getMetadata({ format: "xml" }),
+    db.getMetadata({ format: "json" }),
+    db.getMetadata({ reduceAnnotations: true }),
+    db.getMetadata({ format: "json" }),
+  ]);
+  expect(results).toEqual(["<metadata/>", { reduced: false }, { reduced: true }, { reduced: false }]);
+  expect(fetchHandler).toHaveBeenCalledTimes(3);
+});
+
+it("respects a caller's dedupe key for otherwise identical requests", async () => {
+  const fetchHandler = vi.fn(async () => Response.json({ Test: {} }));
+  const dedupeHashFn = vi.fn(() => undefined);
+  const db = new FMServerConnection({
+    ...config,
+    fetchClientOptions: { fetchHandler, dedupe: true, dedupeHashFn },
+  }).database("Test.fmp12");
+  await Promise.all([db.getMetadata(), db.getMetadata()]);
+  expect(dedupeHashFn).toHaveBeenCalledTimes(2);
+  expect(fetchHandler).toHaveBeenCalledTimes(2);
+});

@@ -23,6 +23,16 @@ import { safeJsonParse } from "./sanitize-json";
 
 const TRAILING_SLASH_REGEX = /\/+$/;
 
+// ffetch's default key ignores headers, but OData serves multiple representations at the same URL.
+const odataDedupeKey: NonNullable<FFetchOptions["dedupeHashFn"]> = ({ method, url, body, headers }) => {
+  // Only share requests whose bodies can be compared without reading a stream or binary data.
+  if (body != null && typeof body !== "string") {
+    return undefined;
+  }
+  const requestHeaders = new Headers(headers);
+  return JSON.stringify([method, url, body, requestHeaders.get("Accept"), requestHeaders.get("Prefer")]);
+};
+
 export class FMServerConnection implements ExecutionContext {
   private readonly fetchClient: ReturnType<typeof createClient>;
   private readonly serverUrl: string;
@@ -46,6 +56,7 @@ export class FMServerConnection implements ExecutionContext {
     this.fetchClient = createClient({
       retries: 0,
       ...config.fetchClientOptions,
+      dedupeHashFn: config.fetchClientOptions?.dedupeHashFn ?? odataDedupeKey,
     });
     // Ensure the URL uses https://, is valid, and has no trailing slash
     const url = new URL(config.serverUrl);
