@@ -23,6 +23,16 @@ import { safeJsonParse } from "./sanitize-json";
 
 const TRAILING_SLASH_REGEX = /\/+$/;
 
+// ffetch's default key ignores headers, but OData serves multiple representations at the same URL.
+const odataDedupeKey: NonNullable<FFetchOptions["dedupeHashFn"]> = ({ method, url, body, headers }) => {
+  // Only share requests whose bodies can be compared without reading a stream or binary data.
+  if (body != null && typeof body !== "string") {
+    return undefined;
+  }
+  const requestHeaders = new Headers(headers);
+  return JSON.stringify([method, url, body, requestHeaders.get("Accept"), requestHeaders.get("Prefer")]);
+};
+
 export class FMServerConnection implements ExecutionContext {
   private readonly fetchClient: ReturnType<typeof createClient>;
   private readonly serverUrl: string;
@@ -46,6 +56,7 @@ export class FMServerConnection implements ExecutionContext {
     this.fetchClient = createClient({
       retries: 0,
       ...config.fetchClientOptions,
+      dedupeHashFn: config.fetchClientOptions?.dedupeHashFn ?? odataDedupeKey,
     });
     // Ensure the URL uses https://, is valid, and has no trailing slash
     const url = new URL(config.serverUrl);
@@ -267,13 +278,13 @@ export class FMServerConnection implements ExecutionContext {
       preferValues.push("fmodata.include-specialcolumns");
     }
 
-    // TEMPORARY WORKAROUND: Hopefully this feature will be fixed in the ffetch library
-    // Extract fetchHandler and headers separately, only for tests where we're overriding the fetch handler per-request
-    const fetchHandler = options?.fetchHandler ?? this._fetchClientOptions?.fetchHandler;
-    const { headers: _headers, fetchHandler: _fetchHandler, ...restOptions } = options || {};
+    const { headers: _headers, ...restOptions } = options || {};
     const buildHeaders = async () => {
       const headers = new Headers(options?.headers);
-      headers.set("Authorization", await this._getAuthorizationHeader(fetchHandler));
+      headers.set(
+        "Authorization",
+        await this._getAuthorizationHeader(restOptions.fetchHandler ?? this._fetchClientOptions?.fetchHandler),
+      );
       if (!headers.has("Content-Type")) {
         headers.set("Content-Type", "application/json");
       }
@@ -297,10 +308,6 @@ export class FMServerConnection implements ExecutionContext {
       return headers;
     };
 
-    // If fetchHandler is provided, create a temporary client with it
-    // Otherwise use the existing client
-    const clientToUse = fetchHandler ? createClient({ retries: 0, fetchHandler }) : this.fetchClient;
-
     // Step 1: Execute the HTTP request
     const fetchEffect = Effect.tryPromise({
       try: async () => {
@@ -308,12 +315,15 @@ export class FMServerConnection implements ExecutionContext {
         const { authorization: _authorization, ...loggableHeaders } = Object.fromEntries(headers.entries());
         logger.debug("Request headers:", loggableHeaders);
 
-        const finalOptions = {
+        const response = await this.fetchClient(fullUrl, {
           ...restOptions,
           headers,
-        };
-
-        return clientToUse(fullUrl, finalOptions);
+          // Keep the response body available for FileMaker-specific HTTP errors below.
+          throwOnHttpError: false,
+        });
+        // ffetch shares a single-use Response between concurrent deduplicated callers.
+        const dedupe = restOptions.dedupe ?? this._fetchClientOptions?.dedupe;
+        return dedupe ? response.clone() : response;
       },
       catch: (err) => this._classifyError(err, fullUrl),
     });

@@ -18,6 +18,16 @@ export interface Webhook<TableName = string> {
   filter?: string | FilterExpression;
 }
 
+/** Observed delivery details. FileMaker does not document which fields are present. */
+export interface WebhookPendingOperation {
+  operation?: string;
+  rowIDs?: number[];
+  status?: string;
+  lastErrorCode?: number;
+  lastErrorMessage?: string;
+  sendAttempts?: number;
+}
+
 /**
  * Webhook information returned by the API
  */
@@ -29,7 +39,10 @@ export interface WebhookInfo {
   notifySchemaChanges: boolean;
   select: string;
   filter: string;
-  pendingOperations: unknown[];
+  /** Some servers count failed deliveries here even when each operation reports zero attempts. */
+  failedAttempts?: number;
+  maxFailedAttempts?: number;
+  pendingOperations: WebhookPendingOperation[];
 }
 
 /**

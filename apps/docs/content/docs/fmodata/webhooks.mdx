@@ -97,6 +97,24 @@ result.webhooks.forEach((webhook) => {
 });
 ```
 
+### Monitoring failed deliveries
+
+[Operators have reported](https://github.com/proofsh/proofkit/issues/325) that FileMaker Server keeps failed notifications in memory and retries them indefinitely. An unreachable endpoint or an expired secret can leave a growing backlog.
+
+Check both the registration and its `pendingOperations`. In a FileMaker Server 26.2.1 test, an endpoint returning HTTP 401 caused `failedAttempts` to increase while each pending operation’s `sendAttempts` stayed at zero. The server reported error 1627 in `lastErrorCode` and “Authentication failed” in `lastErrorMessage`.
+
+The registration counters and all `WebhookPendingOperation` fields are optional. This check flags registrations with pending deliveries after five failures or a pending operation with at least five attempts.
+
+```typescript
+const { webhooks } = await db.webhook.list();
+const stuck = webhooks.filter(({ failedAttempts, pendingOperations }) =>
+  pendingOperations.length > 0 && (
+    (failedAttempts ?? 0) >= 5 ||
+    pendingOperations.some(({ sendAttempts }) => (sendAttempts ?? 0) >= 5)
+  ),
+);
+```
+
 ## Getting a Webhook
 
 Retrieve a specific webhook by ID:
@@ -116,11 +134,13 @@ console.log(webhook.pendingOperations);
 
 ## Removing a Webhook
 
-Delete a webhook by ID:
+When rotating a secret or retiring an endpoint, remove the old registration by ID. Changing the secret at the endpoint leaves the old registration active.
 
 ```typescript
 await db.webhook.remove(1);
 ```
+
+In our 26.2.1 test, the registration disappeared immediately after `remove()` returned. [Another installation reported a delay of about 20 seconds](https://github.com/proofsh/proofkit/issues/325). To confirm removal, check `db.webhook.list()` and retry after a delay if the ID is still present.
 
 ## Invoking a Webhook
 

@@ -10,6 +10,19 @@ import { ResponseParseError } from "@proofkit/fmodata/errors";
 import { describe, expect, it } from "vitest";
 
 describe("sanitizeFileMakerJson", () => {
+  it("round-trips all raw control characters inside strings", () => {
+    const controls = Array.from({ length: 32 }, (_, i) => String.fromCharCode(i)).join("");
+    const input = `{\r\n\t"field": "${controls}"\n}`;
+    expect(JSON.parse(sanitizeFileMakerJson(input))).toEqual({ field: controls });
+  });
+
+  it("preserves question marks inside strings across escaped quotes and backslashes", () => {
+    const values = ["Rate: ?, TBD", "a,?,b", '"x: ?,', "end\\"];
+    const input = JSON.stringify(values, null, "\t");
+    expect(sanitizeFileMakerJson(input)).toBe(input);
+    expect(JSON.parse(sanitizeFileMakerJson(`${input.slice(0, -1)},?]`))).toEqual([...values, null]);
+  });
+
   describe("basic sanitization", () => {
     it("should replace single unquoted ? value with null", () => {
       const input = '{"field": ?}';

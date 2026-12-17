@@ -31,6 +31,7 @@ export type {
   WebhookAddResponse,
   WebhookInfo,
   WebhookListResponse,
+  WebhookPendingOperation,
 } from "./client/webhook-builder";
 export type { FMODataErrorType } from "./errors";
 // Export our errors
