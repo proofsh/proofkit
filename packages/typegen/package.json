@@ -4,6 +4,9 @@
   "description": "",
   "type": "module",
   "main": "dist/esm/index.js",
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || ^26.0.0"
+  },
   "scripts": {
     "dev": "pnpm build:watch",
     "dev:ui": "concurrently -n \"web,api\" -c \"cyan,magenta\" \"pnpm -C web dev\" \"pnpm run dev:api\"",
@@ -74,21 +77,21 @@
     "url": "git+https://github.com/proofsh/proofkit.git"
   },
   "dependencies": {
-    "@clack/prompts": "^0.11.0",
-    "@commander-js/extra-typings": "^14.0.0",
-    "@hono/node-server": "^1.19.8",
-    "@hono/zod-validator": "^0.7.6",
+    "@clack/prompts": "^1.9.0",
+    "@commander-js/extra-typings": "^15.1.0",
+    "@hono/node-server": "^2.1.13",
+    "@hono/zod-validator": "^0.9.1",
     "@proofkit/fmdapi": "workspace:*",
     "@proofkit/fmodata": "workspace:*",
     "chalk": "5.4.1",
-    "commander": "^14.0.2",
+    "commander": "^15.1.0",
     "dotenv": "^16.6.1",
-    "execa": "^9.6.1",
+    "execa": "^10.2.1",
     "fast-xml-parser": "^5.3.3",
     "fs-extra": "^11.3.3",
-    "hono": "^4.11.3",
+    "hono": "^4.13.27",
     "jsonc-parser": "^3.3.1",
-    "open": "^10.2.0",
+    "open": "^11.0.4",
     "prettier": "^3.7.4",
     "semver": "^7.7.3",
     "ts-morph": "^26.0.0",
@@ -103,7 +106,6 @@
     "concurrently": "^8.2.2",
     "nodemon": "^3.1.11",
     "publint": "^0.3.16",
-    "type-fest": "^3.13.1",
     "typescript": "^5.9.3",
     "vite": "^6.4.1",
     "vitest": "^4.0.17"

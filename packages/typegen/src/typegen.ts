@@ -4,7 +4,6 @@ import chalk from "chalk";
 import fs from "fs-extra";
 import semver from "semver";
 import { IndentationText, Project, ScriptKind } from "ts-morph";
-import type { PackageJson } from "type-fest";
 import type { z } from "zod/v4";
 import { buildLayoutClient } from "./buildLayoutClient";
 import { buildOverrideFile, buildSchema } from "./buildSchema";
@@ -14,6 +13,11 @@ import { formatAndSaveSourceFiles, runPostGenerateCommand } from "./formatting";
 import { getEnvValues, validateAndLogEnvValues } from "./getEnvValues";
 import { rethrowMissingDependency } from "./optionalDeps";
 import { type BuildSchemaArgs, typegenConfig, type typegenConfigSingle } from "./types";
+
+interface PackageJson {
+  name?: string;
+  dependencies?: Record<string, string>;
+}
 
 type GlobalOptions = Omit<z.infer<typeof typegenConfig>, "config">;
 interface FmMcpClientIdentity {
