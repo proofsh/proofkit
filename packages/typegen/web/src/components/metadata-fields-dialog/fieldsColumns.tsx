@@ -1,5 +1,6 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import { Key } from "lucide-react";
+import type { DataGridFeatures } from "../../lib/data-grid-features";
 import { DataGridColumnHeader } from "../ui/data-grid-column-header";
 import { DropdownMenuItem } from "../ui/dropdown-menu";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
@@ -27,7 +28,7 @@ export function createFieldsColumns({
   excludeAllFields,
   allFieldsIncluded,
   allFieldsExcluded,
-}: CreateFieldsColumnsOptions): ColumnDef<FieldRow>[] {
+}: CreateFieldsColumnsOptions): ColumnDef<DataGridFeatures, FieldRow>[] {
   return [
     {
       accessorKey: "isExcluded",

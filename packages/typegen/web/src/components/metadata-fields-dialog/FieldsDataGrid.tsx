@@ -1,11 +1,12 @@
-import { flexRender, type Table } from "@tanstack/react-table";
+import { flexRender, type ReactTable } from "@tanstack/react-table";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useEffect, useRef } from "react";
+import type { DataGridFeatures } from "../../lib/data-grid-features";
 import { DataGrid, DataGridContainer } from "../ui/data-grid";
 import type { FieldRow } from "./types";
 
 interface FieldsDataGridProps {
-  table: Table<FieldRow>;
+  table: ReactTable<DataGridFeatures, FieldRow>;
   isLoading: boolean;
   isError: boolean;
   error: Error | null;

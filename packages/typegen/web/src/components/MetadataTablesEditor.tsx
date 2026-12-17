@@ -1,10 +1,4 @@
-import {
-  type ColumnDef,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getSortedRowModel,
-  useReactTable,
-} from "@tanstack/react-table";
+import { type ColumnDef, useTable } from "@tanstack/react-table";
 import { AlertTriangle, Loader2, RefreshCw, Search } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { type Path, useFormContext, useWatch } from "react-hook-form";
@@ -12,6 +6,7 @@ import { useListTables } from "../hooks/useListTables";
 import { useTableMetadata } from "../hooks/useTableMetadata";
 import { useTestConnection } from "../hooks/useTestConnection";
 import type { SingleConfig } from "../lib/config-utils";
+import { type DataGridFeatures, dataGridFeatures } from "../lib/data-grid-features";
 import { MetadataFieldsDialog } from "./MetadataFieldsDialog";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
@@ -39,11 +34,6 @@ interface TableRow {
   fieldCount?: number;
   includedFieldCount?: number;
 }
-
-// Memoize model functions outside component to ensure stable references
-const coreRowModel = getCoreRowModel();
-const sortedRowModel = getSortedRowModel();
-const filteredRowModel = getFilteredRowModel();
 
 // Helper to highlight matching text in search results
 function HighlightedText({ text, highlight }: { text: string; highlight: string }) {
@@ -391,7 +381,7 @@ export function MetadataTablesEditor({ configIndex }: MetadataTablesEditorProps)
   }, [tables, tablesConfig]);
 
   // Define columns for tables table
-  const tablesColumns = useMemo<ColumnDef<TableRow>[]>(
+  const tablesColumns = useMemo<ColumnDef<DataGridFeatures, TableRow>[]>(
     () => [
       {
         accessorKey: "isIncluded",
@@ -526,17 +516,16 @@ export function MetadataTablesEditor({ configIndex }: MetadataTablesEditorProps)
   );
 
   // Create tables table instance
-  const tablesTable = useReactTable({
+  const tablesTable = useTable({
+    features: dataGridFeatures,
     data: tableRows,
     columns: tablesColumns,
-    getCoreRowModel: coreRowModel,
-    getSortedRowModel: sortedRowModel,
-    getFilteredRowModel: filteredRowModel,
     globalFilterFn: "includesString",
     state: {
       globalFilter: searchFilter,
       columnPinning: {
-        right: ["actions"],
+        start: [],
+        end: ["actions"],
       },
     },
     onGlobalFilterChange: setSearchFilter,
