@@ -1,14 +1,14 @@
 import type { ClientPlugin, FFetchOptions as CoreFFetchOptions, Hooks as CoreHooks } from "@fetchkit/ffetch";
-import { circuitPlugin } from "@fetchkit/ffetch/plugins/circuit";
 import { type DedupeHashParams, dedupePlugin } from "@fetchkit/ffetch/plugins/dedupe";
+import { legacyCircuitPlugin } from "./legacy-circuit";
 
 export type { DedupeHashParams } from "@fetchkit/ffetch/plugins/dedupe";
 
 /** ffetch hooks, plus the circuit callbacks ffetch 4 accepted in `hooks`. */
 export type FFetchHooks = CoreHooks & {
-  /** @deprecated Use `plugins: [circuitPlugin({ onCircuitOpen })]` from `@fetchkit/ffetch/plugins/circuit`. */
+  /** Used with `circuit`. A blocked request calls its own hook, or the connection's. */
   onCircuitOpen?: (req: Request) => void | Promise<void>;
-  /** @deprecated Use `plugins: [circuitPlugin({ onCircuitClose })]` from `@fetchkit/ffetch/plugins/circuit`. */
+  /** Used with `circuit`. Connection-level only. */
   onCircuitClose?: (req: Request) => void | Promise<void>;
 };
 
@@ -29,8 +29,10 @@ export type FFetchOptions = Omit<CoreFFetchOptions, "hooks"> & {
   /** Client-level only. */
   dedupeSweepInterval?: number;
   /**
-   * Client-level only.
-   * @deprecated Use `plugins: [circuitPlugin({ threshold, reset })]` from `@fetchkit/ffetch/plugins/circuit`.
+   * Client-level only. Keeps ffetch 4 behavior: the 5xx/429 response that trips the circuit
+   * is still returned (so FileMaker errors such as `SchemaLockedError` are reported), and only
+   * later requests fail with `CircuitOpenError`. ffetch 5's `circuitPlugin` rejects the tripping
+   * request with `CircuitOpenError` instead.
    */
   circuit?: { threshold: number; reset: number };
 };
@@ -77,13 +79,8 @@ export function toCoreFFetchOptions(options: FFetchOptions | undefined): CoreFFe
     }),
   ];
   if (circuit) {
-    legacyPlugins.push(
-      circuitPlugin({
-        ...circuit,
-        onCircuitOpen: onCircuitOpen && (({ request }) => onCircuitOpen(request)),
-        onCircuitClose: onCircuitClose && (({ request }) => onCircuitClose(request)),
-      }),
-    );
+    // ffetch 4 semantics, which differ from ffetch 5's circuitPlugin. See legacyCircuitPlugin.
+    legacyPlugins.push(legacyCircuitPlugin(circuit, { onCircuitOpen, onCircuitClose }));
   }
 
   return {
