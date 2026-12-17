@@ -19,9 +19,7 @@ export interface EnvValues {
 }
 
 type StandardAuth =
-  | { apiKey: string }
-  | { username: string; password: string }
-  | { clarisId: { username: string; password: string } };
+  { apiKey: string } | { username: string; password: string } | { clarisId: { username: string; password: string } };
 
 export type EnvValidationResult =
   | {

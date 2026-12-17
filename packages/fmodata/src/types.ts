@@ -99,8 +99,7 @@ export interface ODataFieldResponse<T> {
 
 // Result pattern for execute responses
 export type Result<T, E = import("./errors").FMODataErrorType> =
-  | { data: T; error: undefined }
-  | { data: undefined; error: E };
+  { data: T; error: undefined } | { data: undefined; error: E };
 
 // Batch operation result types
 export interface BatchItemResult<T> {

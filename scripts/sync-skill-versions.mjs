@@ -43,7 +43,7 @@ for (const packageDir of packageDirs) {
       const content = readFileSync(skillFile, "utf8");
       const nextContent = content.replace(
         /^  library_version:\s*"[^"]*"$/m,
-        `  library_version: "${packageJson.version}"`
+        `  library_version: "${packageJson.version}"`,
       );
 
       if (nextContent === content) continue;

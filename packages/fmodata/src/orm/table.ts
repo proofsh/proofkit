@@ -554,11 +554,12 @@ export type ValidExpandTarget<
   // biome-ignore lint/suspicious/noExplicitAny: Accepts any FMTable configuration
   TargetTable extends FMTable<any, any, any>,
   // biome-ignore lint/suspicious/noExplicitAny: Required for type inference with infer
-> = SourceTable extends FMTable<any, any, infer SourceNavPaths>
-  ? ExtractTableName<TargetTable> extends SourceNavPaths[number]
-    ? TargetTable
-    : never
-  : TargetTable;
+> =
+  SourceTable extends FMTable<any, any, infer SourceNavPaths>
+    ? ExtractTableName<TargetTable> extends SourceNavPaths[number]
+      ? TargetTable
+      : never
+    : TargetTable;
 
 // ============================================================================
 // Helper Functions for Accessing FMTable Internal Properties
