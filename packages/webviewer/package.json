@@ -118,7 +118,7 @@
     "@types/filemaker-webviewer": "^1.0.3",
     "@types/node": "^22.19.5",
     "@types/react": "19.2.7",
-    "knip": "^5.80.2",
+    "knip": "^6.56.2",
     "publint": "^0.3.16",
     "typescript": "^5.9.3",
     "vite": "^8.4.4",

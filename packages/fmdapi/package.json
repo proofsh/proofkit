@@ -96,7 +96,7 @@
     "@types/node": "^22.19.5",
     "@upstash/redis": "^1.41.1",
     "dotenv": "^18.0.10",
-    "knip": "^5.80.2",
+    "knip": "^6.56.2",
     "publint": "^0.3.16",
     "ts-toolbelt": "^9.6.0",
     "typescript": "^5.9.3",
