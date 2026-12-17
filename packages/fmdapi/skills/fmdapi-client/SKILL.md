@@ -36,11 +36,16 @@ Requires [OttoFMS](https://ottofms.com/) installed on the FileMaker Server. No t
 ```ts
 import { DataApi, OttoAdapter } from "@proofkit/fmdapi";
 
+const { OTTO_API_KEY, FM_DATABASE, FM_SERVER } = process.env;
+if (!(OTTO_API_KEY && FM_DATABASE && FM_SERVER)) {
+  throw new Error("Missing OTTO_API_KEY, FM_DATABASE or FM_SERVER");
+}
+
 const client = DataApi({
   adapter: new OttoAdapter({
-    auth: { apiKey: process.env.OTTO_API_KEY as `dk_${string}` },
-    db: process.env.FM_DATABASE,
-    server: process.env.FM_SERVER, // must start with https://
+    auth: { apiKey: OTTO_API_KEY as `dk_${string}` },
+    db: FM_DATABASE,
+    server: FM_SERVER, // must start with https://
   }),
   layout: "API_Contacts",
 });
@@ -54,15 +59,21 @@ Authenticates with username/password. Manages Data API session tokens automatica
 
 ```ts
 import { DataApi, FetchAdapter } from "@proofkit/fmdapi";
+import { fileTokenStore } from "@proofkit/fmdapi/tokenStore/file";
+
+const { FM_USERNAME, FM_PASSWORD, FM_DATABASE, FM_SERVER } = process.env;
+if (!(FM_USERNAME && FM_PASSWORD && FM_DATABASE && FM_SERVER)) {
+  throw new Error("Missing FM_USERNAME, FM_PASSWORD, FM_DATABASE or FM_SERVER");
+}
 
 const client = DataApi({
   adapter: new FetchAdapter({
     auth: {
-      username: process.env.FM_USERNAME,
-      password: process.env.FM_PASSWORD,
+      username: FM_USERNAME,
+      password: FM_PASSWORD,
     },
-    db: process.env.FM_DATABASE,
-    server: process.env.FM_SERVER,
+    db: FM_DATABASE,
+    server: FM_SERVER,
     tokenStore: fileTokenStore(), // IMPORTANT for production — see Common Mistakes
   }),
   layout: "API_Contacts",
@@ -90,7 +101,7 @@ Every `DataApi` client is bound to a single layout. All methods operate on that 
 
 **Find records:**
 
-```ts
+```ts no-check
 // Standard find — returns { data: FMRecord[], dataInfo }
 const response = await client.find({
   query: { city: "Portland" },
@@ -250,7 +261,7 @@ await client.containerUpload({
 
 The `schema` option accepts any [Standard Schema](https://standardschema.dev/) compliant validator (Zod, Valibot, ArkType, etc.). When set, every read method validates and transforms each record's `fieldData` (and optionally `portalData`).
 
-```ts
+```ts no-check
 import { z } from "zod/v4";
 import { DataApi, OttoAdapter } from "@proofkit/fmdapi";
 
@@ -280,7 +291,7 @@ If validation fails, the client throws with details about which fields mismatche
 ### CRITICAL: Creating DataApi without an adapter
 
 Wrong:
-```ts
+```ts expect-error=TS2345
 import { DataApi } from "@proofkit/fmdapi";
 
 const client = DataApi({

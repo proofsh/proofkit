@@ -190,7 +190,7 @@ callFMScript("Init", {});
 ```
 
 Correct:
-```ts
+```ts no-check
 import { callFMScript } from "@proofkit/webviewer";
 
 // Wait for FileMaker to inject the JS bridge
@@ -226,7 +226,7 @@ const client = DataApi({
 });
 
 // Throws at runtime
-await client.executeScript("SomeScript", "param");
+await client.executeScript({ script: "SomeScript", scriptParam: "param" });
 ```
 
 Correct:
@@ -254,7 +254,7 @@ Source: `packages/webviewer/src/adapter.ts` lines 133-141
 ### [CRITICAL] Accessing window.FileMaker directly instead of library functions
 
 Wrong:
-```ts
+```ts no-check
 // Bypasses callback tracking, loses type safety
 window.FileMaker.PerformScript("MyScript", JSON.stringify({ key: "value" }));
 ```

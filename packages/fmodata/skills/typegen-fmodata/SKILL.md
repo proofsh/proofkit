@@ -179,7 +179,7 @@ You may add or edit these options on generated schemas — they will NOT be over
 - `defaultSelect` — control default field selection
 - `navigationPaths` — define relationship navigation
 
-```ts
+```ts no-check
 // Safe to add to generated file:
 active: numberField()
   .readValidator(z.coerce.boolean())

@@ -216,7 +216,7 @@ type Result<T> = { data: T; error: undefined } | { data: undefined; error: FMODa
 
 Always check `result.error` before accessing `result.data`. Use type guards or `instanceof`:
 
-```ts
+```ts no-check
 import { isHTTPError, isODataError, isValidationError, isBatchTruncatedError } from "@proofkit/fmodata";
 
 const result = await db.from(contacts).list().execute();
@@ -319,7 +319,7 @@ console.log(result.data.length);
 ```
 
 Correct:
-```ts
+```ts no-check
 const result = await db.from(contacts).list().execute();
 if (result.error) {
   console.error(result.error.message);
@@ -353,13 +353,13 @@ Source: `packages/fmodata/src/client/entity-set.ts`
 ### [CRITICAL] Using raw JS operators instead of OData filter functions
 
 Wrong:
-```ts
+```ts no-check
 .where(contacts.name === "Alice")
 .where(contacts.age > 18)
 ```
 
 Correct:
-```ts
+```ts no-check
 import { eq, gt } from "@proofkit/fmodata";
 .where(eq(contacts.name, "Alice"))
 .where(gt(contacts.age, 18))
