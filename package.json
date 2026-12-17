@@ -38,7 +38,7 @@
     "@biomejs/biome": "2.6.11",
     "@changesets/cli": "^3.2.0",
     "@types/node": "^22.19.5",
-    "@varlock/1password-plugin": "^0.3.0",
+    "@varlock/1password-plugin": "^2.0.7",
     "husky": "^9.1.7",
     "knip": "^6.56.2",
     "lint-staged": "^17.7.0",
@@ -46,7 +46,7 @@
     "turbo": "^2.8.19",
     "typescript": "^5.9.3",
     "ultracite": "8.3.2",
-    "varlock": "^0.6.4",
+    "varlock": "^1.26.0",
     "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@11.1.1",

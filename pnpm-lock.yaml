@@ -30,8 +30,8 @@ importers:
         specifier: ^22.19.5
         version: 22.20.8
       '@varlock/1password-plugin':
-        specifier: ^0.3.0
-        version: 0.3.5(varlock@0.6.4)
+        specifier: ^2.0.7
+        version: 2.0.7(varlock@1.26.0)
       husky:
         specifier: ^9.1.7
         version: 9.1.7
@@ -54,8 +54,8 @@ importers:
         specifier: 8.3.2
         version: 8.3.2(@biomejs/biome@2.6.11)(prettier@3.10.3)
       varlock:
-        specifier: ^0.6.4
-        version: 0.6.4
+        specifier: ^1.26.0
+        version: 1.26.0
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@22.20.8)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(vite@8.4.4(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
@@ -3606,11 +3606,11 @@ packages:
   '@upstash/redis@1.41.1':
     resolution: {integrity: sha512-HT5ixMRbylOM058GETYbh1DKV0Q5qL5bRf7YpOzpp3VR2YZNoYqsWznPvFWNFQEBTPcGANWoCDvA1+M2f6ub4w==}
 
-  '@varlock/1password-plugin@0.3.5':
-    resolution: {integrity: sha512-JFrNPHdXtHa2VVs/BQ4Yx7gtPhQxkFyoYzejdzeXAxpRgTiQ/4AkdWQOwd+yGL08y+pkl+vQOTUBh2Z5QiUhpA==}
+  '@varlock/1password-plugin@2.0.7':
+    resolution: {integrity: sha512-JWisivEBYq0jEVnlV5eXLsqTcYgpj9FQk4gbEYSDNNhRlWHEUOCRJ++Ap3tszsMjV1kPX5gguuWOd2zSuvfeRw==}
     engines: {node: '>=22'}
     peerDependencies:
-      varlock: ^0.7.3
+      varlock: ^1.25.0
 
   '@varlock/native-helper-darwin@1.24.1':
     resolution: {integrity: sha512-0Xuil7/3Zbv8ZoC0QsUIbQY0oO5LqBggAqq+6ElC9rzQT0yevpTCxhoQYkCRiFlOvaWBegu99wBYTOc4kyDf+Q==}
@@ -6583,11 +6583,6 @@ packages:
   validate-npm-package-name@7.0.2:
     resolution: {integrity: sha512-hVDIBwsRruT73PbK7uP5ebUt+ezEtCmzZz3F59BSr2F6OVFnJ/6h8liuvdLrQ88Xmnk6/+xGGuq+pG9WwTuy3A==}
     engines: {node: ^20.17.0 || >=22.9.0}
-
-  varlock@0.6.4:
-    resolution: {integrity: sha512-WcfIi+Sl0lUcT32xFHGcXPIWqY6m6gKzAi0RAcWMWmMUlUZjiXyX8ekIrLvMYE3Xv9o2QCf/rBQSqZvY1FuzsA==}
-    engines: {bun: '>=1.3.3', node: '>=22'}
-    hasBin: true
 
   varlock@1.26.0:
     resolution: {integrity: sha512-7psnqkd8jA/t86LVwEkd6NJcO8XZbpValZwqC5NdM1Ue8q1z9UCHvPPFnq+OZN+5QqyVwsOFuhkTyAHB5EY/vQ==}
@@ -9608,9 +9603,9 @@ snapshots:
     dependencies:
       uncrypto: 0.1.3
 
-  '@varlock/1password-plugin@0.3.5(varlock@0.6.4)':
+  '@varlock/1password-plugin@2.0.7(varlock@1.26.0)':
     dependencies:
-      varlock: 0.6.4
+      varlock: 1.26.0
 
   '@varlock/native-helper-darwin@1.24.1':
     optional: true
@@ -13046,8 +13041,6 @@ snapshots:
   validate-npm-package-name@5.0.1: {}
 
   validate-npm-package-name@7.0.2: {}
-
-  varlock@0.6.4: {}
 
   varlock@1.26.0:
     optionalDependencies:
