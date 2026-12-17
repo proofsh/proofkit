@@ -10,12 +10,12 @@ import { BooleanCell } from "./BooleanCell";
 import type { FieldRow } from "./types";
 
 interface CreateFieldsColumnsOptions {
-  toggleFieldExclude: (fieldName: string, exclude: boolean) => void;
-  setFieldTypeOverride: (fieldName: string, typeOverride: string | undefined) => void;
-  includeAllFields: () => void;
-  excludeAllFields: () => void;
-  allFieldsIncluded: boolean;
   allFieldsExcluded: boolean;
+  allFieldsIncluded: boolean;
+  excludeAllFields: () => void;
+  includeAllFields: () => void;
+  setFieldTypeOverride: (fieldName: string, typeOverride: string | undefined) => void;
+  toggleFieldExclude: (fieldName: string, exclude: boolean) => void;
 }
 
 /**
@@ -90,7 +90,7 @@ export function createFieldsColumns({
         const row = info.row.original;
         return (
           <div className="flex items-center gap-2">
-            {row.primaryKey && <Key className="size-4 text-muted-foreground" />}
+            {row.primaryKey && <Key className="text-muted-foreground size-4" />}
             <span className={`font-medium ${row.isExcluded ? "text-muted-foreground/50 italic" : ""}`}>
               {info.getValue() as string}
             </span>

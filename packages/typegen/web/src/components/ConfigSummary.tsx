@@ -25,7 +25,7 @@ export function ConfigSummary({ config }: { config: SingleConfig }) {
       {config.configName ? (
         <>
           <h2>{config.configName}</h2>
-          <p className="inline-flex items-center gap-1 text-muted-foreground text-sm">
+          <p className="text-muted-foreground inline-flex items-center gap-1 text-sm">
             <Folder className="size-3" />
             {config.path}
           </p>

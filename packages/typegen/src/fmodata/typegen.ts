@@ -3,7 +3,8 @@ import type { z } from "zod/v4";
 import type { FmodataConfig, typegenConfig } from "../types";
 import { downloadTableMetadata } from "./downloadMetadata";
 import { generateODataTypes } from "./generateODataTypes";
-import { type ParsedMetadata, parseMetadata } from "./parseMetadata";
+import type { ParsedMetadata } from "./parseMetadata";
+import { parseMetadata } from "./parseMetadata";
 
 type GlobalOptions = Omit<z.infer<typeof typegenConfig>, "config">;
 

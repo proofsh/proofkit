@@ -24,7 +24,7 @@ export function LayoutItemEditor({ configIndex, layoutIndex, onRemove }: LayoutI
     <div className="space-y-4 rounded-lg border p-4">
       <div className="flex items-center justify-between">
         <div>
-          <h4 className="font-medium text-base">{schemaName || `Layout ${layoutIndex + 1}`}</h4>
+          <h4 className="text-base font-medium">{schemaName || `Layout ${layoutIndex + 1}`}</h4>
           <div className="text-muted-foreground text-sm">
             {layoutName ? layoutName : <span className="italic">No layout selected</span>}
           </div>

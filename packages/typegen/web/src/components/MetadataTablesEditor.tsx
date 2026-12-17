@@ -1,12 +1,15 @@
-import { type ColumnDef, useTable } from "@tanstack/react-table";
+import type { ColumnDef } from "@tanstack/react-table";
+import { useTable } from "@tanstack/react-table";
 import { AlertTriangle, Loader2, RefreshCw, Search } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { type Path, useFormContext, useWatch } from "react-hook-form";
+import type { Path } from "react-hook-form";
+import { useFormContext, useWatch } from "react-hook-form";
 import { useListTables } from "../hooks/useListTables";
 import { useTableMetadata } from "../hooks/useTableMetadata";
 import { useTestConnection } from "../hooks/useTestConnection";
 import type { SingleConfig } from "../lib/config-utils";
-import { type DataGridFeatures, dataGridFeatures } from "../lib/data-grid-features";
+import type { DataGridFeatures } from "../lib/data-grid-features";
+import { dataGridFeatures } from "../lib/data-grid-features";
 import { MetadataFieldsDialog } from "./MetadataFieldsDialog";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
@@ -29,10 +32,10 @@ interface MetadataTablesEditorProps {
 }
 
 interface TableRow {
-  tableName: string;
-  isIncluded: boolean;
   fieldCount?: number;
   includedFieldCount?: number;
+  isIncluded: boolean;
+  tableName: string;
 }
 
 // Helper to highlight matching text in search results
@@ -97,17 +100,17 @@ function FieldCountCell({
 
   const fieldCount = useMemo(() => {
     if (!(parsedMetadata?.entitySets && parsedMetadata?.entityTypes)) {
-      return undefined;
+      return;
     }
 
     const entitySet = Object.values(parsedMetadata.entitySets).find((es) => es.Name === tableName);
     if (!entitySet) {
-      return undefined;
+      return;
     }
 
     const entityType = parsedMetadata.entityTypes[entitySet.EntityType];
     if (!entityType?.Properties) {
-      return undefined;
+      return;
     }
 
     const properties = entityType.Properties;
@@ -118,12 +121,11 @@ function FieldCountCell({
     if (typeof properties === "object") {
       return Object.keys(properties).length;
     }
-    return undefined;
   }, [parsedMetadata, tableName]);
 
   const includedFieldCount = useMemo(() => {
     if (fieldCount === undefined) {
-      return undefined;
+      return;
     }
 
     if (effectiveIncludeAllFieldsByDefault) {
@@ -535,8 +537,8 @@ export function MetadataTablesEditor({ configIndex }: MetadataTablesEditorProps)
   if (isLoadingTables && shouldLoadTables) {
     return (
       <div className="space-y-4">
-        <h3 className="font-semibold text-lg">OData Tables</h3>
-        <div className="flex items-center gap-2 text-muted-foreground text-sm">
+        <h3 className="text-lg font-semibold">OData Tables</h3>
+        <div className="text-muted-foreground flex items-center gap-2 text-sm">
           <Loader2 className="h-4 w-4 animate-spin" />
           <span>Loading tables...</span>
         </div>
@@ -548,8 +550,8 @@ export function MetadataTablesEditor({ configIndex }: MetadataTablesEditorProps)
   if (isErrorTables && shouldLoadTables) {
     return (
       <div className="space-y-4">
-        <h3 className="font-semibold text-lg">OData Tables</h3>
-        <div className="rounded-md border border-destructive/50 bg-destructive/10 p-4 text-destructive text-sm">
+        <h3 className="text-lg font-semibold">OData Tables</h3>
+        <div className="border-destructive/50 bg-destructive/10 text-destructive rounded-md border p-4 text-sm">
           <div className="flex items-start gap-2">
             <AlertTriangle className="mt-0.5 h-4 w-4 flex-shrink-0" />
             <div className="flex-1">
@@ -572,7 +574,7 @@ export function MetadataTablesEditor({ configIndex }: MetadataTablesEditorProps)
     if (hasConnectionError) {
       return (
         <div className="space-y-4">
-          <h3 className="font-semibold text-lg">OData Tables</h3>
+          <h3 className="text-lg font-semibold">OData Tables</h3>
           <div className="rounded-md border border-yellow-500/50 bg-yellow-500/10 p-2 text-sm text-yellow-700 dark:text-yellow-400">
             <div className="flex items-start gap-2">
               <AlertTriangle className="mt-0.5 h-4 w-4 flex-shrink-0" />
@@ -595,10 +597,10 @@ export function MetadataTablesEditor({ configIndex }: MetadataTablesEditorProps)
     return (
       <div className="mx-auto w-full space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="font-semibold text-lg">OData Tables</h3>
+          <h3 className="text-lg font-semibold">OData Tables</h3>
         </div>
-        <div className="mx-auto w-full rounded-md border border-border bg-muted/50 p-4 text-center">
-          <p className="mb-4 text-muted-foreground text-sm">
+        <div className="border-border bg-muted/50 mx-auto w-full rounded-md border p-4 text-center">
+          <p className="text-muted-foreground mb-4 text-sm">
             Your connection looks good! Click the button below to pick the tables you want to generate types for.
           </p>
           <Button
@@ -626,7 +628,7 @@ export function MetadataTablesEditor({ configIndex }: MetadataTablesEditorProps)
   if (!tables || tables.length === 0) {
     return (
       <div className="space-y-4">
-        <h3 className="font-semibold text-lg">OData Tables</h3>
+        <h3 className="text-lg font-semibold">OData Tables</h3>
         <p className="text-muted-foreground text-sm">No tables found in database.</p>
       </div>
     );
@@ -636,7 +638,7 @@ export function MetadataTablesEditor({ configIndex }: MetadataTablesEditorProps)
     <>
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="flex items-center gap-2 font-semibold text-lg">
+          <h3 className="flex items-center gap-2 text-lg font-semibold">
             OData Tables{" "}
             <Badge size="sm" variant="secondary">
               {tableRows.filter((t) => t.isIncluded).length} selected

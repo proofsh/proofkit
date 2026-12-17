@@ -330,13 +330,11 @@ describe("Expand API Specification", () => {
       const result = await mockDb
         .from(contactsReal)
         .get("B5BFBC89-03E0-47FC-ABB6-D51401730227")
-        .expand(usersReal, (usersBuilder) => {
-          return usersBuilder
+        .expand(usersReal, (usersBuilder) =>
+          usersBuilder
             .select({ name: usersReal.name, id: usersReal.id })
-            .expand(userCustomer, (customerBuilder) => {
-              return customerBuilder.select({ name: userCustomer.name });
-            });
-        })
+            .expand(userCustomer, (customerBuilder) => customerBuilder.select({ name: userCustomer.name })),
+        )
         .execute();
 
       assert(result.data, "Result data should be defined");
@@ -391,9 +389,9 @@ describe("Expand API Specification", () => {
         .list()
         .expand(usersReal, (usersBuilder) => {
           // No select on users - all fields should be returned
-          return usersBuilder.expand(userCustomer, (customerBuilder) => {
-            return customerBuilder.select({ name: userCustomer.name });
-          });
+          return usersBuilder.expand(userCustomer, (customerBuilder) =>
+            customerBuilder.select({ name: userCustomer.name }),
+          );
         })
         .execute();
 

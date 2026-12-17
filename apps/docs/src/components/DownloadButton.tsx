@@ -43,8 +43,8 @@ const detectPlatform = (): Platform => {
 export type DownloadButtonVariant = "dark" | "light";
 
 interface DownloadButtonProps {
-  variant?: DownloadButtonVariant;
   className?: string;
+  variant?: DownloadButtonVariant;
 }
 
 const variantStyles: Record<DownloadButtonVariant, { primary: string; chevron: string }> = {
@@ -85,7 +85,7 @@ export function DownloadButton({ variant = "light", className }: DownloadButtonP
     <>
       <ButtonGroup className={className}>
         <button
-          className={cn("inline-flex items-center gap-3 rounded-l-full font-semibold text-base", styles.primary)}
+          className={cn("inline-flex items-center gap-3 rounded-l-full text-base font-semibold", styles.primary)}
           onClick={() => openDialog(platform)}
           type="button"
         >

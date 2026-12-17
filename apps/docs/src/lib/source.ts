@@ -1,6 +1,5 @@
 // import { createReactComponent, iconsList,   } from "@tabler/icons-react"; // Remove this
 
-// biome-ignore lint/performance/noNamespaceImport: suggestion from docs
 import * as TablerIcons from "@tabler/icons-react"; // Add this
 import { loader } from "fumadocs-core/source";
 import { pageSchema } from "fumadocs-core/source/schema";

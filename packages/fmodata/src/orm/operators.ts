@@ -1,5 +1,6 @@
 import { needsFieldQuoting } from "../client/builders/select-utils";
-import { type Column, ColumnFunction, isColumn, isColumnFunction } from "./column";
+import type { Column } from "./column";
+import { ColumnFunction, isColumn, isColumnFunction } from "./column";
 
 /**
  * FilterExpression represents a filter condition that can be used in where() clauses.
@@ -193,7 +194,7 @@ export class FilterExpression {
           // Validation succeeded, use transformed value
           value = result.value;
         }
-      } catch (_error) {
+      } catch {
         // If validation throws, use the original value (will likely cause a query error)
         // This maintains backward compatibility and allows the server to handle validation
         value = operand;

@@ -14,18 +14,18 @@ const OTTO_PREFIX_REGEX = /^\/otto/;
 const FMPRO_EXT_REGEX = /\.fmp12/;
 
 export interface RequestConfig {
-  method: string;
-  url: string;
   body?: string;
   headers?: Record<string, string>;
+  method: string;
+  url: string;
 }
 
 export interface ParsedBatchResponse {
-  status: number;
-  statusText: string;
-  headers: Record<string, string>;
   // biome-ignore lint/suspicious/noExplicitAny: Dynamic response body type from OData API
   body: any;
+  headers: Record<string, string>;
+  status: number;
+  statusText: string;
 }
 
 /**
@@ -318,8 +318,8 @@ function parseHeaders(lines: string[]): Record<string, string> {
   for (const line of lines) {
     const colonIndex = line.indexOf(":");
     if (colonIndex > 0) {
-      const key = line.substring(0, colonIndex).trim();
-      const value = line.substring(colonIndex + 1).trim();
+      const key = line.slice(0, colonIndex).trim();
+      const value = line.slice(colonIndex + 1).trim();
       headers[key.toLowerCase()] = value;
     }
   }

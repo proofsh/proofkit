@@ -5,37 +5,37 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
 
 interface EmptyStateProps {
-  variant: "file-missing" | "empty-config";
   configPath?: string;
   onAddFmdapi?: () => void;
   onAddFmodata?: () => void;
+  variant: "file-missing" | "empty-config";
 }
 
 export function EmptyState({ variant, configPath, onAddFmdapi, onAddFmodata }: EmptyStateProps) {
   if (variant === "file-missing") {
     return (
       <div className="flex flex-col items-center justify-center px-4 py-16">
-        <div className="mb-6 rounded-full bg-muted p-6">
-          <FileText className="h-12 w-12 text-muted-foreground" />
+        <div className="bg-muted mb-6 rounded-full p-6">
+          <FileText className="text-muted-foreground h-12 w-12" />
         </div>
-        <h2 className="mb-2 font-semibold text-2xl">No Config File Found</h2>
-        <p className="mb-4 max-w-md text-center text-muted-foreground">
+        <h2 className="mb-2 text-2xl font-semibold">No Config File Found</h2>
+        <p className="text-muted-foreground mb-4 max-w-md text-center">
           A config file will be created at the{" "}
           <Tooltip>
             <TooltipTrigger asChild>
-              <span className="cursor-help border-muted-foreground border-b border-dotted">
+              <span className="border-muted-foreground cursor-help border-b border-dotted">
                 current working directory
               </span>
             </TooltipTrigger>
             <TooltipContent className="max-w-md">
-              <p className="break-all font-mono text-xs">{configPath || "proofkit-typegen.config.json"}</p>
+              <p className="font-mono text-xs break-all">{configPath || "proofkit-typegen.config.json"}</p>
             </TooltipContent>
           </Tooltip>
           .
         </p>
-        <p className="mb-8 max-w-md text-center text-muted-foreground text-xs">
+        <p className="text-muted-foreground mb-8 max-w-md text-center text-xs">
           Want to create it somewhere else? <br />
-          Restart the server with the <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">--config</code>{" "}
+          Restart the server with the <code className="bg-muted rounded px-1.5 py-0.5 font-mono text-xs">--config</code>{" "}
           option and specify a file path.
         </p>
         {(onAddFmdapi || onAddFmodata) && (
@@ -50,7 +50,7 @@ export function EmptyState({ variant, configPath, onAddFmdapi, onAddFmodata }: E
               {onAddFmdapi && (
                 <DropdownMenuItem className="flex cursor-pointer flex-col items-start gap-1 p-4" onClick={onAddFmdapi}>
                   <div className="flex items-center gap-2">
-                    <p className="font-semibold text-base">Data API</p>
+                    <p className="text-base font-semibold">Data API</p>
                     <Badge appearance="light" shape="circle" variant="info">
                       Legacy
                     </Badge>
@@ -61,7 +61,7 @@ export function EmptyState({ variant, configPath, onAddFmdapi, onAddFmodata }: E
               {onAddFmodata && (
                 <DropdownMenuItem className="flex cursor-pointer flex-col items-start gap-1 p-4" onClick={onAddFmodata}>
                   <div className="flex items-center gap-2">
-                    <p className="font-semibold text-base">OData</p>
+                    <p className="text-base font-semibold">OData</p>
                     <Badge appearance="light" shape="circle" variant="success">
                       New
                     </Badge>
@@ -81,11 +81,11 @@ export function EmptyState({ variant, configPath, onAddFmdapi, onAddFmodata }: E
   // Empty config state
   return (
     <div className="flex flex-col items-center justify-center px-4 py-16">
-      <div className="mb-6 rounded-full bg-muted p-6">
-        <Database className="h-12 w-12 text-muted-foreground" />
+      <div className="bg-muted mb-6 rounded-full p-6">
+        <Database className="text-muted-foreground h-12 w-12" />
       </div>
-      <h2 className="mb-2 font-semibold text-2xl">No Connections Yet</h2>
-      <p className="mb-8 max-w-md text-center text-muted-foreground">
+      <h2 className="mb-2 text-2xl font-semibold">No Connections Yet</h2>
+      <p className="text-muted-foreground mb-8 max-w-md text-center">
         Add your first FileMaker connection to get started
       </p>
       {(onAddFmdapi || onAddFmodata) && (
@@ -100,7 +100,7 @@ export function EmptyState({ variant, configPath, onAddFmdapi, onAddFmodata }: E
             {onAddFmdapi && (
               <DropdownMenuItem className="flex cursor-pointer flex-col items-start gap-1 p-4" onClick={onAddFmdapi}>
                 <div className="flex items-center gap-2">
-                  <p className="font-semibold text-base">Data API</p>
+                  <p className="text-base font-semibold">Data API</p>
                   <Badge appearance="light" shape="circle" variant="info">
                     Legacy
                   </Badge>
@@ -111,7 +111,7 @@ export function EmptyState({ variant, configPath, onAddFmdapi, onAddFmodata }: E
             {onAddFmodata && (
               <DropdownMenuItem className="flex cursor-pointer flex-col items-start gap-1 p-4" onClick={onAddFmodata}>
                 <div className="flex items-center gap-2">
-                  <p className="font-semibold text-base">OData</p>
+                  <p className="text-base font-semibold">OData</p>
                   <Badge appearance="light" shape="circle" variant="success">
                     New
                   </Badge>

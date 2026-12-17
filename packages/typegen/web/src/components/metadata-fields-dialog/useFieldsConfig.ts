@@ -1,43 +1,44 @@
 import { useCallback, useMemo } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 import type { SingleConfig } from "../../lib/config-utils";
-import { EMPTY_FIELDS_CONFIG, type FieldConfig, type FieldRow, type TableConfig } from "./types";
+import type { FieldConfig, FieldRow, TableConfig } from "./types";
+import { EMPTY_FIELDS_CONFIG } from "./types";
 
 interface UseFieldsConfigProps {
   configIndex: number;
-  tableName: string | null;
   fieldsData: FieldRow[];
+  tableName: string | null;
 }
 
 interface UseFieldsConfigReturn {
+  /** Check if all fields are excluded */
+  allFieldsExcluded: boolean;
+  /** Check if all fields are included */
+  allFieldsIncluded: boolean;
+  /** All tables configuration */
+  allTablesConfig: TableConfig[] | undefined;
+  /** Config type (fmodata, fmdapi, etc.) */
+  configType: string | undefined;
+  /** Computed table index that accounts for when table is being initialized */
+  currentTableIndex: number;
+  /** Effective includeAllFieldsByDefault (table-level or top-level) */
+  effectiveIncludeAllFieldsByDefault: boolean;
+  /** Exclude all fields */
+  excludeAllFields: () => void;
+  /** Field configurations for the current table */
+  fieldsConfig: FieldConfig[];
+  /** Include all fields */
+  includeAllFields: () => void;
+  /** Set field type override */
+  setFieldTypeOverride: (fieldName: string, typeOverride: string | undefined) => void;
   /** Current table configuration */
   tableConfig: TableConfig | undefined;
   /** Index of the current table in the tables array */
   tableIndex: number;
-  /** Computed table index that accounts for when table is being initialized */
-  currentTableIndex: number;
-  /** Field configurations for the current table */
-  fieldsConfig: FieldConfig[];
-  /** Config type (fmodata, fmdapi, etc.) */
-  configType: string | undefined;
-  /** Top-level includeAllFieldsByDefault value */
-  topLevelIncludeAllFieldsByDefault: boolean | undefined;
-  /** Effective includeAllFieldsByDefault (table-level or top-level) */
-  effectiveIncludeAllFieldsByDefault: boolean;
-  /** All tables configuration */
-  allTablesConfig: TableConfig[] | undefined;
   /** Toggle field exclusion */
   toggleFieldExclude: (fieldName: string, exclude: boolean) => void;
-  /** Set field type override */
-  setFieldTypeOverride: (fieldName: string, typeOverride: string | undefined) => void;
-  /** Include all fields */
-  includeAllFields: () => void;
-  /** Exclude all fields */
-  excludeAllFields: () => void;
-  /** Check if all fields are included */
-  allFieldsIncluded: boolean;
-  /** Check if all fields are excluded */
-  allFieldsExcluded: boolean;
+  /** Top-level includeAllFieldsByDefault value */
+  topLevelIncludeAllFieldsByDefault: boolean | undefined;
 }
 
 export function useFieldsConfig({ configIndex, tableName, fieldsData }: UseFieldsConfigProps): UseFieldsConfigReturn {
@@ -64,7 +65,7 @@ export function useFieldsConfig({ configIndex, tableName, fieldsData }: UseField
   // Extract the specific table's config
   const tableConfig = useMemo(() => {
     if (!(tableName && allTablesConfig && Array.isArray(allTablesConfig))) {
-      return undefined;
+      return;
     }
     return allTablesConfig.find((t) => t?.tableName === tableName);
   }, [tableName, allTablesConfig]);
@@ -94,18 +95,21 @@ export function useFieldsConfig({ configIndex, tableName, fieldsData }: UseField
   }, [tableConfig]);
 
   // Get the effective includeAllFieldsByDefault value
-  const effectiveIncludeAllFieldsByDefault = useMemo(() => {
-    return tableConfig?.includeAllFieldsByDefault ?? topLevelIncludeAllFieldsByDefault ?? true;
-  }, [tableConfig?.includeAllFieldsByDefault, topLevelIncludeAllFieldsByDefault]);
+  const effectiveIncludeAllFieldsByDefault = useMemo(
+    () => tableConfig?.includeAllFieldsByDefault ?? topLevelIncludeAllFieldsByDefault ?? true,
+    [tableConfig?.includeAllFieldsByDefault, topLevelIncludeAllFieldsByDefault],
+  );
 
   // Check if all fields are included or excluded
-  const allFieldsIncluded = useMemo(() => {
-    return fieldsData.length > 0 && fieldsData.every((row) => !row.isExcluded);
-  }, [fieldsData]);
+  const allFieldsIncluded = useMemo(
+    () => fieldsData.length > 0 && fieldsData.every((row) => !row.isExcluded),
+    [fieldsData],
+  );
 
-  const allFieldsExcluded = useMemo(() => {
-    return fieldsData.length > 0 && fieldsData.every((row) => row.isExcluded);
-  }, [fieldsData]);
+  const allFieldsExcluded = useMemo(
+    () => fieldsData.length > 0 && fieldsData.every((row) => row.isExcluded),
+    [fieldsData],
+  );
 
   // Helper to toggle field exclusion
   const toggleFieldExclude = useCallback(

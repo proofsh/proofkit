@@ -4,16 +4,16 @@ import memoryStore from "../src/tokenStore/memory";
 
 describe("try to init client", () => {
   test("without server", () => {
-    expect(() => {
-      return DataApi({
+    expect(() =>
+      DataApi({
         adapter: new OttoAdapter({
           auth: { apiKey: "dk_anything" },
           db: "anything",
           server: "",
         }),
         layout: "customer",
-      });
-    }).toThrow();
+      }),
+    ).toThrow();
   });
   test("without https", () => {
     expect(() =>

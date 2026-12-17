@@ -91,7 +91,7 @@ export function ConfigEditor({ index, onRemove }: ConfigEditorProps) {
   return (
     <div className="space-y-6">
       {configErrors?.root && (
-        <div className="rounded-md border border-destructive/50 bg-destructive/10 p-4 text-destructive text-sm">
+        <div className="border-destructive/50 bg-destructive/10 text-destructive rounded-md border p-4 text-sm">
           <strong>Error:</strong> {configErrors.root.message}
         </div>
       )}
@@ -101,7 +101,7 @@ export function ConfigEditor({ index, onRemove }: ConfigEditorProps) {
         <div className="space-y-4">
           <div className="flex items-center justify-between overflow-visible pt-3 pr-1">
             <div className="space-y-1">
-              <h3 className="font-semibold text-lg">General Settings</h3>
+              <h3 className="text-lg font-semibold">General Settings</h3>
             </div>
 
             <div className="flex items-center gap-2">
@@ -205,13 +205,13 @@ export function ConfigEditor({ index, onRemove }: ConfigEditorProps) {
                               thumbClassName="rounded-md"
                             />
                             <SwitchIndicator
-                              className="w-1/2 text-accent-foreground peer-data-[state=checked]:text-primary"
+                              className="text-accent-foreground peer-data-[state=checked]:text-primary w-1/2"
                               state="off"
                             >
                               Full Client
                             </SwitchIndicator>
                             <SwitchIndicator
-                              className="w-1/2 text-accent-foreground peer-data-[state=unchecked]:text-primary"
+                              className="text-accent-foreground peer-data-[state=unchecked]:text-primary w-1/2"
                               state="on"
                             >
                               Types Only

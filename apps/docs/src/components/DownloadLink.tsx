@@ -24,7 +24,7 @@ export function DownloadLink() {
   return (
     <>
       <button
-        className="inline-flex items-center gap-1.5 rounded-md border border-gray-300 px-3 py-1.5 font-medium text-sm transition hover:bg-gray-100 dark:border-white/15 dark:hover:bg-white/10"
+        className="inline-flex items-center gap-1.5 rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium transition hover:bg-gray-100 dark:border-white/15 dark:hover:bg-white/10"
         onClick={() => setOpen(true)}
         type="button"
       >

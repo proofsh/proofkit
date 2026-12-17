@@ -16,12 +16,12 @@ import type {
 } from "../types";
 import { getAcceptHeader } from "../types";
 import { validateAndTransformInput, validateSingleResponse } from "../validation";
+import type { RecordLocator } from "./builders/mutation-helpers";
 import {
   buildMutationUrl,
   extractAffectedRows,
   mergeMutationExecuteOptions,
   mergePreferHeaderValues,
-  type RecordLocator,
   resolveMutationTableId,
 } from "./builders/mutation-helpers";
 import { normalizeDatabasePath } from "./database-name";

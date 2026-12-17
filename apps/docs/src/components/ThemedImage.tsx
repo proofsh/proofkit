@@ -2,12 +2,12 @@ import Image from "next/image";
 import { cn } from "../lib/cn";
 
 interface ThemedImageProps {
-  lightSrc: string;
-  darkSrc: string;
   alt: string;
-  width: number;
-  height: number;
   className?: string;
+  darkSrc: string;
+  height: number;
+  lightSrc: string;
+  width: number;
 }
 
 export function ThemedImage({ lightSrc, darkSrc, alt, width, height, className }: ThemedImageProps) {

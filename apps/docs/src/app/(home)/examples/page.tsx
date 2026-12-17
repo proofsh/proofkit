@@ -85,10 +85,10 @@ export default function ExamplesPage() {
       <section className="py-24 pb-16">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-3xl text-center">
-            <h1 className="text-balance font-bold text-4xl tracking-tight sm:text-5xl md:text-6xl">
+            <h1 className="text-4xl font-bold tracking-tight text-balance sm:text-5xl md:text-6xl">
               What You Can Build
             </h1>
-            <p className="mt-6 text-gray-600 text-lg leading-8 dark:text-white/60">
+            <p className="mt-6 text-lg leading-8 text-gray-600 dark:text-white/60">
               Examples of modern web UI you can build for FileMaker with Agentic Coding and a modern web stack.
             </p>
           </div>
@@ -99,22 +99,22 @@ export default function ExamplesPage() {
       <section className="bg-gray-50 py-16 dark:bg-gray-950">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="mb-8 max-w-2xl">
-            <p className="font-semibold text-[#D15ABB] text-sm uppercase tracking-[0.18em]">Featured examples</p>
-            <h2 className="mt-3 font-bold text-2xl tracking-tight sm:text-3xl">Start with complete app patterns</h2>
-            <p className="mt-3 text-gray-600 leading-7 dark:text-white/60">
+            <p className="text-sm font-semibold tracking-[0.18em] text-[#D15ABB] uppercase">Featured examples</p>
+            <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">Start with complete app patterns</h2>
+            <p className="mt-3 leading-7 text-gray-600 dark:text-white/60">
               These examples show the richest FileMaker web viewer experiences: record workspaces, approval flows,
               document management, inventory, and power-user command surfaces.
             </p>
           </div>
           <ExamplesGallery examples={featuredExamples} />
 
-          <div className="mt-16 border-gray-200 border-t pt-12 dark:border-white/10">
+          <div className="mt-16 border-t border-gray-200 pt-12 dark:border-white/10">
             <div className="mb-8 max-w-2xl">
-              <p className="font-semibold text-gray-500 text-sm uppercase tracking-[0.18em] dark:text-white/40">
+              <p className="text-sm font-semibold tracking-[0.18em] text-gray-500 uppercase dark:text-white/40">
                 More patterns
               </p>
-              <h2 className="mt-3 font-bold text-2xl tracking-tight sm:text-3xl">Explore focused UI building blocks</h2>
-              <p className="mt-3 text-gray-600 leading-7 dark:text-white/60">
+              <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">Explore focused UI building blocks</h2>
+              <p className="mt-3 leading-7 text-gray-600 dark:text-white/60">
                 Use these as reusable patterns for scheduling, dashboards, reporting, kanban workflows, and dense data
                 browsing.
               </p>
@@ -130,7 +130,7 @@ export default function ExamplesPage() {
       <section className="bg-gray-50 py-24 dark:bg-gray-950">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="font-bold text-2xl sm:text-3xl">Ready to build your own?</h2>
+            <h2 className="text-2xl font-bold sm:text-3xl">Ready to build your own?</h2>
             <div className="mt-8 flex justify-center">
               <DownloadButton variant="light" />
             </div>

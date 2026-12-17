@@ -20,8 +20,8 @@ export const getLayoutMetadata = async (args: {
   valueLists?: ValueListsOptions;
 }) => {
   const schemaReducer: F.Function<[clientTypes.FieldMetaData[]], TSchema[]> = (schema) =>
-    schema.reduce((acc, field) => {
-      if (acc.find((o) => o.name === field.name)) {
+    schema.reduce<TSchema[]>((acc, field) => {
+      if (acc.some((o) => o.name === field.name)) {
         return acc; // skip duplicates
       }
       if (meta && field.valueList && meta.valueLists && valueLists !== "ignore") {
@@ -39,7 +39,7 @@ export const getLayoutMetadata = async (args: {
         type: field.result === "number" ? "fmnumber" : "string",
       });
       return acc;
-    }, [] as TSchema[]);
+    }, []);
 
   const { client, valueLists = "ignore" } = args;
   const meta = await client.layoutMetadata().catch((err) => {
@@ -68,16 +68,13 @@ export const getLayoutMetadata = async (args: {
       values: vl.values.map((o) => o.value),
     })) ?? [];
   // remove duplicates from valueListValues
-  const valueListValuesUnique = valueListValues.reduce(
-    (acc, vl) => {
-      if (acc.find((o) => o.name === vl.name)) {
-        return acc;
-      }
-      acc.push(vl);
+  const valueListValuesUnique = valueListValues.reduce<typeof valueListValues>((acc, vl) => {
+    if (acc.some((o) => o.name === vl.name)) {
       return acc;
-    },
-    [] as typeof valueListValues,
-  );
+    }
+    acc.push(vl);
+    return acc;
+  }, []);
 
   return { schema, portalSchema, valueLists: valueListValuesUnique };
 };

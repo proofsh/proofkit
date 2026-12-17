@@ -39,7 +39,7 @@ function Node({
 export function AgentWorkflowLoop() {
   return (
     <div
-      className="my-4 overflow-auto rounded-xl border bg-fd-card p-4 text-fd-foreground"
+      className="bg-fd-card text-fd-foreground my-4 overflow-auto rounded-xl border p-4"
       style={
         {
           "--line": "color-mix(in srgb, var(--color-fd-foreground) 50%, var(--color-fd-card))",

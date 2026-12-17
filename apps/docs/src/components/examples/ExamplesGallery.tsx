@@ -3,7 +3,8 @@
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { DesktopWindowFrame } from "@/components/examples/DesktopWindowFrame";
-import { ExampleLightbox, type LiveExample, liveExamples } from "@/components/examples/ExampleShowcaseGrid";
+import type { LiveExample } from "@/components/examples/ExampleShowcaseGrid";
+import { ExampleLightbox, liveExamples } from "@/components/examples/ExampleShowcaseGrid";
 import { cn } from "@/lib/utils";
 
 interface ExampleCatalogItem {
@@ -77,16 +78,16 @@ function ExampleCatalogCard({
       className={cn(
         "overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-white/10 dark:bg-white/[0.03]",
         liveExample &&
-          "group transition hover:-translate-y-1 hover:border-[#D15ABB]/40 hover:shadow-[#D15ABB]/10 hover:shadow-xl",
+          "group transition hover:-translate-y-1 hover:border-[#D15ABB]/40 hover:shadow-xl hover:shadow-[#D15ABB]/10",
       )}
     >
-      <div className="relative flex aspect-video items-center justify-center overflow-hidden border-gray-100 border-b bg-gray-50 dark:border-white/10 dark:bg-white/[0.02]">
+      <div className="relative flex aspect-video items-center justify-center overflow-hidden border-b border-gray-100 bg-gray-50 dark:border-white/10 dark:bg-white/[0.02]">
         {liveExample ? (
           <>
             <ExampleWindowPreview example={liveExample} />
             <button
               aria-label={`Open ${example.title} example`}
-              className="absolute inset-0 z-10 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D15ABB] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black"
+              className="absolute inset-0 z-10 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#D15ABB] focus-visible:ring-offset-2 focus-visible:outline-none dark:focus-visible:ring-offset-black"
               onClick={onOpen}
               type="button"
             />
@@ -95,12 +96,12 @@ function ExampleCatalogCard({
             </span>
           </>
         ) : (
-          <span className="text-gray-400 text-sm dark:text-white/25">[Example preview: {example.title}]</span>
+          <span className="text-sm text-gray-400 dark:text-white/25">[Example preview: {example.title}]</span>
         )}
       </div>
       <div className="p-5">
         <h3 className="font-semibold">{example.title}</h3>
-        <p className="mt-1 text-gray-500 text-sm dark:text-white/50">{example.desc}</p>
+        <p className="mt-1 text-sm text-gray-500 dark:text-white/50">{example.desc}</p>
       </div>
     </div>
   );

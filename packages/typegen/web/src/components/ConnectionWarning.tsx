@@ -15,16 +15,16 @@ export function ConnectionWarning({ onRefresh }: ConnectionWarningProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-background/50 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-lg border border-destructive/50 bg-destructive/10 p-8 shadow-lg">
+    <div className="bg-background/50 fixed inset-0 z-[100] flex items-center justify-center p-4 backdrop-blur-sm">
+      <div className="border-destructive/50 bg-destructive/10 w-full max-w-md rounded-lg border p-8 shadow-lg">
         <div className="flex items-start gap-4">
-          <AlertTriangle className="mt-0.5 h-6 w-6 flex-shrink-0 text-destructive" />
+          <AlertTriangle className="text-destructive mt-0.5 h-6 w-6 flex-shrink-0" />
           <div className="flex-1">
-            <h2 className="mb-3 font-semibold text-2xl text-destructive">UI Server Unavailable</h2>
-            <p className="mb-6 text-destructive/90">Did you stop the @proofkit/typegen ui command?</p>
+            <h2 className="text-destructive mb-3 text-2xl font-semibold">UI Server Unavailable</h2>
+            <p className="text-destructive/90 mb-6">Did you stop the @proofkit/typegen ui command?</p>
             <div className="space-y-3">
               <p className="text-muted-foreground text-sm">To resolve this, you can:</p>
-              <ul className="list-inside list-disc space-y-2 text-muted-foreground text-sm">
+              <ul className="text-muted-foreground list-inside list-disc space-y-2 text-sm">
                 <li>Close this browser tab or window</li>
                 <li>Refresh the page if you plan to reconnect</li>
                 <li>Rerun the @proofkit/ui command</li>
@@ -42,7 +42,7 @@ export function ConnectionWarning({ onRefresh }: ConnectionWarningProps) {
                   // Note: This may not work in all browsers if the tab wasn't opened by script
                   try {
                     window.close();
-                  } catch (_err) {
+                  } catch {
                     // If closing fails, the user can manually close the tab
                     // Some browsers prevent closing tabs that weren't opened by script
                   }

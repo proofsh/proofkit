@@ -1,11 +1,11 @@
 import { Body, Button, Container, Head, Heading, Hr, Html, Img, Section, Text } from "@react-email/components";
 
 export interface GenericEmailProps {
-  title?: string;
-  description?: string;
-  ctaText?: string;
   ctaHref?: string;
+  ctaText?: string;
+  description?: string;
   footer?: string;
+  title?: string;
 }
 
 export const GenericEmail = ({ title, description, ctaText, ctaHref, footer }: GenericEmailProps) => (

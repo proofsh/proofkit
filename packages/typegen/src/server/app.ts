@@ -17,8 +17,8 @@ import {
 } from "./createDataApiClient";
 
 export interface ApiContext {
-  cwd: string;
   configPath: string;
+  cwd: string;
 }
 
 const debugLogsEnabled = process.env.PROOFKIT_TYPEGEN_UI_DEBUG === "true" || process.env.DEBUG === "proofkit:typegen";
@@ -289,7 +289,7 @@ export function createApiApp(context: ApiContext) {
               const parsed = typegenConfig.parse(rawJson);
               postGenerateCommand = parsed.postGenerateCommand;
             }
-          } catch (_err) {
+          } catch {
             // Ignore errors reading config
           }
         }

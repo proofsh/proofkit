@@ -22,11 +22,17 @@ type DataApiAction = "read" | "metaData" | "create" | "update" | "delete" | "dup
 
 export interface WebViewerAdapterBatchOptions {
   enabled?: boolean;
-  windowMs?: number;
   maxSize?: number;
+  windowMs?: number;
 }
 
 export interface WebViewerAdapterContainerOptions {
+  /**
+   * Reject uploads larger than this before spending time encoding them.
+   * Set to 0 to disable the check.
+   * @default 20971520
+   */
+  maxFileBytes?: number;
   /**
    * Name of the FileMaker script that writes container data.
    * @default "PK_container_upload"
@@ -45,23 +51,17 @@ export interface WebViewerAdapterContainerOptions {
    * @default 60000
    */
   timeoutMs?: number;
-  /**
-   * Reject uploads larger than this before spending time encoding them.
-   * Set to 0 to disable the check.
-   * @default 20971520
-   */
-  maxFileBytes?: number;
 }
 
 export interface WebViewerAdapterOptions {
-  scriptName: string;
   batch?: boolean | WebViewerAdapterBatchOptions;
   container?: WebViewerAdapterContainerOptions;
+  scriptName: string;
 }
 
 interface ResolvedBatchOptions {
-  windowMs: number;
   maxSize: number;
+  windowMs: number;
 }
 
 interface DataApiScriptRequest extends Record<string, unknown> {
@@ -74,8 +74,8 @@ interface QueuedBatchRequest {
   batchOptions: ResolvedBatchOptions;
   id: string;
   payload: DataApiScriptRequest;
-  resolve: (value: unknown) => void;
   reject: (reason?: unknown) => void;
+  resolve: (value: unknown) => void;
 }
 
 interface BatchScriptResponse extends Partial<clientTypes.RawFMResponse> {
@@ -579,9 +579,7 @@ export class WebViewerAdapter implements Adapter {
     return resp as clientTypes.GetResponse;
   };
 
-  listAll = (opts: ListOptions): Promise<clientTypes.GetResponse> => {
-    return this.paginateAll(opts);
-  };
+  listAll = (opts: ListOptions): Promise<clientTypes.GetResponse> => this.paginateAll(opts);
 
   get = async (opts: GetOptions): Promise<clientTypes.GetResponse> => {
     const { batch, data, layout } = opts;
@@ -603,9 +601,7 @@ export class WebViewerAdapter implements Adapter {
     return resp as clientTypes.GetResponse;
   };
 
-  findAll = (opts: FindOptions): Promise<clientTypes.GetResponse> => {
-    return this.paginateAll(opts);
-  };
+  findAll = (opts: FindOptions): Promise<clientTypes.GetResponse> => this.paginateAll(opts);
 
   create = async (opts: CreateOptions): Promise<clientTypes.CreateResponse> => {
     const { batch, data, layout } = opts;
@@ -640,14 +636,13 @@ export class WebViewerAdapter implements Adapter {
     return resp as clientTypes.DeleteResponse;
   };
 
-  layoutMetadata = async (opts: LayoutMetadataOptions): Promise<clientTypes.LayoutMetadataResponse> => {
-    return (await this.request({
+  layoutMetadata = async (opts: LayoutMetadataOptions): Promise<clientTypes.LayoutMetadataResponse> =>
+    (await this.request({
       action: "metaData",
       batch: opts.batch,
       layout: opts.layout,
       body: {},
     })) as clientTypes.LayoutMetadataResponse;
-  };
 
   executeScript = (): Promise<never> => {
     throw new Error(

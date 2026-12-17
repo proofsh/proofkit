@@ -1,12 +1,13 @@
-import { cva, type VariantProps } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
 import { Slot as SlotPrimitive } from "radix-ui";
 import type * as React from "react";
 import { cn } from "@/lib/utils";
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof badgeVariants> {
   asChild?: boolean;
-  dotClassName?: string;
   disabled?: boolean;
+  dotClassName?: string;
 }
 
 export interface BadgeButtonProps
@@ -18,7 +19,7 @@ export interface BadgeButtonProps
 export type BadgeDotProps = React.HTMLAttributes<HTMLSpanElement>;
 
 const badgeVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap border border-transparent font-medium focus:outline-hidden focus:ring-2 focus:ring-ring focus:ring-offset-2 [&_svg]:-ms-px [&_svg]:shrink-0",
+  "focus:ring-ring inline-flex items-center justify-center border border-transparent font-medium whitespace-nowrap focus:ring-2 focus:ring-offset-2 focus:outline-hidden [&_svg]:-ms-px [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -29,7 +30,7 @@ const badgeVariants = cva(
         warning:
           "bg-[var(--color-warning-accent,var(--color-yellow-500))] text-[var(--color-warning-foreground,var(--color-white))]",
         info: "bg-[var(--color-info-accent,var(--color-violet-500))] text-[var(--color-info-foreground,var(--color-white))]",
-        outline: "border border-border bg-transparent text-secondary-foreground",
+        outline: "border-border text-secondary-foreground border bg-transparent",
         destructive: "bg-destructive text-destructive-foreground",
       },
       appearance: {

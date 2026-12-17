@@ -1,4 +1,5 @@
-import { type CodeBlockWriter, type SourceFile, VariableDeclarationKind } from "ts-morph";
+import type { CodeBlockWriter, SourceFile } from "ts-morph";
+import { VariableDeclarationKind } from "ts-morph";
 import { defaultEnvNames } from "./constants";
 import type { BuildSchemaArgs } from "./types";
 
@@ -17,6 +18,7 @@ function getGeneratedWebviewerScriptName(args: Pick<BuildSchemaArgs, "webviewerS
   if (args.fmMcp) {
     return defaultWebviewerScriptName;
   }
+  // biome-ignore lint/complexity/noUselessUndefined: tsconfig noImplicitReturns
   return undefined;
 }
 

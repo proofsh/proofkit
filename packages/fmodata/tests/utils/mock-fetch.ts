@@ -145,9 +145,9 @@ export function createMockFetch(response: MockResponse | unknown[]): typeof fetc
  * Useful for operations that return counts via headers (delete, bulk update)
  */
 export interface SimpleMockConfig {
-  status: number;
   body?: unknown;
   headers?: Record<string, string>;
+  status: number;
 }
 
 export function simpleMock(config: SimpleMockConfig): typeof fetch {

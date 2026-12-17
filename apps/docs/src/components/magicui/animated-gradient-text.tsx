@@ -2,9 +2,9 @@ import type { ComponentPropsWithoutRef } from "react";
 import { cn } from "@/lib/utils";
 
 export interface AnimatedGradientTextProps extends ComponentPropsWithoutRef<"div"> {
-  speed?: number;
   colorFrom?: string;
   colorTo?: string;
+  speed?: number;
 }
 
 export function AnimatedGradientText({
@@ -18,7 +18,7 @@ export function AnimatedGradientText({
   return (
     <span
       className={cn(
-        "inline animate-gradient bg-[length:var(--bg-size)_100%] bg-gradient-to-r from-[var(--color-from)] via-[var(--color-to)] to-[var(--color-from)] bg-clip-text text-transparent",
+        "animate-gradient inline bg-[length:var(--bg-size)_100%] bg-gradient-to-r from-[var(--color-from)] via-[var(--color-to)] to-[var(--color-from)] bg-clip-text text-transparent",
         className,
       )}
       style={

@@ -1,6 +1,7 @@
 import { Project, ScriptKind } from "ts-morph";
 import { describe, expect, it } from "vitest";
-import { type BuildSchemaArgs, buildSchema } from "../src/index";
+import type { BuildSchemaArgs } from "../src/index";
+import { buildSchema } from "../src/index";
 
 describe("typegen public api", () => {
   it("exports buildSchema from the root entrypoint", () => {

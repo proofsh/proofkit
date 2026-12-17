@@ -1,7 +1,8 @@
 import { useDebounce } from "@uidotdev/usehooks";
 import { CircleCheck, CircleSlash, Loader } from "lucide-react";
 import { useMemo } from "react";
-import { type Path, type PathValue, useFormContext, useWatch } from "react-hook-form";
+import type { Path, PathValue } from "react-hook-form";
+import { useFormContext, useWatch } from "react-hook-form";
 import type { z } from "zod";
 import { cn } from "@/lib/utils";
 import { useEnvValue } from "../lib/envValues";
@@ -16,6 +17,8 @@ interface FormConfig {
 }
 
 interface EnvVarFieldProps<TFieldName extends Path<FormConfig>> {
+  defaultValue: string;
+  dimField?: boolean;
   fieldName: TFieldName extends Path<FormConfig>
     ? PathValue<FormConfig, TFieldName> extends string | undefined
       ? TFieldName
@@ -23,8 +26,6 @@ interface EnvVarFieldProps<TFieldName extends Path<FormConfig>> {
     : never;
   label: string;
   placeholder: string;
-  defaultValue: string;
-  dimField?: boolean;
 }
 
 export function EnvVarField<TFieldName extends Path<FormConfig>>({
@@ -48,9 +49,8 @@ export function EnvVarField<TFieldName extends Path<FormConfig>>({
   // Handle nested paths where watch might return objects or other types
   const envNameForQuery: string | undefined = (() => {
     if (typeof debouncedEnvName === "string") {
-      return debouncedEnvName.trim() !== "" ? debouncedEnvName : undefined;
+      return debouncedEnvName.trim() === "" ? undefined : debouncedEnvName;
     }
-    return undefined;
   })();
   const { data: envValue, isLoading } = useEnvValue(envNameForQuery ?? defaultValue);
 

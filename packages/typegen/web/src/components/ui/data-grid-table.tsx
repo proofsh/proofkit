@@ -9,7 +9,8 @@ import type {
 import { flexRender } from "@tanstack/react-table";
 import { cva } from "class-variance-authority";
 import type * as React from "react";
-import { type CSSProperties, Fragment, type ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { Fragment } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useDataGrid } from "@/components/ui/data-grid";
 import type { DataGridFeatures } from "@/lib/data-grid-features";
@@ -63,7 +64,7 @@ function DataGridTableBase({ children }: { children: ReactNode }) {
   return (
     <table
       className={cn(
-        "w-full caption-bottom text-left align-middle font-normal text-foreground text-sm rtl:text-right",
+        "text-foreground w-full caption-bottom text-left align-middle text-sm font-normal rtl:text-right",
         !props.tableLayout?.columnsDraggable && "border-separate border-spacing-0",
         props.tableLayout?.width === "fixed" ? "table-fixed" : "table-auto",
         props.tableClassNames?.base,
@@ -144,19 +145,18 @@ function DataGridTableHeadRowCell<TData extends RowData>({
     if (isFirstEndPinned) {
       return "end";
     }
-    return undefined;
   };
 
   return (
     <th
       className={cn(
-        "relative h-10 text-left align-middle font-normal text-secondary-foreground/80 rtl:text-right [&:has([role=checkbox])]:pe-0",
+        "text-secondary-foreground/80 relative h-10 text-left align-middle font-normal rtl:text-right [&:has([role=checkbox])]:pe-0",
         headerCellSpacing,
         props.tableLayout?.cellBorder && "border-e",
         props.tableLayout?.columnsResizable && column.getCanResize() && "truncate",
         props.tableLayout?.columnsPinnable &&
           column.getCanPin() &&
-          "data-pinned:bg-muted/90 data-pinned:backdrop-blur-xs [&:not([data-pinned]):has(+[data-pinned])_div.cursor-col-resize:last-child]:opacity-0 [&[data-last-col=start]_div.cursor-col-resize:last-child]:opacity-0 [&[data-pinned=end]:last-child_div.cursor-col-resize:last-child]:opacity-0 [&[data-pinned=end][data-last-col=end]]:border-s! [&[data-pinned=start][data-last-col=start]]:border-e! [&[data-pinned][data-last-col]]:border-border",
+          "data-pinned:bg-muted/90 [&[data-pinned][data-last-col]]:border-border data-pinned:backdrop-blur-xs [&:not([data-pinned]):has(+[data-pinned])_div.cursor-col-resize:last-child]:opacity-0 [&[data-last-col=start]_div.cursor-col-resize:last-child]:opacity-0 [&[data-pinned=end]:last-child_div.cursor-col-resize:last-child]:opacity-0 [&[data-pinned=end][data-last-col=end]]:border-s! [&[data-pinned=start][data-last-col=start]]:border-e!",
         header.column.columnDef.meta?.headerClassName,
         column.getIndex() === 0 || column.getIndex() === (header.headerGroup?.headers.length ?? 0) - 1
           ? props.tableClassNames?.edgeCell
@@ -227,7 +227,7 @@ function DataGridTableBodyRowSkeleton({ children }: { children: ReactNode }) {
           props.tableLayout?.rowBorder &&
           "border-border border-b [&:not(:last-child)>td]:border-b",
         props.tableLayout?.cellBorder && "[&_>:last-child]:border-e-0",
-        props.tableLayout?.stripped && "odd:bg-muted/90 hover:bg-transparent odd:hover:bg-muted",
+        props.tableLayout?.stripped && "odd:bg-muted/90 odd:hover:bg-muted hover:bg-transparent",
         table.options.enableRowSelection && "[&_>:first-child]:relative",
         props.tableClassNames?.bodyRow,
       )}
@@ -259,7 +259,7 @@ function DataGridTableBodyRowSkeletonCell<TData extends RowData>({
         column.columnDef.meta?.cellClassName,
         props.tableLayout?.columnsPinnable &&
           column.getCanPin() &&
-          'data-pinned:bg-background/90 data-pinned:backdrop-blur-xs" [&[data-pinned=end][data-last-col=end]]:border-s! [&[data-pinned=start][data-last-col=start]]:border-e! [&[data-pinned][data-last-col]]:border-border',
+          'data-pinned:bg-background/90 data-pinned:backdrop-blur-xs" [&[data-pinned][data-last-col]]:border-border [&[data-pinned=end][data-last-col=end]]:border-s! [&[data-pinned=start][data-last-col=start]]:border-e!',
         column.getIndex() === 0 || column.getIndex() === table.getVisibleFlatColumns().length - 1
           ? props.tableClassNames?.edgeCell
           : "",
@@ -292,7 +292,7 @@ function DataGridTableBodyRow<TData extends RowData>({
           props.tableLayout?.rowBorder &&
           "border-border border-b [&:not(:last-child)>td]:border-b",
         props.tableLayout?.cellBorder && "[&_>:last-child]:border-e-0",
-        props.tableLayout?.stripped && "odd:bg-muted/90 hover:bg-transparent odd:hover:bg-muted",
+        props.tableLayout?.stripped && "odd:bg-muted/90 odd:hover:bg-muted hover:bg-transparent",
         table.options.enableRowSelection && "[&_>:first-child]:relative",
         props.tableClassNames?.bodyRow,
       )}
@@ -349,7 +349,6 @@ function DataGridTableBodyRowCell<TData extends RowData>({
     if (isFirstEndPinned) {
       return "end";
     }
-    return undefined;
   };
 
   return (
@@ -365,7 +364,7 @@ function DataGridTableBodyRowCell<TData extends RowData>({
         cell.column.columnDef.meta?.cellClassName,
         props.tableLayout?.columnsPinnable &&
           column.getCanPin() &&
-          'data-pinned:bg-background/90 data-pinned:backdrop-blur-xs" [&[data-pinned=end][data-last-col=end]]:border-s! [&[data-pinned=start][data-last-col=start]]:border-e! [&[data-pinned][data-last-col]]:border-border',
+          'data-pinned:bg-background/90 data-pinned:backdrop-blur-xs" [&[data-pinned][data-last-col]]:border-border [&[data-pinned=end][data-last-col=end]]:border-s! [&[data-pinned=start][data-last-col=start]]:border-e!',
         column.getIndex() === 0 || column.getIndex() === row.getVisibleCells().length - 1
           ? props.tableClassNames?.edgeCell
           : "",
@@ -388,7 +387,7 @@ function DataGridTableEmpty() {
 
   return (
     <tr>
-      <td className="py-6 text-center text-muted-foreground" colSpan={totalColumns}>
+      <td className="text-muted-foreground py-6 text-center" colSpan={totalColumns}>
         {props.emptyMessage || "No data available"}
       </td>
     </tr>
@@ -400,9 +399,9 @@ function DataGridTableLoader() {
 
   return (
     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-      <div className="flex items-center gap-2 rounded-md border bg-card px-4 py-2 font-medium text-muted-foreground text-sm leading-none shadow-xs">
+      <div className="bg-card text-muted-foreground flex items-center gap-2 rounded-md border px-4 py-2 text-sm leading-none font-medium shadow-xs">
         <svg
-          className="-ml-1 h-5 w-5 animate-spin text-muted-foreground"
+          className="text-muted-foreground -ml-1 h-5 w-5 animate-spin"
           fill="none"
           viewBox="0 0 24 24"
           xmlns="http://www.w3.org/2000/svg"
@@ -425,7 +424,7 @@ function DataGridTableRowSelect<TData extends RowData>({ row, size }: { row: Row
   return (
     <>
       <div
-        className={cn("absolute start-0 top-0 bottom-0 hidden w-[2px] bg-primary", row.getIsSelected() && "block")}
+        className={cn("bg-primary absolute start-0 top-0 bottom-0 hidden w-[2px]", row.getIsSelected() && "block")}
       />
       <Checkbox
         aria-label="Select row"
@@ -460,24 +459,22 @@ function DataGridTable() {
   return (
     <DataGridTableBase>
       <DataGridTableHead>
-        {table.getHeaderGroups().map((headerGroup, index) => {
-          return (
-            <DataGridTableHeadRow headerGroup={headerGroup} key={index}>
-              {headerGroup.headers.map((header, index) => {
-                const { column } = header;
+        {table.getHeaderGroups().map((headerGroup, index) => (
+          <DataGridTableHeadRow headerGroup={headerGroup} key={index}>
+            {headerGroup.headers.map((header, index) => {
+              const { column } = header;
 
-                return (
-                  <DataGridTableHeadRowCell header={header} key={index}>
-                    {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
-                    {props.tableLayout?.columnsResizable && column.getCanResize() && (
-                      <DataGridTableHeadRowCellResize header={header} />
-                    )}
-                  </DataGridTableHeadRowCell>
-                );
-              })}
-            </DataGridTableHeadRow>
-          );
-        })}
+              return (
+                <DataGridTableHeadRowCell header={header} key={index}>
+                  {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
+                  {props.tableLayout?.columnsResizable && column.getCanResize() && (
+                    <DataGridTableHeadRowCellResize header={header} />
+                  )}
+                </DataGridTableHeadRowCell>
+              );
+            })}
+          </DataGridTableHeadRow>
+        ))}
       </DataGridTableHead>
 
       {(props.tableLayout?.stripped || !props.tableLayout?.rowBorder) && <DataGridTableRowSpacer />}
@@ -488,13 +485,11 @@ function DataGridTable() {
             // Show skeleton loading immediately
             return Array.from({ length: pagination.pageSize }).map((_, rowIndex) => (
               <DataGridTableBodyRowSkeleton key={rowIndex}>
-                {table.getVisibleFlatColumns().map((column, colIndex) => {
-                  return (
-                    <DataGridTableBodyRowSkeletonCell column={column} key={colIndex}>
-                      {column.columnDef.meta?.skeleton}
-                    </DataGridTableBodyRowSkeletonCell>
-                  );
-                })}
+                {table.getVisibleFlatColumns().map((column, colIndex) => (
+                  <DataGridTableBodyRowSkeletonCell column={column} key={colIndex}>
+                    {column.columnDef.meta?.skeleton}
+                  </DataGridTableBodyRowSkeletonCell>
+                ))}
               </DataGridTableBodyRowSkeleton>
             ));
           }
@@ -505,7 +500,7 @@ function DataGridTable() {
                 <td className="p-8" colSpan={table.getVisibleFlatColumns().length}>
                   <div className="flex items-center justify-center">
                     <svg
-                      className="mr-3 -ml-1 h-5 w-5 animate-spin text-muted-foreground"
+                      className="text-muted-foreground mr-3 -ml-1 h-5 w-5 animate-spin"
                       fill="none"
                       viewBox="0 0 24 24"
                       xmlns="http://www.w3.org/2000/svg"
@@ -526,22 +521,18 @@ function DataGridTable() {
           }
           if (table.getRowModel().rows.length) {
             // Show actual data when not loading
-            return table.getRowModel().rows.map((row, index) => {
-              return (
-                <Fragment key={row.id}>
-                  <DataGridTableBodyRow key={index} row={row}>
-                    {row.getVisibleCells().map((cell, colIndex) => {
-                      return (
-                        <DataGridTableBodyRowCell cell={cell} key={colIndex}>
-                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                        </DataGridTableBodyRowCell>
-                      );
-                    })}
-                  </DataGridTableBodyRow>
-                  {row.getIsExpanded() && <DataGridTableBodyRowExpandded row={row} />}
-                </Fragment>
-              );
-            });
+            return table.getRowModel().rows.map((row, index) => (
+              <Fragment key={row.id}>
+                <DataGridTableBodyRow key={index} row={row}>
+                  {row.getVisibleCells().map((cell, colIndex) => (
+                    <DataGridTableBodyRowCell cell={cell} key={colIndex}>
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </DataGridTableBodyRowCell>
+                  ))}
+                </DataGridTableBodyRow>
+                {row.getIsExpanded() && <DataGridTableBodyRowExpandded row={row} />}
+              </Fragment>
+            ));
           }
           return <DataGridTableEmpty />;
         })()}

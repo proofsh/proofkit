@@ -135,15 +135,15 @@ export function DataGridWithFiltering({ className, interactive = false }: DataGr
   };
 
   return (
-    <div className={cn("min-h-[620px] bg-background", className)}>
+    <div className={cn("bg-background min-h-[620px]", className)}>
       <section className="p-6">
         <div className="flex items-start justify-between gap-6">
           <div>
             <Badge appearance="outline" className="border-[#D15ABB]/20 bg-[#D15ABB]/10 text-[#8b1f6a]" size="sm">
               Data grid
             </Badge>
-            <h3 className="mt-3 font-bold text-3xl tracking-tight">Contacts</h3>
-            <p className="mt-1 text-muted-foreground text-sm">Search, filter, and choose the fields you want to see.</p>
+            <h3 className="mt-3 text-3xl font-bold tracking-tight">Contacts</h3>
+            <p className="text-muted-foreground mt-1 text-sm">Search, filter, and choose the fields you want to see.</p>
           </div>
           <ColumnMenu
             interactive={interactive}
@@ -154,14 +154,14 @@ export function DataGridWithFiltering({ className, interactive = false }: DataGr
           />
         </div>
 
-        <div className="mt-6 rounded-2xl border border-border bg-card shadow-sm">
-          <div className="flex items-center justify-between gap-4 border-border border-b p-4">
+        <div className="border-border bg-card mt-6 rounded-2xl border shadow-sm">
+          <div className="border-border flex items-center justify-between gap-4 border-b p-4">
             <div className="relative min-w-[420px]">
-              <Search className="absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className="text-muted-foreground absolute top-1/2 left-4 size-4 -translate-y-1/2" />
               {interactive ? (
                 <>
                   <input
-                    className="h-10 w-full rounded-full border border-border bg-background pr-10 pl-11 text-sm outline-none transition placeholder:text-muted-foreground focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
+                    className="border-border bg-background placeholder:text-muted-foreground h-10 w-full rounded-full border pr-10 pl-11 text-sm transition outline-none focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder="Search name, company, email, owner, or stage..."
                     value={query}
@@ -169,7 +169,7 @@ export function DataGridWithFiltering({ className, interactive = false }: DataGr
                   {query && (
                     <button
                       aria-label="Clear search"
-                      className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-1 text-muted-foreground transition hover:bg-muted hover:text-foreground"
+                      className="text-muted-foreground hover:bg-muted hover:text-foreground absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-1 transition"
                       onClick={() => setQuery("")}
                       type="button"
                     >
@@ -178,7 +178,7 @@ export function DataGridWithFiltering({ className, interactive = false }: DataGr
                   )}
                 </>
               ) : (
-                <div className="flex h-10 items-center rounded-full border border-border bg-background pr-10 pl-11 text-muted-foreground text-sm">
+                <div className="border-border bg-background text-muted-foreground flex h-10 items-center rounded-full border pr-10 pl-11 text-sm">
                   Search name, company, email, owner, or stage...
                 </div>
               )}
@@ -189,7 +189,7 @@ export function DataGridWithFiltering({ className, interactive = false }: DataGr
           </div>
 
           <div
-            className="grid border-border border-b bg-muted/35 px-4 py-3 font-medium text-[0.68rem] text-muted-foreground uppercase tracking-[0.16em]"
+            className="border-border bg-muted/35 text-muted-foreground grid border-b px-4 py-3 text-[0.68rem] font-medium tracking-[0.16em] uppercase"
             style={{ gridTemplateColumns }}
           >
             <span />
@@ -204,13 +204,13 @@ export function DataGridWithFiltering({ className, interactive = false }: DataGr
 
           {filteredRecords.map((record) => (
             <div
-              className="grid items-center border-border border-b px-4 py-3 text-sm last:border-b-0"
+              className="border-border grid items-center border-b px-4 py-3 text-sm last:border-b-0"
               key={record.account}
               style={{ gridTemplateColumns }}
             >
               <span
                 className={cn(
-                  "flex size-5 items-center justify-center rounded-md border border-border",
+                  "border-border flex size-5 items-center justify-center rounded-md border",
                   record.selected && "border-[#D15ABB] bg-[#D15ABB] text-white",
                 )}
               >
@@ -219,14 +219,14 @@ export function DataGridWithFiltering({ className, interactive = false }: DataGr
               {visibleColumns.map((column) => (
                 <Cell columnId={column.id} key={column.id} record={record} />
               ))}
-              <span className="flex justify-end text-muted-foreground">
+              <span className="text-muted-foreground flex justify-end">
                 <MoreHorizontal className="size-4" />
               </span>
             </div>
           ))}
 
           {filteredRecords.length === 0 && (
-            <div className="flex h-48 items-center justify-center text-muted-foreground text-sm">
+            <div className="text-muted-foreground flex h-48 items-center justify-center text-sm">
               No contacts match "{query}".
             </div>
           )}
@@ -247,7 +247,7 @@ interface ColumnMenuProps {
 function ColumnMenu({ interactive, isOpen, onOpenChange, onToggleColumn, visibleColumnIds }: ColumnMenuProps) {
   if (!interactive) {
     return (
-      <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 font-medium text-sm shadow-sm">
+      <div className="border-border bg-background inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium shadow-sm">
         <SlidersHorizontal className="size-4" />
         Columns
         <ChevronDown className="size-3.5" />
@@ -259,7 +259,7 @@ function ColumnMenu({ interactive, isOpen, onOpenChange, onToggleColumn, visible
     <div className="relative">
       <button
         aria-expanded={isOpen}
-        className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 font-medium text-sm shadow-sm transition hover:bg-muted"
+        className="border-border bg-background hover:bg-muted inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium shadow-sm transition"
         onClick={() => onOpenChange(!isOpen)}
         type="button"
       >
@@ -269,9 +269,9 @@ function ColumnMenu({ interactive, isOpen, onOpenChange, onToggleColumn, visible
       </button>
 
       {isOpen && (
-        <div className="absolute top-12 right-0 z-20 w-64 rounded-2xl border border-border bg-popover p-2 text-popover-foreground shadow-xl">
+        <div className="border-border bg-popover text-popover-foreground absolute top-12 right-0 z-20 w-64 rounded-2xl border p-2 shadow-xl">
           <div className="px-3 py-2">
-            <div className="font-semibold text-sm">Visible columns</div>
+            <div className="text-sm font-semibold">Visible columns</div>
             <p className="text-muted-foreground text-xs">Choose which fields appear in the table.</p>
           </div>
           <div className="mt-1 space-y-1">
@@ -280,7 +280,7 @@ function ColumnMenu({ interactive, isOpen, onOpenChange, onToggleColumn, visible
 
               return (
                 <button
-                  className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm transition hover:bg-muted"
+                  className="hover:bg-muted flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm transition"
                   key={column.id}
                   onClick={() => onToggleColumn(column.id)}
                   type="button"
@@ -288,7 +288,7 @@ function ColumnMenu({ interactive, isOpen, onOpenChange, onToggleColumn, visible
                   <span>{column.label}</span>
                   <span
                     className={cn(
-                      "flex size-5 items-center justify-center rounded-md border border-border",
+                      "border-border flex size-5 items-center justify-center rounded-md border",
                       isVisible && "border-[#D15ABB] bg-[#D15ABB] text-white",
                     )}
                   >
@@ -329,7 +329,7 @@ function Cell({ columnId, record }: { columnId: ColumnId; record: RecordItem }) 
   }
 
   if (columnId === "email" || columnId === "lastTouch") {
-    return <span className="truncate text-muted-foreground">{record[columnId]}</span>;
+    return <span className="text-muted-foreground truncate">{record[columnId]}</span>;
   }
 
   return <span className="truncate">{record[columnId]}</span>;

@@ -1,24 +1,26 @@
-import { cva, type VariantProps } from "class-variance-authority";
-import { ChevronDown, type LucideIcon, type LucideProps } from "lucide-react";
+import type { VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
+import type { LucideIcon, LucideProps } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { Slot as SlotPrimitive } from "radix-ui";
 import type * as React from "react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "group inline-flex cursor-pointer items-center justify-center whitespace-nowrap whitespace-nowrap font-medium text-sm ring-offset-background transition-[color,box-shadow] focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-60 has-data-[arrow=true]:justify-between [&_svg]:shrink-0",
+  "group ring-offset-background inline-flex cursor-pointer items-center justify-center text-sm font-medium whitespace-nowrap whitespace-nowrap transition-[color,box-shadow] focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-60 has-data-[arrow=true]:justify-between [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         primary: "bg-primary text-primary-foreground hover:bg-primary/90 data-[state=open]:bg-primary/90",
-        mono: "bg-zinc-950 text-white hover:bg-zinc-950/90 data-[state=open]:bg-zinc-950/90 dark:bg-zinc-300 dark:text-black dark:data-[state=open]:bg-zinc-300/90 dark:hover:bg-zinc-300/90",
+        mono: "bg-zinc-950 text-white hover:bg-zinc-950/90 data-[state=open]:bg-zinc-950/90 dark:bg-zinc-300 dark:text-black dark:hover:bg-zinc-300/90 dark:data-[state=open]:bg-zinc-300/90",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90 data-[state=open]:bg-destructive/90",
         success:
-          "bg-green-600 text-white hover:bg-green-700 data-[state=open]:bg-green-700 dark:bg-green-500 dark:data-[state=open]:bg-green-600 dark:hover:bg-green-600",
+          "bg-green-600 text-white hover:bg-green-700 data-[state=open]:bg-green-700 dark:bg-green-500 dark:hover:bg-green-600 dark:data-[state=open]:bg-green-600",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/90 data-[state=open]:bg-secondary/90",
-        outline: "border border-input bg-background text-accent-foreground hover:bg-accent data-[state=open]:bg-accent",
+        outline: "border-input bg-background text-accent-foreground hover:bg-accent data-[state=open]:bg-accent border",
         dashed:
-          "border border-input border-dashed bg-background text-accent-foreground hover:bg-accent hover:text-accent-foreground data-[state=open]:text-accent-foreground",
+          "border-input bg-background text-accent-foreground hover:bg-accent hover:text-accent-foreground data-[state=open]:text-accent-foreground border border-dashed",
         ghost:
           "text-accent-foreground hover:bg-accent hover:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
         dim: "text-muted-foreground hover:text-foreground data-[state=open]:text-foreground",
@@ -53,17 +55,11 @@ const buttonVariants = cva(
         full: "rounded-full",
       },
       mode: {
-        default: "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-        icon: "shrink-0 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-        link: "h-auto rounded-none bg-transparent p-0 text-primary hover:bg-transparent data-[state=open]:bg-transparent",
-        input: `
-            justify-start font-normal hover:bg-background [&_svg]:transition-colors [&_svg]:hover:text-foreground data-[state=open]:bg-background 
-            focus-visible:border-ring focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/30 
-            [[data-state=open]>&]:border-ring [[data-state=open]>&]:outline-hidden [[data-state=open]>&]:ring-[3px] 
-            [[data-state=open]>&]:ring-ring/30 
-            aria-invalid:border-destructive/60 aria-invalid:ring-destructive/10 dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive/20
-            in-data-[invalid=true]:border-destructive/60 in-data-[invalid=true]:ring-destructive/10  dark:in-data-[invalid=true]:border-destructive dark:in-data-[invalid=true]:ring-destructive/20
-          `,
+        default: "focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2",
+        icon: "focus-visible:ring-ring shrink-0 focus-visible:ring-2 focus-visible:ring-offset-2",
+        link: "text-primary h-auto rounded-none bg-transparent p-0 hover:bg-transparent data-[state=open]:bg-transparent",
+        input:
+          "hover:bg-background [&_svg]:hover:text-foreground data-[state=open]:bg-background focus-visible:border-ring focus-visible:ring-ring/30 [[data-state=open]>&]:border-ring [[data-state=open]>&]:ring-ring/30 aria-invalid:border-destructive/60 aria-invalid:ring-destructive/10 dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive/20 in-data-[invalid=true]:border-destructive/60 in-data-[invalid=true]:ring-destructive/10 dark:in-data-[invalid=true]:border-destructive dark:in-data-[invalid=true]:ring-destructive/20 justify-start font-normal focus-visible:ring-[3px] focus-visible:outline-hidden [&_svg]:transition-colors [[data-state=open]>&]:ring-[3px] [[data-state=open]>&]:outline-hidden",
       },
       placeholder: {
         true: "text-muted-foreground",
@@ -142,43 +138,43 @@ const buttonVariants = cva(
         variant: "primary",
         mode: "default",
         appearance: "default",
-        className: "shadow-black/5 shadow-xs",
+        className: "shadow-xs shadow-black/5",
       },
       {
         variant: "mono",
         mode: "default",
         appearance: "default",
-        className: "shadow-black/5 shadow-xs",
+        className: "shadow-xs shadow-black/5",
       },
       {
         variant: "secondary",
         mode: "default",
         appearance: "default",
-        className: "shadow-black/5 shadow-xs",
+        className: "shadow-xs shadow-black/5",
       },
       {
         variant: "outline",
         mode: "default",
         appearance: "default",
-        className: "shadow-black/5 shadow-xs",
+        className: "shadow-xs shadow-black/5",
       },
       {
         variant: "dashed",
         mode: "default",
         appearance: "default",
-        className: "shadow-black/5 shadow-xs",
+        className: "shadow-xs shadow-black/5",
       },
       {
         variant: "destructive",
         mode: "default",
         appearance: "default",
-        className: "shadow-black/5 shadow-xs",
+        className: "shadow-xs shadow-black/5",
       },
       {
         variant: "success",
         mode: "default",
         appearance: "default",
-        className: "shadow-black/5 shadow-xs",
+        className: "shadow-xs shadow-black/5",
       },
 
       // Shadow support
@@ -186,43 +182,43 @@ const buttonVariants = cva(
         variant: "primary",
         mode: "icon",
         appearance: "default",
-        className: "shadow-black/5 shadow-xs",
+        className: "shadow-xs shadow-black/5",
       },
       {
         variant: "mono",
         mode: "icon",
         appearance: "default",
-        className: "shadow-black/5 shadow-xs",
+        className: "shadow-xs shadow-black/5",
       },
       {
         variant: "secondary",
         mode: "icon",
         appearance: "default",
-        className: "shadow-black/5 shadow-xs",
+        className: "shadow-xs shadow-black/5",
       },
       {
         variant: "outline",
         mode: "icon",
         appearance: "default",
-        className: "shadow-black/5 shadow-xs",
+        className: "shadow-xs shadow-black/5",
       },
       {
         variant: "dashed",
         mode: "icon",
         appearance: "default",
-        className: "shadow-black/5 shadow-xs",
+        className: "shadow-xs shadow-black/5",
       },
       {
         variant: "destructive",
         mode: "icon",
         appearance: "default",
-        className: "shadow-black/5 shadow-xs",
+        className: "shadow-xs shadow-black/5",
       },
       {
         variant: "success",
         mode: "icon",
         appearance: "default",
-        className: "shadow-black/5 shadow-xs",
+        className: "shadow-xs shadow-black/5",
       },
 
       // Link
@@ -231,28 +227,28 @@ const buttonVariants = cva(
         mode: "link",
         underline: "solid",
         className:
-          "font-medium text-primary hover:text-primary/90 hover:underline hover:decoration-solid hover:underline-offset-4 [&_svg:not([role=img]):not([class*=text-])]:opacity-60",
+          "text-primary hover:text-primary/90 font-medium hover:underline hover:decoration-solid hover:underline-offset-4 [&_svg:not([role=img]):not([class*=text-])]:opacity-60",
       },
       {
         variant: "primary",
         mode: "link",
         underline: "dashed",
         className:
-          "font-medium text-primary decoration-1 hover:text-primary/90 hover:underline hover:decoration-dashed hover:underline-offset-4 [&_svg:not([role=img]):not([class*=text-])]:opacity-60",
+          "text-primary hover:text-primary/90 font-medium decoration-1 hover:underline hover:decoration-dashed hover:underline-offset-4 [&_svg:not([role=img]):not([class*=text-])]:opacity-60",
       },
       {
         variant: "primary",
         mode: "link",
         underlined: "solid",
         className:
-          "font-medium text-primary underline decoration-solid underline-offset-4 hover:text-primary/90 [&_svg:not([role=img]):not([class*=text-])]:opacity-60",
+          "text-primary hover:text-primary/90 font-medium underline decoration-solid underline-offset-4 [&_svg:not([role=img]):not([class*=text-])]:opacity-60",
       },
       {
         variant: "primary",
         mode: "link",
         underlined: "dashed",
         className:
-          "font-medium text-primary underline decoration-1 decoration-dashed underline-offset-4 hover:text-primary/90 [&_svg]:opacity-60",
+          "text-primary hover:text-primary/90 font-medium underline decoration-dashed decoration-1 underline-offset-4 [&_svg]:opacity-60",
       },
 
       {
@@ -281,7 +277,7 @@ const buttonVariants = cva(
         mode: "link",
         underlined: "dashed",
         className:
-          "font-medium text-inherit underline decoration-1 decoration-dashed underline-offset-4 [&_svg:not([role=img]):not([class*=text-])]:opacity-60",
+          "font-medium text-inherit underline decoration-dashed decoration-1 underline-offset-4 [&_svg:not([role=img]):not([class*=text-])]:opacity-60",
       },
 
       {
@@ -289,46 +285,46 @@ const buttonVariants = cva(
         mode: "link",
         underline: "solid",
         className:
-          "font-medium text-foreground hover:underline hover:decoration-solid hover:underline-offset-4 [&_svg:not([role=img]):not([class*=text-])]:opacity-60",
+          "text-foreground font-medium hover:underline hover:decoration-solid hover:underline-offset-4 [&_svg:not([role=img]):not([class*=text-])]:opacity-60",
       },
       {
         variant: "foreground",
         mode: "link",
         underline: "dashed",
         className:
-          "font-medium text-foreground decoration-1 hover:underline hover:decoration-dashed hover:underline-offset-4 [&_svg:not([role=img]):not([class*=text-])]:opacity-60",
+          "text-foreground font-medium decoration-1 hover:underline hover:decoration-dashed hover:underline-offset-4 [&_svg:not([role=img]):not([class*=text-])]:opacity-60",
       },
       {
         variant: "foreground",
         mode: "link",
         underlined: "solid",
         className:
-          "font-medium text-foreground underline decoration-solid underline-offset-4 [&_svg:not([role=img]):not([class*=text-])]:opacity-60",
+          "text-foreground font-medium underline decoration-solid underline-offset-4 [&_svg:not([role=img]):not([class*=text-])]:opacity-60",
       },
       {
         variant: "foreground",
         mode: "link",
         underlined: "dashed",
         className:
-          "font-medium text-foreground underline decoration-1 decoration-dashed underline-offset-4 [&_svg:not([role=img]):not([class*=text-])]:opacity-60",
+          "text-foreground font-medium underline decoration-dashed decoration-1 underline-offset-4 [&_svg:not([role=img]):not([class*=text-])]:opacity-60",
       },
 
       // Ghost
       {
         variant: "primary",
         appearance: "ghost",
-        className: "bg-transparent text-primary/90 hover:bg-primary/5 data-[state=open]:bg-primary/5",
+        className: "text-primary/90 hover:bg-primary/5 data-[state=open]:bg-primary/5 bg-transparent",
       },
       {
         variant: "destructive",
         appearance: "ghost",
-        className: "bg-transparent text-destructive/90 hover:bg-destructive/5 data-[state=open]:bg-destructive/5",
+        className: "text-destructive/90 hover:bg-destructive/5 data-[state=open]:bg-destructive/5 bg-transparent",
       },
       {
         variant: "success",
         appearance: "ghost",
         className:
-          "!bg-transparent dark:!bg-transparent hover:!bg-green-600/5 dark:hover:!bg-green-500/5 data-[state=open]:!bg-green-600/5 dark:data-[state=open]:!bg-green-500/5 text-green-600 dark:text-green-500",
+          "!bg-transparent text-green-600 hover:!bg-green-600/5 data-[state=open]:!bg-green-600/5 dark:!bg-transparent dark:text-green-500 dark:hover:!bg-green-500/5 dark:data-[state=open]:!bg-green-500/5",
       },
       {
         variant: "ghost",
@@ -340,12 +336,12 @@ const buttonVariants = cva(
       {
         size: "xs",
         mode: "icon",
-        className: "h-7 w-7 p-0 [[&_svg:not([class*=size-])]:size-3.5",
+        className: "h-7 w-7 p-0 [&_svg:not([class*=size-])]:size-3.5",
       },
       {
         size: "sm",
         mode: "icon",
-        className: "h-8 w-8 p-0 [[&_svg:not([class*=size-])]:size-3.5",
+        className: "h-8 w-8 p-0 [&_svg:not([class*=size-])]:size-3.5",
       },
       {
         size: "md",
@@ -367,7 +363,7 @@ const buttonVariants = cva(
         mode: "input",
         placeholder: true,
         variant: "outline",
-        className: "font-normal text-muted-foreground",
+        className: "text-muted-foreground font-normal",
       },
       {
         mode: "input",

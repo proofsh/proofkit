@@ -14,19 +14,19 @@ interface ParsedMetadata {
 }
 
 interface PropertyMetadata {
-  $Type?: string;
-  $Nullable?: boolean;
   "@Calculation"?: boolean;
   "@Global"?: boolean;
   "@Org.OData.Core.V1.Permissions"?: string;
   $DefaultValue?: string;
+  $Nullable?: boolean;
+  $Type?: string;
 }
 
 interface UseFieldsDataProps {
-  tableName: string | null;
-  parsedMetadata: ParsedMetadata | undefined;
-  fieldsConfig: FieldConfig[];
   effectiveIncludeAllFieldsByDefault: boolean;
+  fieldsConfig: FieldConfig[];
+  parsedMetadata: ParsedMetadata | undefined;
+  tableName: string | null;
 }
 
 /**

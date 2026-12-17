@@ -7,7 +7,7 @@ export function InfoTooltip({ label }: { label: string }) {
       <TooltipTrigger>
         <InfoIcon className="h-3 w-3" />
       </TooltipTrigger>
-      <TooltipContent className="max-w-xs whitespace-pre-line break-words">{label}</TooltipContent>
+      <TooltipContent className="max-w-xs break-words whitespace-pre-line">{label}</TooltipContent>
     </Tooltip>
   );
 }

@@ -5,12 +5,11 @@
  * for use across test files. Based on e2e.test.ts schemas.
  */
 
+import type { FieldBuilder, InferTableSchema } from "@proofkit/fmodata";
 import {
   dateField,
-  type FieldBuilder,
   FMServerConnection,
   fmTableOccurrence,
-  type InferTableSchema,
   numberField,
   textField,
   timestampField,
@@ -166,9 +165,7 @@ export type LineItemSchema = InferTableSchema<typeof lineItems>;
 // These extract the schema from the new FMTable instances
 import { containerField, FMTable } from "@proofkit/fmodata";
 
-// biome-ignore lint/suspicious/noExplicitAny: Generic constraint accepting any FMTable configuration
 function _getSchemaFromTable<T extends FMTable<any, any>>(table: T) {
-  // biome-ignore lint/suspicious/noExplicitAny: Symbol property access requires type assertion
   return (table as any)[FMTable.Symbol.Schema];
 }
 

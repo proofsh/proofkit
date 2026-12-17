@@ -1,5 +1,5 @@
 {
-  "$schema": "https://unpkg.com/@changesets/config@2.0.0/schema.json",
+  "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
   "changelog": "@changesets/cli/changelog",
   "baseBranch": "main",
   "commit": false,
@@ -7,5 +7,7 @@
   "linked": [],
   "access": "public",
   "updateInternalDependencies": "patch",
-  "ignore": ["@proofkit/docs", "@proofkit/typegen-web"]
+  "ignore": ["@proofkit/docs", "@proofkit/typegen-web"],
+  "privatePackages": { "version": true, "tag": false },
+  "format": false
 }

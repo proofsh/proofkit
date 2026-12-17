@@ -38,8 +38,8 @@ export function shouldPublishLog(currentLogLevel: LogLevel, logLevel: LogLevel):
 }
 
 export interface Logger {
-  disabled?: boolean | undefined;
   disableColors?: boolean | undefined;
+  disabled?: boolean | undefined;
   level?: Exclude<LogLevel, "success"> | undefined;
   // biome-ignore lint/suspicious/noExplicitAny: Dynamic log arguments from user code
   log?: ((level: Exclude<LogLevel, "success">, message: string, ...args: any[]) => void) | undefined;

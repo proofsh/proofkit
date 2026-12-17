@@ -2,8 +2,8 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 import type { FFetchRequestOptions } from "./client/fetch-options";
 
 export interface BasicAuth {
-  username: string;
   password: string;
+  username: string;
 }
 
 export interface ApiKeyAuth {
@@ -20,22 +20,14 @@ export interface ClarisIdAuth {
 export type Auth = BasicAuth | ApiKeyAuth | ClarisIdAuth;
 
 export interface CountedListResult<T> {
-  records: T[];
   count: number;
+  records: T[];
 }
 
 export interface ExecutableBuilder<T> {
   execute(options?: ExecuteOptions): Promise<Result<T>>;
   // biome-ignore lint/suspicious/noExplicitAny: Request body can be any JSON-serializable value
   getRequestConfig(): { method: string; url: string; body?: any };
-
-  /**
-   * Convert this builder to a native Request object for batch processing.
-   * @param baseUrl - The base URL for the OData service
-   * @param options - Optional execution options (e.g., includeODataAnnotations)
-   * @returns A native Request object
-   */
-  toRequest(baseUrl: string, options?: ExecuteOptions): Request;
 
   /**
    * Process a raw Response object into a typed Result.
@@ -45,6 +37,14 @@ export interface ExecutableBuilder<T> {
    * @returns A typed Result with the builder's expected return type
    */
   processResponse(response: Response, options?: ExecuteOptions): Promise<Result<T>>;
+
+  /**
+   * Convert this builder to a native Request object for batch processing.
+   * @param baseUrl - The base URL for the OData service
+   * @param options - Optional execution options (e.g., includeODataAnnotations)
+   * @returns A native Request object
+   */
+  toRequest(baseUrl: string, options?: ExecuteOptions): Request;
 }
 
 export interface ExecutionContext {
@@ -76,8 +76,8 @@ export type ExcludeSystemFields<T extends keyof any> = Exclude<T, "ROWID" | "ROW
 
 // OData record metadata fields (present on each record)
 export interface ODataRecordMetadata {
-  "@id": string;
   "@editLink": string;
+  "@id": string;
 }
 
 // OData response wrapper (top-level, internal use only)
@@ -99,8 +99,7 @@ export interface ODataFieldResponse<T> {
 
 // Result pattern for execute responses
 export type Result<T, E = import("./errors").FMODataErrorType> =
-  | { data: T; error: undefined }
-  | { data: undefined; error: E };
+  { data: T; error: undefined } | { data: undefined; error: E };
 
 // Batch operation result types
 export interface BatchItemResult<T> {
@@ -111,11 +110,11 @@ export interface BatchItemResult<T> {
 
 // biome-ignore lint/suspicious/noExplicitAny: Generic constraint accepting any tuple type
 export interface BatchResult<T extends readonly any[]> {
+  errorCount: number;
+  firstErrorIndex: number | null;
   results: { [K in keyof T]: BatchItemResult<T[K]> };
   successCount: number;
-  errorCount: number;
   truncated: boolean;
-  firstErrorIndex: number | null;
 }
 
 // Make specific keys required, rest optional
@@ -164,10 +163,6 @@ type _ComputeInsertData<
  */
 export interface RetryPolicy {
   /**
-   * Maximum number of retry attempts (default: 3)
-   */
-  maxRetries?: number;
-  /**
    * Base delay in milliseconds for exponential backoff (default: 500)
    */
   baseDelay?: number;
@@ -175,31 +170,35 @@ export interface RetryPolicy {
    * Whether to add random jitter to delay to prevent thundering herd (default: true)
    */
   jitter?: boolean;
+  /**
+   * Maximum number of retry attempts (default: 3)
+   */
+  maxRetries?: number;
 }
 
 export interface ExecuteOptions {
   includeODataAnnotations?: boolean;
-  skipValidation?: boolean;
-  /**
-   * Overrides the default behavior of the database to normalize the database name in THIS REQUEST ONLY.
-   * Defaults to true at the database level.
-   */
-  normalizeDatabaseName?: boolean;
-  /**
-   * Overrides the default behavior of the database to use entity IDs (rather than field names) in THIS REQUEST ONLY
-   */
-  useEntityIds?: boolean;
   /**
    * Overrides the default behavior of the database to include special columns (ROWID and ROWMODID) in THIS REQUEST ONLY.
    * Note: Special columns are only included when there is no $select query.
    */
   includeSpecialColumns?: boolean;
   /**
+   * Overrides the default behavior of the database to normalize the database name in THIS REQUEST ONLY.
+   * Defaults to true at the database level.
+   */
+  normalizeDatabaseName?: boolean;
+  /**
    * Optional retry policy for transient errors (SchemaLockedError, NetworkError, TimeoutError, HTTP 5xx).
    * When set, failed requests matching transient error conditions will be retried
    * with exponential backoff.
    */
   retryPolicy?: RetryPolicy;
+  skipValidation?: boolean;
+  /**
+   * Overrides the default behavior of the database to use entity IDs (rather than field names) in THIS REQUEST ONLY
+   */
+  useEntityIds?: boolean;
 }
 
 /**
@@ -305,12 +304,12 @@ export type ExtractSchemaFromOccurrence<Occ> = Occ extends {
   : Record<string, StandardSchemaV1>;
 
 export interface GenericFieldMetadata {
-  $Nullable?: boolean;
-  "@Index"?: boolean;
   "@Calculation"?: boolean;
-  "@Summary"?: boolean;
   "@Global"?: boolean;
+  "@Index"?: boolean;
   "@Org.OData.Core.V1.Permissions"?: "Org.OData.Core.V1.Permission@Read";
+  "@Summary"?: boolean;
+  $Nullable?: boolean;
 }
 
 export type StringFieldMetadata = GenericFieldMetadata & {
@@ -341,11 +340,11 @@ export type DateTimeOffsetFieldMetadata = GenericFieldMetadata & {
 };
 
 export interface StreamFieldMetadata {
-  $Type: "Edm.Stream";
-  $Nullable?: boolean;
   "@EnclosedPath": string;
   "@ExternalOpenPath": string;
   "@ExternalSecurePath"?: string;
+  $Nullable?: boolean;
+  $Type: "Edm.Stream";
 }
 
 export type FieldMetadata =

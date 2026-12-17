@@ -70,16 +70,16 @@ export default function HomePage() {
           <div className="flex flex-1 flex-col pt-12 text-center">
             <div className="flex flex-1 items-center justify-center pb-10">
               <div className="mx-auto max-w-3xl">
-                <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.06] p-1 pr-4 text-sm text-white/55 shadow-purple-950/20 shadow-xl backdrop-blur-md">
-                  <span className="rounded-full bg-white px-3 py-1 font-bold text-black text-xs">NEW</span>
+                <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.06] p-1 pr-4 text-sm text-white/55 shadow-xl shadow-purple-950/20 backdrop-blur-md">
+                  <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-black">NEW</span>
                   MCP Server connects to your file.
                 </div>
 
-                <h1 className="text-balance font-bold text-5xl tracking-tight sm:text-6xl md:text-7xl">
+                <h1 className="text-5xl font-bold tracking-tight text-balance sm:text-6xl md:text-7xl">
                   Build like anything is possible again.
                 </h1>
 
-                <p className="mx-auto mt-6 max-w-2xl text-lg text-white/60 leading-8">
+                <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/60">
                   ProofKit helps you create modern web interfaces for FileMaker without becoming a web developer first.
                   It connects your AI agent to your file, gives it useful context, and closes the loop so it can build,
                   test, refine, and deploy interfaces that fit your app.
@@ -99,12 +99,12 @@ export default function HomePage() {
             </div>
 
             <div className="pb-2">
-              <p className="font-semibold text-[0.7rem] text-white/35 uppercase tracking-[0.42em]">
+              <p className="text-[0.7rem] font-semibold tracking-[0.42em] text-white/35 uppercase">
                 Built for the modern stack
               </p>
               <div className="mx-auto mt-6 flex max-w-4xl flex-wrap items-center justify-center gap-x-10 gap-y-5 text-white/45">
                 {stackItems.map((item) => (
-                  <div className="flex items-center gap-2.5 font-medium text-base" key={item.name}>
+                  <div className="flex items-center gap-2.5 text-base font-medium" key={item.name}>
                     {item.icon}
                     {item.name}
                   </div>
@@ -122,10 +122,10 @@ export default function HomePage() {
       <section className="relative pt-6 pb-24 sm:pt-8 sm:pb-32">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-balance font-bold text-3xl tracking-tight sm:text-4xl md:text-5xl">
+            <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl md:text-5xl">
               Build any UI you can imagine — inside FileMaker.
             </h2>
-            <p className="mt-6 text-gray-600 text-lg leading-8 dark:text-white/60">
+            <p className="mt-6 text-lg leading-8 text-gray-600 dark:text-white/60">
               Native FileMaker layouts have limits. ProofKit removes them. Anything you can build on the web — kanban
               boards, interactive calendars, data grids, dashboards, drag-and-drop interfaces — now runs inside a
               FileMaker Web Viewer.
@@ -136,7 +136,7 @@ export default function HomePage() {
 
           <div className="mt-10 text-center">
             <Link
-              className="inline-flex items-center gap-2 font-medium text-gray-500 text-sm transition hover:text-gray-900 dark:text-white/60 dark:hover:text-white"
+              className="inline-flex items-center gap-2 text-sm font-medium text-gray-500 transition hover:text-gray-900 dark:text-white/60 dark:hover:text-white"
               href="/examples"
             >
               See more examples
@@ -151,15 +151,15 @@ export default function HomePage() {
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="grid items-center gap-16 lg:grid-cols-2">
             <div>
-              <h2 className="text-balance font-bold text-3xl tracking-tight sm:text-4xl md:text-5xl">
+              <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl md:text-5xl">
                 Your AI agent reads your FileMaker file, writes the code, and deploys it.
               </h2>
-              <p className="mt-6 text-gray-600 text-lg leading-8 dark:text-white/60">
+              <p className="mt-6 text-lg leading-8 text-gray-600 dark:text-white/60">
                 The agent reads your schema through MCP, generates an app, deploys it into your file, opens it in a real
                 browser, and can inspect and fix common issues in the same loop. Less copy-paste, less shepherding.
               </p>
               <Link
-                className="mt-8 inline-flex items-center gap-2 font-medium text-gray-500 text-sm transition hover:text-gray-900 dark:text-white/60 dark:hover:text-white"
+                className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-gray-500 transition hover:text-gray-900 dark:text-white/60 dark:hover:text-white"
                 href="/how-it-works"
               >
                 How it works
@@ -192,7 +192,7 @@ export default function HomePage() {
       <section className="py-24 sm:py-32">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-balance font-bold text-3xl tracking-tight sm:text-4xl md:text-5xl">
+            <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl md:text-5xl">
               An opinionated stack — so you can focus on your app, not your toolchain.
             </h2>
           </div>
@@ -235,7 +235,7 @@ export default function HomePage() {
                   {feature.icon}
                 </div>
                 <h3 className="font-semibold">{feature.title}</h3>
-                <p className="mt-1 text-gray-500 text-sm dark:text-white/50">{feature.desc}</p>
+                <p className="mt-1 text-sm text-gray-500 dark:text-white/50">{feature.desc}</p>
               </MarketingCard>
             ))}
           </div>
@@ -250,8 +250,8 @@ export default function HomePage() {
               <div className="mb-4 flex size-10 items-center justify-center rounded-full border border-gray-200 bg-gray-100 text-gray-500 dark:border-white/10 dark:bg-white/[0.06] dark:text-white/60">
                 <Gift className="size-5" />
               </div>
-              <h3 className="font-bold text-2xl sm:text-3xl">Free. No catch.</h3>
-              <p className="mt-4 text-gray-600 leading-7 dark:text-white/60">
+              <h3 className="text-2xl font-bold sm:text-3xl">Free. No catch.</h3>
+              <p className="mt-4 leading-7 text-gray-600 dark:text-white/60">
                 ProofKit is free to download, free to use, and the apps you build are yours. You don't even need
                 ProofKit installed to run what you deploy. The only cost is your AI agent subscription.
               </p>
@@ -261,14 +261,14 @@ export default function HomePage() {
               <div className="mb-4 flex size-10 items-center justify-center rounded-full border border-gray-200 bg-gray-100 text-gray-500 dark:border-white/10 dark:bg-white/[0.06] dark:text-white/60">
                 <LayoutGrid className="size-5" />
               </div>
-              <h3 className="font-bold text-2xl sm:text-3xl">Replace one layout. Then go from there.</h3>
-              <p className="mt-4 text-gray-600 leading-7 dark:text-white/60">
+              <h3 className="text-2xl font-bold sm:text-3xl">Replace one layout. Then go from there.</h3>
+              <p className="mt-4 leading-7 text-gray-600 dark:text-white/60">
                 Start by replacing a single FileMaker layout with a Web Viewer app — low risk, security inherited, no
                 infrastructure changes. When you're ready, progress to full web apps with a FileMaker backend. Each step
                 builds on the last.
               </p>
               <Link
-                className="mt-6 inline-flex items-center gap-2 font-medium text-gray-500 text-sm transition hover:text-gray-900 dark:text-white/60 dark:hover:text-white"
+                className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-gray-500 transition hover:text-gray-900 dark:text-white/60 dark:hover:text-white"
                 href="/why-webviewers"
               >
                 Why WebViewers?
@@ -286,10 +286,10 @@ export default function HomePage() {
         <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-3xl text-center">
             <ProofkitLogo className="mx-auto mb-8 block h-auto w-52 sm:w-64" />
-            <h2 className="text-balance font-bold text-3xl tracking-tight sm:text-4xl md:text-5xl">
+            <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl md:text-5xl">
               Build like anything is possible again.
             </h2>
-            <p className="mx-auto mt-6 max-w-2xl text-gray-600 text-lg leading-8 dark:text-white/60">
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-gray-600 dark:text-white/60">
               FileMaker gave a generation of problem-solvers the power to build the systems they imagined. ProofKit
               brings that same creative momentum into the AI coding era.
             </p>
@@ -297,15 +297,15 @@ export default function HomePage() {
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <DownloadButton variant="light" />
               <Link
-                className="inline-flex h-12 items-center gap-3 rounded-full border border-gray-300 bg-white px-6 font-semibold text-base text-gray-700 transition hover:border-gray-400 hover:text-gray-900 dark:border-white/10 dark:bg-white/[0.04] dark:text-white/70 dark:hover:border-white/20 dark:hover:text-white"
+                className="inline-flex h-12 items-center gap-3 rounded-full border border-gray-300 bg-white px-6 text-base font-semibold text-gray-700 transition hover:border-gray-400 hover:text-gray-900 dark:border-white/10 dark:bg-white/[0.04] dark:text-white/70 dark:hover:border-white/20 dark:hover:text-white"
                 href="https://community.proof.sh/c/proofkit"
               >
                 Join the Community
               </Link>
             </div>
 
-            <div className="mt-16 flex flex-col items-center gap-0 border-gray-200 border-t pt-10 dark:border-white/10">
-              <p className="font-semibold text-[0.68rem] text-gray-400 uppercase tracking-[0.36em] dark:text-white/35">
+            <div className="mt-16 flex flex-col items-center gap-0 border-t border-gray-200 pt-10 dark:border-white/10">
+              <p className="text-[0.68rem] font-semibold tracking-[0.36em] text-gray-400 uppercase dark:text-white/35">
                 Made by
               </p>
               <ProofLogo className="block h-auto w-24 sm:w-28" />

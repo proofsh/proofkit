@@ -25,18 +25,18 @@ import type { Logger } from "./logger";
 // --- MockRoute type ---
 
 export interface MockRoute {
-  /** URL pattern to match against. String matches with `includes()`, RegExp tests the full URL. */
-  urlPattern: string | RegExp;
+  /** Response headers */
+  headers?: Record<string, string>;
   /** HTTP method to match (case-insensitive). If omitted, matches any method. */
   method?: string;
   /** Response data. Arrays are wrapped in OData `{ value: [...] }` format. Objects are sent as-is. */
   response: unknown;
   /** HTTP status code (default: 200) */
   status?: number;
-  /** Response headers */
-  headers?: Record<string, string>;
   /** If set, the fetch handler rejects with this error (simulates network failure). */
   throwError?: Error;
+  /** URL pattern to match against. String matches with `includes()`, RegExp tests the full URL. */
+  urlPattern: string | RegExp;
 }
 
 // --- RequestSpy type ---

@@ -4,7 +4,9 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   resolve: {
     alias: {
-      "@proofkit/fmodata": process.env.TEST_BUILD ? resolve(__dirname, "./dist/esm") : resolve(__dirname, "./src"),
+      "@proofkit/fmodata": process.env.TEST_BUILD
+        ? resolve(import.meta.dirname, "./dist/esm")
+        : resolve(import.meta.dirname, "./src"),
     },
   },
   test: {

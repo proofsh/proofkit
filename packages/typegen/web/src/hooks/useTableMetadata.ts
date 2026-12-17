@@ -36,7 +36,7 @@ export function useTableMetadata(configIndex: number, tableName: string | null, 
   const { data, error, isLoading, isError } = useQuery<ParsedMetadataResponse>({
     queryKey: ["tableMetadata", configIndex, tableName],
     queryFn: async () => {
-      if (!config || config.type !== "fmodata" || !tableName) {
+      if (config?.type !== "fmodata" || !tableName) {
         throw new Error("Config not found, invalid type, or table name missing");
       }
 

@@ -37,12 +37,12 @@ interface DashboardWithChartsProps {
 
 export function DashboardWithCharts({ className }: DashboardWithChartsProps) {
   return (
-    <div className={cn("grid min-h-[620px] grid-cols-[220px_1fr] bg-background", className)}>
-      <aside className="border-border border-r bg-muted/35 p-5">
+    <div className={cn("bg-background grid min-h-[620px] grid-cols-[220px_1fr]", className)}>
+      <aside className="border-border bg-muted/35 border-r p-5">
         <div className="flex items-center gap-3">
           <div className="flex size-10 items-center justify-center rounded-xl bg-[#D15ABB] font-bold text-white">P</div>
           <div>
-            <div className="font-semibold text-sm">ProofKit CRM</div>
+            <div className="text-sm font-semibold">ProofKit CRM</div>
             <div className="text-muted-foreground text-xs">Live FileMaker data</div>
           </div>
         </div>
@@ -51,7 +51,7 @@ export function DashboardWithCharts({ className }: DashboardWithChartsProps) {
           {["Dashboard", "Pipeline", "Accounts", "Reports"].map((item, index) => (
             <div
               className={cn(
-                "rounded-xl px-3 py-2.5 font-medium text-muted-foreground",
+                "text-muted-foreground rounded-xl px-3 py-2.5 font-medium",
                 index === 0 && "bg-background text-foreground shadow-sm",
               )}
               key={item}
@@ -61,16 +61,16 @@ export function DashboardWithCharts({ className }: DashboardWithChartsProps) {
           ))}
         </nav>
 
-        <div className="mt-8 rounded-2xl border border-border bg-background p-4">
-          <div className="flex items-center gap-2 text-muted-foreground text-xs">
+        <div className="border-border bg-background mt-8 rounded-2xl border p-4">
+          <div className="text-muted-foreground flex items-center gap-2 text-xs">
             <Activity className="size-3.5" />
             Sync status
           </div>
           <div className="mt-3 flex items-center gap-2">
             <span className="size-2 rounded-full bg-emerald-500" />
-            <span className="font-medium text-sm">Up to date</span>
+            <span className="text-sm font-medium">Up to date</span>
           </div>
-          <p className="mt-2 text-muted-foreground text-xs leading-5">Last pull completed 34 seconds ago.</p>
+          <p className="text-muted-foreground mt-2 text-xs leading-5">Last pull completed 34 seconds ago.</p>
         </div>
       </aside>
 
@@ -80,10 +80,10 @@ export function DashboardWithCharts({ className }: DashboardWithChartsProps) {
             <Badge appearance="outline" className="border-[#D15ABB]/20 bg-[#D15ABB]/10 text-[#8b1f6a]" size="sm">
               Q2 performance
             </Badge>
-            <h3 className="mt-3 font-bold text-3xl tracking-tight">Dashboard</h3>
-            <p className="mt-1 text-muted-foreground text-sm">Revenue, pipeline, and account health at a glance.</p>
+            <h3 className="mt-3 text-3xl font-bold tracking-tight">Dashboard</h3>
+            <p className="text-muted-foreground mt-1 text-sm">Revenue, pipeline, and account health at a glance.</p>
           </div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 font-medium text-sm shadow-sm">
+          <div className="border-border bg-background inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium shadow-sm">
             Export
             <ArrowUpRight className="size-4" />
           </div>
@@ -91,19 +91,19 @@ export function DashboardWithCharts({ className }: DashboardWithChartsProps) {
 
         <div className="mt-6 grid grid-cols-3 gap-4">
           {metrics.map((metric) => (
-            <div className="rounded-2xl border border-border bg-card p-4 shadow-sm" key={metric.label}>
+            <div className="border-border bg-card rounded-2xl border p-4 shadow-sm" key={metric.label}>
               <div className="flex items-center justify-between">
                 <div className="text-muted-foreground text-sm">{metric.label}</div>
-                <metric.icon className="size-4 text-muted-foreground" />
+                <metric.icon className="text-muted-foreground size-4" />
               </div>
-              <div className="mt-4 font-bold text-2xl">{metric.value}</div>
-              <div className="mt-1 font-medium text-emerald-600 text-sm">{metric.change} from last month</div>
+              <div className="mt-4 text-2xl font-bold">{metric.value}</div>
+              <div className="mt-1 text-sm font-medium text-emerald-600">{metric.change} from last month</div>
             </div>
           ))}
         </div>
 
         <div className="mt-4 grid grid-cols-[1.45fr_1fr] gap-4">
-          <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+          <div className="border-border bg-card rounded-2xl border p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <div>
                 <h4 className="font-semibold">Revenue trend</h4>
@@ -114,20 +114,20 @@ export function DashboardWithCharts({ className }: DashboardWithChartsProps) {
               </Badge>
             </div>
 
-            <div className="mt-8 flex h-52 items-end gap-3 border-border border-b">
+            <div className="border-border mt-8 flex h-52 items-end gap-3 border-b">
               {revenueBars.map((height, index) => (
                 <div className="flex flex-1 flex-col items-center gap-2" key={`${height}-${index}`}>
                   <div
                     className="w-full rounded-t-lg bg-[#D15ABB] opacity-85"
                     style={{ height: `${height * 1.55}px` }}
                   />
-                  <span className="text-[0.65rem] text-muted-foreground">{index + 1}</span>
+                  <span className="text-muted-foreground text-[0.65rem]">{index + 1}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+          <div className="border-border bg-card rounded-2xl border p-5 shadow-sm">
             <h4 className="font-semibold">Pipeline mix</h4>
             <p className="text-muted-foreground text-sm">Open opportunities</p>
 
@@ -138,7 +138,7 @@ export function DashboardWithCharts({ className }: DashboardWithChartsProps) {
                     <span className="font-medium">{stage}</span>
                     <span className="text-muted-foreground">{value}</span>
                   </div>
-                  <div className="h-2 overflow-hidden rounded-full bg-muted">
+                  <div className="bg-muted h-2 overflow-hidden rounded-full">
                     <div className={cn("h-full rounded-full", color)} style={{ width: percent }} />
                   </div>
                 </div>
@@ -147,8 +147,8 @@ export function DashboardWithCharts({ className }: DashboardWithChartsProps) {
           </div>
         </div>
 
-        <div className="mt-4 rounded-2xl border border-border bg-card p-5 shadow-sm">
-          <div className="grid grid-cols-[1.3fr_1fr_1fr_0.8fr] border-border border-b pb-3 font-medium text-muted-foreground text-xs uppercase tracking-[0.18em]">
+        <div className="border-border bg-card mt-4 rounded-2xl border p-5 shadow-sm">
+          <div className="border-border text-muted-foreground grid grid-cols-[1.3fr_1fr_1fr_0.8fr] border-b pb-3 text-xs font-medium tracking-[0.18em] uppercase">
             <span>Account</span>
             <span>Owner</span>
             <span>Value</span>

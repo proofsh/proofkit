@@ -130,9 +130,7 @@ export function MetadataFieldsDialog({ open, onOpenChange, tableName, configInde
   });
 
   // Calculate the number of included (non-excluded) fields
-  const selectedFieldsCount = useMemo(() => {
-    return fieldsData.filter((row) => !row.isExcluded).length;
-  }, [fieldsData]);
+  const selectedFieldsCount = useMemo(() => fieldsData.filter((row) => !row.isExcluded).length, [fieldsData]);
 
   return (
     <Dialog onOpenChange={onOpenChange} open={open}>
@@ -143,7 +141,7 @@ export function MetadataFieldsDialog({ open, onOpenChange, tableName, configInde
       >
         <Tooltip>
           <TooltipTrigger asChild>
-            <DialogClose className="absolute end-5 top-5 flex cursor-pointer items-center gap-1.5 rounded-sm opacity-60 outline-0 ring-offset-background transition-opacity hover:opacity-100 focus:outline-hidden disabled:pointer-events-none">
+            <DialogClose className="ring-offset-background absolute end-5 top-5 flex cursor-pointer items-center gap-1.5 rounded-sm opacity-60 outline-0 transition-opacity hover:opacity-100 focus:outline-hidden disabled:pointer-events-none">
               <span className="text-muted-foreground text-xs">Close</span>
               <X className="size-4" />
             </DialogClose>

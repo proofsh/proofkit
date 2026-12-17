@@ -12,17 +12,18 @@ import { getFmMcpSessionId } from "./fmMcpSession";
 import { formatAndSaveSourceFiles, runPostGenerateCommand } from "./formatting";
 import { getEnvValues, validateAndLogEnvValues } from "./getEnvValues";
 import { rethrowMissingDependency } from "./optionalDeps";
-import { type BuildSchemaArgs, typegenConfig, type typegenConfigSingle } from "./types";
+import type { BuildSchemaArgs, typegenConfigSingle } from "./types";
+import { typegenConfig } from "./types";
 
 interface PackageJson {
-  name?: string;
   dependencies?: Record<string, string>;
+  name?: string;
 }
 
 type GlobalOptions = Omit<z.infer<typeof typegenConfig>, "config">;
 interface FmMcpClientIdentity {
-  clientName: string;
   clientDescription: string;
+  clientName: string;
 }
 
 const typegenCliIdleTimeoutSeconds = 120;
@@ -205,7 +206,7 @@ const generateTypedClientsSingle = async (
         );
       }
     }
-  } catch (_e) {
+  } catch {
     // ignore
   }
 
@@ -286,7 +287,7 @@ const generateTypedClientsSingle = async (
                 const fmtOpts = { formattingOptions: { insertSpaces: true, tabSize: 2 } };
                 // Build the JSON path: array configs use ["config", index, "fmMcp", ...], single uses ["config", "fmMcp", ...]
                 const basePath =
-                  options.configIndex !== undefined ? ["config", options.configIndex, "fmMcp"] : ["config", "fmMcp"];
+                  options.configIndex === undefined ? ["config", "fmMcp"] : ["config", options.configIndex, "fmMcp"];
 
                 // If fmMcp was `true` in the raw file, replace it with an object first
                 let current = raw;

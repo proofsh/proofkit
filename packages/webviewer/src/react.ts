@@ -1,12 +1,6 @@
 import React from "react";
-
-import {
-  type AnyWebViewerCommand,
-  initWebViewerCommands,
-  registerWebViewerCommand,
-  type WebViewerCommand,
-  type WebViewerCommandName,
-} from "./commands.js";
+import type { AnyWebViewerCommand, WebViewerCommand, WebViewerCommandName } from "./commands.js";
+import { initWebViewerCommands, registerWebViewerCommand } from "./commands.js";
 
 const ReactHooks = React as unknown as {
   useEffect: (effect: () => undefined | (() => void), deps: readonly unknown[]) => void;

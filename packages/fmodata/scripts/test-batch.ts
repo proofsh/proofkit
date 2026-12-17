@@ -91,7 +91,7 @@ async function testSimpleBatch() {
   const authString = `${username}:${password}`;
   const authHeader = `Basic ${Buffer.from(authString).toString("base64")}`;
 
-  console.log("Authorization:", `${authHeader.substring(0, 20)}...`);
+  console.log("Authorization:", `${authHeader.slice(0, 20)}...`);
 
   // Make the request
   try {

@@ -1,9 +1,14 @@
 /** biome-ignore-all lint/suspicious/noExplicitAny: library code */
 import type { Database } from "@proofkit/fmodata";
 import { logger } from "better-auth";
-import { type CleanedWhere, createAdapterFactory, type DBAdapterDebugLogOption } from "better-auth/adapters";
+import type { CleanedWhere, DBAdapterDebugLogOption } from "better-auth/adapters";
+import { createAdapterFactory } from "better-auth/adapters";
 
 export interface FileMakerAdapterConfig {
+  /**
+   * The fmodata Database instance to use for all OData requests.
+   */
+  database: Database;
   /**
    * Helps you debug issues with the adapter.
    */
@@ -12,10 +17,6 @@ export interface FileMakerAdapterConfig {
    * If the table names in the schema are plural.
    */
   usePlural?: boolean;
-  /**
-   * The fmodata Database instance to use for all OData requests.
-   */
-  database: Database;
 }
 
 // Regex patterns for field validation and ISO date detection

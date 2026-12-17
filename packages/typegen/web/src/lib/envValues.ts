@@ -6,7 +6,7 @@ export function useEnvValue(envName: string | undefined) {
     queryKey: ["envValue", envName],
     queryFn: async () => {
       if (!envName) {
-        return undefined;
+        return;
       }
       const res = await client.api["env-names"].$get({
         query: { envName },

@@ -1,20 +1,18 @@
 /** biome-ignore-all lint/style/useReadonlyClassProperties: properties are reassigned in cloneWithChanges() */
 
 import { Effect } from "effect";
-import buildQuery, { type QueryOptions } from "odata-query";
+import type { QueryOptions } from "odata-query";
+import buildQuery from "odata-query";
 import { requestFromService, runLayerResult } from "../../effect";
 import type { FMODataErrorType } from "../../errors";
 import { BuilderInvariantError, isFMODataError, RecordCountMismatchError } from "../../errors";
 import type { InternalLogger } from "../../logger";
-import { type Column, isColumn } from "../../orm/column";
-import { type FilterExpression, isOrderByExpression, type OrderByExpression } from "../../orm/operators";
-import {
-  type ExtractTableName,
-  type FMTable,
-  getTableName,
-  type InferSchemaOutputFromFMTable,
-  type ValidExpandTarget,
-} from "../../orm/table";
+import type { Column } from "../../orm/column";
+import { isColumn } from "../../orm/column";
+import type { FilterExpression, OrderByExpression } from "../../orm/operators";
+import { isOrderByExpression } from "../../orm/operators";
+import type { ExtractTableName, FMTable, InferSchemaOutputFromFMTable, ValidExpandTarget } from "../../orm/table";
+import { getTableName } from "../../orm/table";
 import type { FMODataLayer, ODataConfig } from "../../services";
 import { transformOrderByField } from "../../transform";
 import type {
@@ -26,14 +24,13 @@ import type {
   NormalizeIncludeSpecialColumns,
   Result,
 } from "../../types";
+import type { ExpandConfig, ExpandedRelations } from "../builders/index";
 import {
   buildSelectExpandQueryString,
   cloneQueryReadBuilderState,
   createInitialQueryReadBuilderState,
   createODataRequest,
   ExpandBuilder,
-  type ExpandConfig,
-  type ExpandedRelations,
   mergeExecuteOptions,
   processQueryResponse,
   processSelectWithRenames,
@@ -43,7 +40,8 @@ import type { FFetchRequestOptions } from "../fetch-options";
 import { createClientRuntime } from "../runtime";
 import { safeJsonParse } from "../sanitize-json";
 import type { QueryReturnType, SystemColumnsOption, TypeSafeOrderBy } from "./types";
-import { type NavigationConfig, QueryUrlBuilder } from "./url-builder";
+import type { NavigationConfig } from "./url-builder";
+import { QueryUrlBuilder } from "./url-builder";
 
 export type { ExpandedRelations } from "../builders/index";
 // Re-export types for backward compatibility
@@ -70,12 +68,13 @@ type QueryBuilderHasSelect<
   // biome-ignore lint/suspicious/noExplicitAny: Accepts any FMTable configuration
   Occ extends FMTable<any, any>,
   Selected,
+> =
   // biome-ignore lint/suspicious/noExplicitAny: Generic constraint accepting any Column configuration
-> = Selected extends Record<string, Column<any, any, any>>
-  ? true
-  : Selected extends keyof InferSchemaOutputFromFMTable<Occ>
-    ? false
-    : true;
+  Selected extends Record<string, Column<any, any, any>>
+    ? true
+    : Selected extends keyof InferSchemaOutputFromFMTable<Occ>
+      ? false
+      : true;
 
 type BaseQueryBuilderReturn<
   // biome-ignore lint/suspicious/noExplicitAny: Accepts any FMTable configuration
@@ -351,7 +350,7 @@ export class QueryBuilder<
       // biome-ignore lint/suspicious/noExplicitAny: Type assertion for generic type parameter
       includeCountMode: (changes.includeCountMode ?? this.readState.includeCountMode) as any,
       fieldMapping: "fieldMapping" in changes ? changes.fieldMapping : this.readState.fieldMapping,
-      systemColumns: changes.systemColumns !== undefined ? changes.systemColumns : this.readState.systemColumns,
+      systemColumns: changes.systemColumns === undefined ? this.readState.systemColumns : changes.systemColumns,
       navigation: this.readState.navigation,
     });
     newBuilder.urlBuilder = new QueryUrlBuilder(this.config.databaseName, this.occurrence, this.config.useEntityIds);

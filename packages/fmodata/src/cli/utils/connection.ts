@@ -12,13 +12,13 @@ export const ENV_NAMES = {
 } as const;
 
 export interface ConnectionOptions {
-  server?: string;
-  database?: string;
-  username?: string;
-  password?: string;
-  clarisIdUsername?: string;
-  clarisIdPassword?: string;
   apiKey?: string;
+  clarisIdPassword?: string;
+  clarisIdUsername?: string;
+  database?: string;
+  password?: string;
+  server?: string;
+  username?: string;
 }
 
 export interface BuiltConnection {

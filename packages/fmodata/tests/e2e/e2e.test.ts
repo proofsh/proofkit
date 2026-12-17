@@ -5,15 +5,8 @@
  * Tests basic operations, entity IDs, and batch operations.
  */
 
-import {
-  contains,
-  eq,
-  FMServerConnection,
-  fmTableOccurrence,
-  isNotNull,
-  type Metadata,
-  textField,
-} from "@proofkit/fmodata";
+import type { Metadata } from "@proofkit/fmodata";
+import { contains, eq, FMServerConnection, fmTableOccurrence, isNotNull, textField } from "@proofkit/fmodata";
 import { afterEach, assert, describe, expect, expectTypeOf, it } from "vitest";
 import { z } from "zod/v4";
 import { mockResponses } from "../fixtures/responses";
@@ -327,9 +320,7 @@ describe("Basic E2E Operations", () => {
     const result = await db
       .from(contacts)
       .list()
-      .expand(users, (b: any) => {
-        return b.select({ notReal: notRealUsers.not_real_field });
-      })
+      .expand(users, (b: any) => b.select({ notReal: notRealUsers.not_real_field }))
       .execute({
         fetchHandler: createMockFetch(mockResponses["list with invalid expand"]),
       });

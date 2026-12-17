@@ -117,27 +117,27 @@ export function CommandCenter({ className, interactive = false }: CommandCenterP
   };
 
   return (
-    <div className={cn("grid min-h-[620px] grid-cols-[1fr_310px] bg-background", className)}>
+    <div className={cn("bg-background grid min-h-[620px] grid-cols-[1fr_310px]", className)}>
       <section className="p-6">
         <div className="flex items-start justify-between gap-6">
           <div>
             <Badge appearance="outline" className="border-[#D15ABB]/20 bg-[#D15ABB]/10 text-[#8b1f6a]" size="sm">
               Power user
             </Badge>
-            <h3 className="mt-3 font-bold text-3xl tracking-tight">Command Center</h3>
-            <p className="mt-1 text-muted-foreground text-sm">Search records, trigger actions, and pin shortcuts.</p>
+            <h3 className="mt-3 text-3xl font-bold tracking-tight">Command Center</h3>
+            <p className="text-muted-foreground mt-1 text-sm">Search records, trigger actions, and pin shortcuts.</p>
           </div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 font-medium text-muted-foreground text-sm shadow-sm">
+          <div className="border-border bg-card text-muted-foreground inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium shadow-sm">
             <Command className="size-4" />
             Cmd K
           </div>
         </div>
 
-        <div className="mt-6 rounded-[1.75rem] border border-border bg-card p-4 shadow-sm">
+        <div className="border-border bg-card mt-6 rounded-[1.75rem] border p-4 shadow-sm">
           <div className="relative">
-            <Search className="absolute top-1/2 left-5 size-5 -translate-y-1/2 text-muted-foreground" />
+            <Search className="text-muted-foreground absolute top-1/2 left-5 size-5 -translate-y-1/2" />
             <input
-              className="h-14 w-full rounded-2xl border border-border bg-background pr-4 pl-14 text-base outline-none transition placeholder:text-muted-foreground focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
+              className="border-border bg-background placeholder:text-muted-foreground h-14 w-full rounded-2xl border pr-4 pl-14 text-base transition outline-none focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
               disabled={!interactive}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search records or type a command..."
@@ -146,8 +146,8 @@ export function CommandCenter({ className, interactive = false }: CommandCenterP
           </div>
 
           <div className="mt-4 grid grid-cols-[1.1fr_0.9fr] gap-4">
-            <div className="rounded-2xl border border-border bg-background p-3">
-              <div className="mb-2 flex items-center gap-2 px-2 font-medium text-muted-foreground text-xs uppercase tracking-[0.16em]">
+            <div className="border-border bg-background rounded-2xl border p-3">
+              <div className="text-muted-foreground mb-2 flex items-center gap-2 px-2 text-xs font-medium tracking-[0.16em] uppercase">
                 <Bolt className="size-3.5" />
                 Commands
               </div>
@@ -165,10 +165,10 @@ export function CommandCenter({ className, interactive = false }: CommandCenterP
                     type="button"
                   >
                     <span>
-                      <span className="block font-semibold text-sm">{commandItem.label}</span>
-                      <span className="mt-1 block text-muted-foreground text-xs">{commandItem.hint}</span>
+                      <span className="block text-sm font-semibold">{commandItem.label}</span>
+                      <span className="text-muted-foreground mt-1 block text-xs">{commandItem.hint}</span>
                     </span>
-                    <kbd className="rounded-md border border-border bg-card px-2 py-1 text-muted-foreground text-xs">
+                    <kbd className="border-border bg-card text-muted-foreground rounded-md border px-2 py-1 text-xs">
                       {commandItem.shortcut}
                     </kbd>
                   </button>
@@ -176,23 +176,23 @@ export function CommandCenter({ className, interactive = false }: CommandCenterP
               </div>
             </div>
 
-            <div className="rounded-2xl border border-border bg-background p-3">
-              <div className="mb-2 flex items-center gap-2 px-2 font-medium text-muted-foreground text-xs uppercase tracking-[0.16em]">
+            <div className="border-border bg-background rounded-2xl border p-3">
+              <div className="text-muted-foreground mb-2 flex items-center gap-2 px-2 text-xs font-medium tracking-[0.16em] uppercase">
                 <FileSearch className="size-3.5" />
                 Records
               </div>
               <div className="space-y-2">
                 {filteredRecords.map((record) => (
                   <button
-                    className="flex w-full items-center justify-between rounded-xl p-3 text-left transition hover:bg-muted disabled:hover:bg-transparent"
+                    className="hover:bg-muted flex w-full items-center justify-between rounded-xl p-3 text-left transition disabled:hover:bg-transparent"
                     disabled={!interactive}
                     key={record.name}
                     onClick={() => setLastAction(`Opened ${record.name}`)}
                     type="button"
                   >
                     <span>
-                      <span className="block font-semibold text-sm">{record.name}</span>
-                      <span className="mt-1 block text-muted-foreground text-xs">{record.meta}</span>
+                      <span className="block text-sm font-semibold">{record.name}</span>
+                      <span className="text-muted-foreground mt-1 block text-xs">{record.meta}</span>
                     </span>
                     <Badge appearance="outline" size="sm" variant="secondary">
                       {record.type}
@@ -208,7 +208,7 @@ export function CommandCenter({ className, interactive = false }: CommandCenterP
           {quickActions.map((action) => (
             <button
               className={cn(
-                "rounded-2xl border border-border bg-card p-4 text-left shadow-sm transition",
+                "border-border bg-card rounded-2xl border p-4 text-left shadow-sm transition",
                 interactive && "hover:-translate-y-0.5 hover:border-[#D15ABB]/35",
                 pinnedActions.includes(action) && "border-[#D15ABB]/35 bg-[#D15ABB]/5",
               )}
@@ -217,11 +217,11 @@ export function CommandCenter({ className, interactive = false }: CommandCenterP
               onClick={() => togglePinnedAction(action)}
               type="button"
             >
-              <div className="flex size-9 items-center justify-center rounded-xl bg-muted text-muted-foreground">
+              <div className="bg-muted text-muted-foreground flex size-9 items-center justify-center rounded-xl">
                 <Plus className="size-4" />
               </div>
-              <div className="mt-3 font-semibold text-sm">{action}</div>
-              <div className="mt-1 text-muted-foreground text-xs">
+              <div className="mt-3 text-sm font-semibold">{action}</div>
+              <div className="text-muted-foreground mt-1 text-xs">
                 {pinnedActions.includes(action) ? "Pinned" : "Click to pin"}
               </div>
             </button>
@@ -229,18 +229,18 @@ export function CommandCenter({ className, interactive = false }: CommandCenterP
         </div>
       </section>
 
-      <aside className="border-border border-l bg-muted/35 p-5">
-        <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
-          <div className="flex items-center gap-2 font-semibold text-sm">
+      <aside className="border-border bg-muted/35 border-l p-5">
+        <div className="border-border bg-card rounded-2xl border p-5 shadow-sm">
+          <div className="flex items-center gap-2 text-sm font-semibold">
             <Sparkles className="size-4 text-[#8b1f6a]" />
             Selected command
           </div>
-          <div className="mt-5 rounded-2xl border border-border bg-background p-4">
+          <div className="border-border bg-background mt-5 rounded-2xl border p-4">
             <Badge appearance="light" size="sm" variant="secondary">
               {selectedCommand.group}
             </Badge>
-            <h4 className="mt-3 font-bold text-xl">{selectedCommand.label}</h4>
-            <p className="mt-2 text-muted-foreground text-sm leading-6">{selectedCommand.hint}</p>
+            <h4 className="mt-3 text-xl font-bold">{selectedCommand.label}</h4>
+            <p className="text-muted-foreground mt-2 text-sm leading-6">{selectedCommand.hint}</p>
             <button
               className={cn(buttonVariants({ variant: "primary" }), "mt-5 h-10 w-full rounded-full")}
               disabled={!interactive}
@@ -253,9 +253,9 @@ export function CommandCenter({ className, interactive = false }: CommandCenterP
           </div>
         </div>
 
-        <div className="mt-4 rounded-2xl border border-border bg-card p-5 shadow-sm">
-          <div className="flex items-center gap-2 font-semibold text-sm">
-            <History className="size-4 text-muted-foreground" />
+        <div className="border-border bg-card mt-4 rounded-2xl border p-5 shadow-sm">
+          <div className="flex items-center gap-2 text-sm font-semibold">
+            <History className="text-muted-foreground size-4" />
             Session activity
           </div>
           <div className="mt-4 space-y-3 text-sm">
@@ -265,8 +265,8 @@ export function CommandCenter({ className, interactive = false }: CommandCenterP
           </div>
         </div>
 
-        <div className="mt-4 rounded-2xl border border-border bg-card p-5 shadow-sm">
-          <div className="font-semibold text-sm">Pinned shortcuts</div>
+        <div className="border-border bg-card mt-4 rounded-2xl border p-5 shadow-sm">
+          <div className="text-sm font-semibold">Pinned shortcuts</div>
           <div className="mt-4 flex flex-wrap gap-2">
             {pinnedActions.map((action) => (
               <Badge appearance="outline" key={action} size="sm" variant="secondary">
@@ -282,7 +282,7 @@ export function CommandCenter({ className, interactive = false }: CommandCenterP
 
 function ActivityItem({ icon, label }: { icon: ReactNode; label: string }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-border bg-background p-3">
+    <div className="border-border bg-background flex items-center gap-3 rounded-xl border p-3">
       <span className="text-[#8b1f6a]">{icon}</span>
       <span>{label}</span>
     </div>

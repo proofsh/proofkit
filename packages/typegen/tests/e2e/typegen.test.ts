@@ -28,7 +28,7 @@ async function _getAllTsFilesRecursive(dir: string): Promise<string[]> {
 }
 
 async function generateTypes(config: z.infer<typeof typegenConfigSingle>): Promise<string> {
-  const genPath = path.resolve(__dirname, config.path || "./typegen-output"); // Resolve relative path to absolute
+  const genPath = path.resolve(import.meta.dirname, config.path || "./typegen-output"); // Resolve relative path to absolute
 
   // 1. Generate the code
   await fs.mkdir(genPath, { recursive: true }); // Ensure genPath exists
@@ -59,7 +59,7 @@ async function generateTypes(config: z.infer<typeof typegenConfigSingle>): Promi
 
   // 3. Run tsc for type checking directly on modified files
   const _relativeGenPath = path.relative(
-    path.resolve(__dirname, "../../.."), // Relative from monorepo root
+    path.resolve(import.meta.dirname, "../../.."), // Relative from monorepo root
     genPath,
   );
   // Ensure forward slashes for the glob pattern, even on Windows
@@ -72,7 +72,7 @@ async function generateTypes(config: z.infer<typeof typegenConfigSingle>): Promi
   console.log(`Running type check: ${tscCommand}`);
   execSync(tscCommand, {
     stdio: "inherit",
-    cwd: path.resolve(__dirname, "../../.."), // Execute from monorepo root
+    cwd: path.resolve(import.meta.dirname, "../../.."), // Execute from monorepo root
   });
 
   return genPath;
@@ -90,7 +90,7 @@ async function testTypegenConfig(config: z.infer<typeof typegenConfigSingle>): P
 
 // Helper function to get the base path for generated files
 function getBaseGenPath(): string {
-  return path.resolve(__dirname, "./typegen-output");
+  return path.resolve(import.meta.dirname, "./typegen-output");
 }
 
 // Export the functions for individual use
@@ -212,7 +212,9 @@ describe("typegen", () => {
     // This will create/update snapshots of the generated types files
     const typesPath = path.join(genPath, "generated", "testLayout.ts");
     const typesContent = await fs.readFile(typesPath, "utf-8");
-    await expect(typesContent).toMatchFileSnapshot(path.join(__dirname, "../__snapshots__", "strict-numbers.snap.ts"));
+    await expect(typesContent).toMatchFileSnapshot(
+      path.join(import.meta.dirname, "../__snapshots__", "strict-numbers.snap.ts"),
+    );
 
     // Step 3: Clean up generated files
     await cleanupGeneratedFiles(genPath);
@@ -263,7 +265,7 @@ describe("typegen", () => {
 
     for (const { generated, snapshot } of snapshotMap) {
       const generatedContent = await fs.readFile(generated, "utf-8");
-      await expect(generatedContent).toMatchFileSnapshot(path.join(__dirname, "../__snapshots__", snapshot));
+      await expect(generatedContent).toMatchFileSnapshot(path.join(import.meta.dirname, "../__snapshots__", snapshot));
     }
 
     // Step 3: Clean up generated files
@@ -348,9 +350,7 @@ describe("typegen", () => {
     process.env.FM_SERVER = process.env.DIFFERENT_FM_SERVER || "test-server";
     process.env.FM_DATABASE = process.env.DIFFERENT_FM_DATABASE || "test-db";
     // Ensure username/password are NOT set to force API key usage
-    // biome-ignore lint/performance/noDelete: delete is required to unset environment variables
     delete process.env.FM_USERNAME;
-    // biome-ignore lint/performance/noDelete: delete is required to unset environment variables
     delete process.env.FM_PASSWORD;
 
     // Config without envNames - should use defaults

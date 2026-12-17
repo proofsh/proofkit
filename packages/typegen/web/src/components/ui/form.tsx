@@ -2,15 +2,10 @@
 
 import { Slot } from "@radix-ui/react-slot";
 import type { Label as LabelPrimitive } from "radix-ui";
-import { type ComponentProps, createContext, type HTMLAttributes, useContext, useId } from "react";
-import {
-  Controller,
-  type ControllerProps,
-  type FieldPath,
-  type FieldValues,
-  FormProvider,
-  useFormContext,
-} from "react-hook-form";
+import type { ComponentProps, HTMLAttributes } from "react";
+import { createContext, useContext, useId } from "react";
+import type { ControllerProps, FieldPath, FieldValues } from "react-hook-form";
+import { Controller, FormProvider, useFormContext } from "react-hook-form";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 
@@ -30,13 +25,11 @@ const FormField = <
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
 >({
   ...props
-}: ControllerProps<TFieldValues, TName>) => {
-  return (
-    <FormFieldContext.Provider value={{ name: props.name }}>
-      <Controller {...props} />
-    </FormFieldContext.Provider>
-  );
-};
+}: ControllerProps<TFieldValues, TName>) => (
+  <FormFieldContext.Provider value={{ name: props.name }}>
+    <Controller {...props} />
+  </FormFieldContext.Provider>
+);
 
 const useFormField = () => {
   const fieldContext = useContext(FormFieldContext);
@@ -85,8 +78,9 @@ function FormLabel({ className, ...props }: ComponentProps<typeof LabelPrimitive
   const { formItemId } = useFormField();
 
   return (
+    // biome-ignore lint/a11y/noLabelWithoutControl: htmlFor passed via props
     <Label
-      className={cn("font-medium text-foreground peer-disabled:cursor-not-allowed peer-disabled:opacity-50", className)}
+      className={cn("text-foreground font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-50", className)}
       data-slot="form-label"
       htmlFor={formItemId}
       {...props}
@@ -117,7 +111,7 @@ function FormDescription({ className, ...props }: HTMLAttributes<HTMLParagraphEl
 
   return (
     <div
-      className={cn("-mt-0.5 text-muted-foreground text-xs", className)}
+      className={cn("text-muted-foreground -mt-0.5 text-xs", className)}
       data-slot="form-description"
       id={formDescriptionId}
       {...props}
@@ -135,7 +129,7 @@ function FormMessage({ className, children, ...props }: HTMLAttributes<HTMLParag
 
   return (
     <div
-      className={cn("-mt-0.5 font-normal text-destructive text-xs", className)}
+      className={cn("text-destructive -mt-0.5 text-xs font-normal", className)}
       data-slot="form-message"
       id={formMessageId}
       {...props}

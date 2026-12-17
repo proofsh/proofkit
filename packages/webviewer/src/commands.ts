@@ -19,10 +19,10 @@ export type WebViewerCommand<K extends WebViewerCommandName> = WebViewerCommandR
   : never;
 
 export interface WebViewerCommandRegistryOptions {
-  namespace?: string;
-  missingCommand?: "buffer" | "drop" | "warn" | "throw";
-  maxBufferedCallsPerCommand?: number;
   allowDirectAssignment?: boolean;
+  maxBufferedCallsPerCommand?: number;
+  missingCommand?: "buffer" | "drop" | "warn" | "throw";
+  namespace?: string;
   onError?: (
     error: unknown,
     context: {
@@ -34,24 +34,24 @@ export interface WebViewerCommandRegistryOptions {
 }
 
 export interface WebViewerCommandRegistryHandle {
+  clearPendingCalls: (name?: string) => void;
+  listPendingCommands: () => string[];
+  listRegisteredCommands: () => string[];
   namespace: string;
   target: Record<string, AnyWebViewerCommand>;
-  clearPendingCalls: (name?: string) => void;
-  listRegisteredCommands: () => string[];
-  listPendingCommands: () => string[];
 }
 
 interface WebViewerCommandState {
-  namespace: string;
+  handle?: WebViewerCommandRegistryHandle;
   handlers: Map<string, AnyWebViewerCommand>;
   handlerWrappers: Map<string, AnyWebViewerCommand>;
-  pendingCalls: Map<string, string[][]>;
+  namespace: string;
   options: Required<
     Pick<WebViewerCommandRegistryOptions, "missingCommand" | "maxBufferedCallsPerCommand" | "allowDirectAssignment">
   > &
     Pick<WebViewerCommandRegistryOptions, "onError" | "onWarn">;
+  pendingCalls: Map<string, string[][]>;
   target?: Record<string, AnyWebViewerCommand>;
-  handle?: WebViewerCommandRegistryHandle;
 }
 
 const DEFAULT_NAMESPACE = "proofkit";
@@ -161,7 +161,6 @@ const getCommandWrapper = (state: WebViewerCommandState, name: string, handler: 
       return handler(...args);
     } catch (error) {
       reportError(state, error, { name, phase: "call" });
-      return undefined;
     }
   };
   state.handlerWrappers.set(name, wrappedHandler);
@@ -188,7 +187,7 @@ const createProxy = (state: WebViewerCommandState): Record<string, AnyWebViewerC
     {
       get: (_target, property) => {
         if (typeof property !== "string") {
-          return undefined;
+          return;
         }
 
         const handler = state.handlers.get(property);
@@ -202,7 +201,7 @@ const createProxy = (state: WebViewerCommandState): Record<string, AnyWebViewerC
       ownKeys: () => [...state.handlers.keys()],
       getOwnPropertyDescriptor: (_target, property) => {
         if (typeof property !== "string" || !state.handlers.has(property)) {
-          return undefined;
+          return;
         }
 
         return {

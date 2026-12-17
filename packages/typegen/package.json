@@ -2,30 +2,23 @@
   "name": "@proofkit/typegen",
   "version": "1.1.8",
   "description": "",
+  "keywords": [
+    "proofkit",
+    "typegen",
+    "fmdapi",
+    "proofgeist",
+    "proofsh",
+    "filemaker",
+    "fmrest"
+  ],
+  "homepage": "https://proofkit.proof.sh",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/proofsh/proofkit.git"
+  },
+  "license": "ISC",
+  "author": "",
   "type": "module",
-  "main": "dist/esm/index.js",
-  "engines": {
-    "node": "^22.12.0 || ^24.0.0 || ^26.0.0"
-  },
-  "scripts": {
-    "dev": "pnpm build:watch",
-    "dev:ui": "concurrently -n \"web,api\" -c \"cyan,magenta\" \"pnpm -C web dev\" \"pnpm run dev:api\"",
-    "dev:api": "concurrently -n \"build,server\" -c \"cyan,magenta\" \"pnpm build:watch\" \"nodemon --watch dist/esm --delay 1 --exec 'node dist/esm/cli.js ui --port 3141 --no-open'\"",
-    "test": "vitest run --config vitest.config.ts",
-    "test:watch": "vitest --watch --config vitest.config.ts",
-    "test:e2e": "varlock run -- vitest run --config vitest.e2e.config.ts",
-    "typecheck": "tsc --noEmit",
-    "build": "pnpm -C web build && pnpm vite build && node scripts/build-copy.js && publint --strict",
-    "build:watch": "vite build --watch",
-    "ci": "pnpm run build && pnpm run test",
-    "lint": "biome check . --write",
-    "lint:summary": "biome check . --reporter=summary",
-    "generate:schema": "tsx scripts/generate-schema.ts",
-    "prepublishOnly": "pnpm run build"
-  },
-  "bin": {
-    "typegen": "./dist/esm/cli.js"
-  },
   "exports": {
     ".": {
       "import": {
@@ -54,27 +47,31 @@
     "./src/types.ts": "./src/types.ts",
     "./package.json": "./package.json"
   },
-  "keywords": [
-    "proofkit",
-    "typegen",
-    "fmdapi",
-    "proofgeist",
-    "proofsh",
-    "filemaker",
-    "fmrest"
-  ],
+  "main": "dist/esm/index.js",
+  "bin": {
+    "typegen": "./dist/esm/cli.js"
+  },
   "files": [
     "dist",
     "src",
     "stubs",
     "bin"
   ],
-  "author": "",
-  "license": "ISC",
-  "homepage": "https://proofkit.proof.sh",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/proofsh/proofkit.git"
+  "scripts": {
+    "build": "pnpm -C web build && pnpm vite build && node scripts/build-copy.js && publint --strict",
+    "build:watch": "vite build --watch",
+    "ci": "pnpm run build && pnpm run test",
+    "dev": "pnpm build:watch",
+    "dev:api": "concurrently -n \"build,server\" -c \"cyan,magenta\" \"pnpm build:watch\" \"nodemon --watch dist/esm --delay 1 --exec 'node dist/esm/cli.js ui --port 3141 --no-open'\"",
+    "dev:ui": "concurrently -n \"web,api\" -c \"cyan,magenta\" \"pnpm -C web dev\" \"pnpm run dev:api\"",
+    "generate:schema": "tsx scripts/generate-schema.ts",
+    "lint": "biome check . --write",
+    "lint:summary": "biome check . --reporter=summary",
+    "prepublishOnly": "pnpm run build",
+    "test": "vitest run --config vitest.config.ts",
+    "test:e2e": "varlock run -- vitest run --config vitest.e2e.config.ts",
+    "test:watch": "vitest --watch --config vitest.config.ts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@clack/prompts": "^1.9.0",
@@ -109,5 +106,8 @@
     "typescript": "^5.9.3",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || ^26.0.0"
   }
 }

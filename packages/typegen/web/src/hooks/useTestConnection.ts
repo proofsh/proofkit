@@ -21,12 +21,8 @@ export function isDialogOpen(configIndex: number): boolean {
 }
 
 export interface TestConnectionResult {
-  ok: boolean;
-  server?: string;
-  db?: string;
   authType?: "apiKey" | "username" | "clarisId" | "fmMcp";
-  error?: string;
-  statusCode?: number;
+  db?: string;
   details?: {
     missing?: {
       server?: boolean;
@@ -38,10 +34,14 @@ export interface TestConnectionResult {
     };
     connectedFiles?: string[];
   };
-  kind?: "missing_env" | "adapter_error" | "connection_error" | "unknown";
-  suspectedField?: "server" | "db" | "auth";
+  error?: string;
   fmErrorCode?: string;
+  kind?: "missing_env" | "adapter_error" | "connection_error" | "unknown";
   message?: string;
+  ok: boolean;
+  server?: string;
+  statusCode?: number;
+  suspectedField?: "server" | "db" | "auth";
 }
 
 export function useTestConnection(configIndex: number, options?: { enabled?: boolean }) {
@@ -68,7 +68,7 @@ export function useTestConnection(configIndex: number, options?: { enabled?: boo
 
   // Determine if query should be enabled
   // Default to true (run automatically) unless explicitly disabled or dialog is open
-  const isEnabled = options?.enabled !== undefined ? options.enabled : !!config && !isDialogOpen(configIndex);
+  const isEnabled = options?.enabled === undefined ? !!config && !isDialogOpen(configIndex) : options.enabled;
 
   const { data, error, isLoading, isError, refetch } = useQuery<TestConnectionResult>({
     queryKey: ["testConnection", configIndex, envNamesKey],

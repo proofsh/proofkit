@@ -3,9 +3,14 @@
   "version": "1.0.1",
   "private": true,
   "description": "ProofKit registry containing types and templates",
+  "keywords": [
+    "proofkit",
+    "registry",
+    "templates"
+  ],
+  "license": "ISC",
+  "author": "",
   "type": "module",
-  "main": "./dist/lib/index.js",
-  "types": "./dist/lib/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/lib/index.d.ts",
@@ -19,6 +24,8 @@
     },
     "./templates/*": "./templates/*"
   },
+  "main": "./dist/lib/index.js",
+  "types": "./dist/lib/index.d.ts",
   "files": [
     "dist",
     "templates"
@@ -27,21 +34,17 @@
     "prebuild": "tsx scripts/validate.ts",
     "build": "tsdown && publint --strict",
     "dev": "pnpm run build && chokidar ./lib/**/* ./templates/**/* -c \"tsdown && NODE_OPTIONS='--max-old-space-size=4096' tsc --emitDeclarationOnly\" --silent",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
-    "typecheck": "tsc --noEmit",
     "lint": "biome check . --write",
-    "lint:summary": "biome check . --reporter=summary"
+    "lint:summary": "biome check . --reporter=summary",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
   },
-  "keywords": [
-    "proofkit",
-    "registry",
-    "templates"
-  ],
-  "author": "",
-  "license": "ISC",
-  "packageManager": "pnpm@11.1.1",
+  "dependencies": {
+    "jiti": "^2.7.0",
+    "zod": "^4.3.5"
+  },
   "devDependencies": {
     "@vitest/coverage-v8": "^5.1.2",
     "chokidar-cli": "^3.0.0",
@@ -52,8 +55,5 @@
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
   },
-  "dependencies": {
-    "jiti": "^2.7.0",
-    "zod": "^4.3.5"
-  }
+  "packageManager": "pnpm@11.1.1"
 }

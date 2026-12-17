@@ -644,41 +644,41 @@ describe("WebViewerAdapter", () => {
     expect(fmFetch).toHaveBeenCalledTimes(2);
   });
 
-  it.each([
-    Number.NaN,
-    Number.POSITIVE_INFINITY,
-  ])("falls back to default maxSize for invalid input %s", async (maxSize) => {
-    vi.mocked(fmFetch).mockImplementation((_scriptName, data) => {
-      const batch = data as {
-        requests: Array<{ id: string; layouts: string }>;
-      };
-      return Promise.resolve({
-        responses: batch.requests.map((request) => ({
-          id: request.id,
-          messages: [{ code: "0" }],
-          response: { layout: request.layouts },
-        })),
+  it.each([Number.NaN, Number.POSITIVE_INFINITY])(
+    "falls back to default maxSize for invalid input %s",
+    async (maxSize) => {
+      vi.mocked(fmFetch).mockImplementation((_scriptName, data) => {
+        const batch = data as {
+          requests: Array<{ id: string; layouts: string }>;
+        };
+        return Promise.resolve({
+          responses: batch.requests.map((request) => ({
+            id: request.id,
+            messages: [{ code: "0" }],
+            response: { layout: request.layouts },
+          })),
+        });
       });
-    });
 
-    const adapter = new WebViewerAdapter({
-      batch: { maxSize, windowMs: 100 },
-      scriptName: "execute_data_api",
-    });
-    const requests = Array.from({ length: 20 }, (_, index) =>
-      adapter.list({
-        data: {} as ListOptions["data"],
-        layout: `Layout${index}`,
-      }),
-    );
+      const adapter = new WebViewerAdapter({
+        batch: { maxSize, windowMs: 100 },
+        scriptName: "execute_data_api",
+      });
+      const requests = Array.from({ length: 20 }, (_, index) =>
+        adapter.list({
+          data: {} as ListOptions["data"],
+          layout: `Layout${index}`,
+        }),
+      );
 
-    await expect(Promise.all(requests)).resolves.toHaveLength(20);
-    expect(fmFetch).toHaveBeenCalledTimes(1);
-    for (const call of vi.mocked(fmFetch).mock.calls) {
-      const payload = call[1] as { requests: unknown[] };
-      expect(payload.requests).toHaveLength(20);
-    }
-  });
+      await expect(Promise.all(requests)).resolves.toHaveLength(20);
+      expect(fmFetch).toHaveBeenCalledTimes(1);
+      for (const call of vi.mocked(fmFetch).mock.calls) {
+        const payload = call[1] as { requests: unknown[] };
+        expect(payload.requests).toHaveLength(20);
+      }
+    },
+  );
 
   describe("containerUpload", () => {
     const makeFile = (contents: string, name = "photo.png") => new File([contents], name, { type: "image/png" });

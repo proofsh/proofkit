@@ -43,9 +43,9 @@ export const marketingPages = {
 export type MarketingPageKey = keyof typeof marketingPages;
 
 interface OgImageOptions {
-  title: string;
   description?: string | null;
   eyebrow?: string;
+  title: string;
 }
 
 export function getMarketingPageImage(page: MarketingPageKey) {

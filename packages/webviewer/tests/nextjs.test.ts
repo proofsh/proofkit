@@ -184,14 +184,13 @@ describe("FmBridgeScript", () => {
 });
 
 describe("ResolvedFmBridgeScript", () => {
-  it("renders null when script props are null", () => {
-    return nextjsModulePromise.then(({ ResolvedFmBridgeScript }) => {
+  it("renders null when script props are null", () =>
+    nextjsModulePromise.then(({ ResolvedFmBridgeScript }) => {
       expect(ResolvedFmBridgeScript({ script: null })).toBeNull();
-    });
-  });
+    }));
 
-  it("renders next/script with provided props", () => {
-    return nextjsModulePromise.then(({ ResolvedFmBridgeScript }) => {
+  it("renders next/script with provided props", () =>
+    nextjsModulePromise.then(({ ResolvedFmBridgeScript }) => {
       expect(
         ResolvedFmBridgeScript({
           script: {
@@ -205,6 +204,5 @@ describe("ResolvedFmBridgeScript", () => {
           src: "http://localhost:1365/fm-mock.js?fileName=Contacts&wsUrl=ws%3A%2F%2Flocalhost%3A1365%2Fws",
         },
       });
-    });
-  });
+    }));
 });

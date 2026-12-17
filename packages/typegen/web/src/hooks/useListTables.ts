@@ -20,7 +20,7 @@ export function useListTables(configIndex: number, enabled?: boolean) {
   }>({
     queryKey: ["listTables", configIndex],
     queryFn: async () => {
-      if (!config || config.type !== "fmodata") {
+      if (config?.type !== "fmodata") {
         throw new Error("Config not found or invalid type");
       }
 

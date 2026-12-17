@@ -9,9 +9,9 @@ import {
 
 declare module "../src/commands.ts" {
   interface WebViewerCommandRegistry {
-    ping: (value: string) => void;
     fail: (value: string) => void;
     noop: () => void;
+    ping: (value: string) => void;
   }
 }
 

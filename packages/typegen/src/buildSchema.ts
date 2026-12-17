@@ -1,4 +1,5 @@
-import { type SourceFile, VariableDeclarationKind } from "ts-morph";
+import type { SourceFile } from "ts-morph";
+import { VariableDeclarationKind } from "ts-morph";
 import { pragmaComment, varname } from "./constants";
 import type { BuildSchemaArgs, TSchema } from "./types";
 
@@ -8,7 +9,7 @@ const REPLACE_Z_PREFIX_REGEX = /^Z/;
 export function buildSchema(schemaFile: SourceFile, { type, ...args }: BuildSchemaArgs): void {
   // make sure schema has unique keys, in case a field is on the layout mulitple times
   args.schema.reduce((acc: TSchema[], el) => {
-    if (acc.find((o) => o.name === el.name)) {
+    if (acc.some((o) => o.name === el.name)) {
       return acc;
     }
     acc.push(el);

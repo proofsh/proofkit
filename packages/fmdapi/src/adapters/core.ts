@@ -16,8 +16,8 @@ import type {
 
 export interface BaseRequest {
   batch?: boolean;
-  layout: string;
   fetch?: RequestInit;
+  layout: string;
   timeout?: number;
 }
 
@@ -53,17 +53,17 @@ export type ExecuteScriptOptions = BaseRequest & {
 export type LayoutMetadataOptions = BaseRequest;
 
 export interface Adapter {
-  list: (opts: ListOptions) => Promise<GetResponse>;
-  listAll?: (opts: ListOptions) => Promise<GetResponse>;
-  get: (opts: GetOptions) => Promise<GetResponse>;
-  find: (opts: FindOptions) => Promise<GetResponse>;
-  findAll?: (opts: FindOptions) => Promise<GetResponse>;
-  create: (opts: CreateOptions) => Promise<CreateResponse>;
-  update: (opts: UpdateOptions) => Promise<UpdateResponse>;
-  delete: (opts: DeleteOptions) => Promise<DeleteResponse>;
   containerUpload: (opts: ContainerUploadOptions) => Promise<void>;
-
-  layoutMetadata: (opts: LayoutMetadataOptions) => Promise<LayoutMetadataResponse>;
+  create: (opts: CreateOptions) => Promise<CreateResponse>;
+  delete: (opts: DeleteOptions) => Promise<DeleteResponse>;
 
   executeScript: (opts: ExecuteScriptOptions) => Promise<ScriptResponse>;
+  find: (opts: FindOptions) => Promise<GetResponse>;
+  findAll?: (opts: FindOptions) => Promise<GetResponse>;
+  get: (opts: GetOptions) => Promise<GetResponse>;
+
+  layoutMetadata: (opts: LayoutMetadataOptions) => Promise<LayoutMetadataResponse>;
+  list: (opts: ListOptions) => Promise<GetResponse>;
+  listAll?: (opts: ListOptions) => Promise<GetResponse>;
+  update: (opts: UpdateOptions) => Promise<UpdateResponse>;
 }

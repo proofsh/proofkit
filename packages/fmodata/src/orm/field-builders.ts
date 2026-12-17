@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/style/useReadonlyClassProperties: properties are reassigned on cloned builders */
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 /**
@@ -13,8 +14,8 @@ const FILEMAKER_NEWLINE_REGEX = /\r\n|\n/g;
 type ValidationResult<T> = { value: T } | { issues: readonly StandardSchemaV1.Issue[] };
 
 export interface ListFieldOptions<TItem = string, TAllowNull extends boolean = false> {
-  itemValidator?: StandardSchemaV1<unknown, TItem>;
   allowNull?: TAllowNull;
+  itemValidator?: StandardSchemaV1<unknown, TItem>;
 }
 
 function normalizeFileMakerNewlines(value: string): string {

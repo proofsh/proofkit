@@ -62,15 +62,15 @@ export function RichRecordForm({ className, interactive = false }: RichRecordFor
   };
 
   return (
-    <div className={cn("grid min-h-[620px] grid-cols-[1fr_300px] bg-background", className)}>
+    <div className={cn("bg-background grid min-h-[620px] grid-cols-[1fr_300px]", className)}>
       <section className="p-6">
         <div className="flex items-start justify-between gap-6">
           <div>
             <Badge appearance="outline" className="border-[#D15ABB]/20 bg-[#D15ABB]/10 text-[#8b1f6a]" size="sm">
               Form layout
             </Badge>
-            <h3 className="mt-3 font-bold text-3xl tracking-tight">Project Intake</h3>
-            <p className="mt-1 text-muted-foreground text-sm">
+            <h3 className="mt-3 text-3xl font-bold tracking-tight">Project Intake</h3>
+            <p className="text-muted-foreground mt-1 text-sm">
               A guided FileMaker record form with validation, review, and save states.
             </p>
           </div>
@@ -87,9 +87,9 @@ export function RichRecordForm({ className, interactive = false }: RichRecordFor
 
         <div className="mt-6 grid grid-cols-3 gap-4">
           {fieldSections.map((section, index) => (
-            <div className="rounded-2xl border border-border bg-card p-4 shadow-sm" key={section.label}>
+            <div className="border-border bg-card rounded-2xl border p-4 shadow-sm" key={section.label}>
               <div className="flex items-center justify-between">
-                <span className="font-medium text-sm">{section.label}</span>
+                <span className="text-sm font-medium">{section.label}</span>
                 <span
                   className={cn(
                     "flex size-7 items-center justify-center rounded-full text-xs",
@@ -101,18 +101,18 @@ export function RichRecordForm({ className, interactive = false }: RichRecordFor
                   {index + 1}
                 </span>
               </div>
-              <p className="mt-3 text-muted-foreground text-xs">
+              <p className="text-muted-foreground mt-3 text-xs">
                 {section.complete ? "Required fields complete" : "Conditional fields shown"}
               </p>
             </div>
           ))}
         </div>
 
-        <div className="mt-5 rounded-2xl border border-border bg-card p-5 shadow-sm">
+        <div className="border-border bg-card mt-5 rounded-2xl border p-5 shadow-sm">
           <div className="grid grid-cols-2 gap-4">
             <Field label="Customer">
               <input
-                className="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm outline-none transition focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
+                className="border-border bg-background h-11 w-full rounded-xl border px-3 text-sm transition outline-none focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
                 disabled={!interactive}
                 onChange={(event) => {
                   setCustomer(event.target.value);
@@ -123,7 +123,7 @@ export function RichRecordForm({ className, interactive = false }: RichRecordFor
             </Field>
             <Field label="Owner">
               <input
-                className="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm outline-none transition focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
+                className="border-border bg-background h-11 w-full rounded-xl border px-3 text-sm transition outline-none focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
                 disabled={!interactive}
                 onChange={(event) => {
                   setOwner(event.target.value);
@@ -156,7 +156,7 @@ export function RichRecordForm({ className, interactive = false }: RichRecordFor
             </Field>
           </div>
 
-          <div className="mt-5 rounded-2xl border border-border bg-background p-4">
+          <div className="border-border bg-background mt-5 rounded-2xl border p-4">
             <button
               className="flex w-full items-center justify-between text-left"
               disabled={!interactive}
@@ -167,14 +167,14 @@ export function RichRecordForm({ className, interactive = false }: RichRecordFor
               type="button"
             >
               <span>
-                <span className="block font-semibold text-sm">Billing review</span>
-                <span className="mt-1 block text-muted-foreground text-xs">
+                <span className="block text-sm font-semibold">Billing review</span>
+                <span className="text-muted-foreground mt-1 block text-xs">
                   {budgetApproved ? "Budget approved, show invoice setup." : "Budget pending, hide invoice setup."}
                 </span>
               </span>
               <span
                 className={cn(
-                  "flex size-6 items-center justify-center rounded-md border border-border",
+                  "border-border flex size-6 items-center justify-center rounded-md border",
                   budgetApproved && "border-[#D15ABB] bg-[#D15ABB] text-white",
                 )}
               >
@@ -183,14 +183,14 @@ export function RichRecordForm({ className, interactive = false }: RichRecordFor
             </button>
 
             {budgetApproved && (
-              <div className="mt-4 grid grid-cols-2 gap-3 border-border border-t pt-4">
-                <div className="rounded-xl bg-muted/45 p-3">
+              <div className="border-border mt-4 grid grid-cols-2 gap-3 border-t pt-4">
+                <div className="bg-muted/45 rounded-xl p-3">
                   <div className="text-muted-foreground text-xs">Billing code</div>
-                  <div className="mt-1 font-semibold text-sm">PK-IMPL-204</div>
+                  <div className="mt-1 text-sm font-semibold">PK-IMPL-204</div>
                 </div>
-                <div className="rounded-xl bg-muted/45 p-3">
+                <div className="bg-muted/45 rounded-xl p-3">
                   <div className="text-muted-foreground text-xs">Deposit</div>
-                  <div className="mt-1 font-semibold text-sm">$4,800</div>
+                  <div className="mt-1 text-sm font-semibold">$4,800</div>
                 </div>
               </div>
             )}
@@ -198,7 +198,7 @@ export function RichRecordForm({ className, interactive = false }: RichRecordFor
 
           <Field className="mt-5" label="Internal notes">
             <textarea
-              className="min-h-28 w-full resize-none rounded-xl border border-border bg-background p-3 text-sm outline-none transition focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
+              className="border-border bg-background min-h-28 w-full resize-none rounded-xl border p-3 text-sm transition outline-none focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
               disabled={!interactive}
               onChange={(event) => {
                 setNotes(event.target.value);
@@ -210,18 +210,18 @@ export function RichRecordForm({ className, interactive = false }: RichRecordFor
         </div>
       </section>
 
-      <aside className="border-border border-l bg-muted/35 p-5">
-        <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
-          <div className="flex items-center gap-2 font-semibold text-sm">
+      <aside className="border-border bg-muted/35 border-l p-5">
+        <div className="border-border bg-card rounded-2xl border p-5 shadow-sm">
+          <div className="flex items-center gap-2 text-sm font-semibold">
             <ClipboardCheck className="size-4 text-[#8b1f6a]" />
             Review panel
           </div>
           <div className="mt-5">
             <div className="flex items-end justify-between">
               <span className="text-muted-foreground text-sm">Readiness</span>
-              <span className="font-bold text-2xl">{readiness}%</span>
+              <span className="text-2xl font-bold">{readiness}%</span>
             </div>
-            <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted">
+            <div className="bg-muted mt-3 h-2 overflow-hidden rounded-full">
               <div className="h-full rounded-full bg-[#D15ABB]" style={{ width: `${readiness}%` }} />
             </div>
           </div>
@@ -233,8 +233,8 @@ export function RichRecordForm({ className, interactive = false }: RichRecordFor
           </div>
         </div>
 
-        <div className="mt-4 rounded-2xl border border-border bg-card p-5 shadow-sm">
-          <div className="flex items-center gap-2 font-semibold text-sm">
+        <div className="border-border bg-card mt-4 rounded-2xl border p-5 shadow-sm">
+          <div className="flex items-center gap-2 text-sm font-semibold">
             <Sparkles className="size-4 text-[#8b1f6a]" />
             Agent suggestions
           </div>
@@ -252,7 +252,7 @@ export function RichRecordForm({ className, interactive = false }: RichRecordFor
 function Field({ children, className, label }: { children: React.ReactNode; className?: string; label: string }) {
   return (
     <div className={cn("block", className)}>
-      <span className="mb-2 block font-medium text-muted-foreground text-xs uppercase tracking-[0.16em]">{label}</span>
+      <span className="text-muted-foreground mb-2 block text-xs font-medium tracking-[0.16em] uppercase">{label}</span>
       {children}
     </div>
   );
@@ -270,11 +270,11 @@ function SegmentedPicker<T extends string>({
   value: T;
 }) {
   return (
-    <div className="flex rounded-xl border border-border bg-background p-1">
+    <div className="border-border bg-background flex rounded-xl border p-1">
       {options.map((option) => (
         <button
           className={cn(
-            "flex-1 rounded-lg px-3 py-2 font-medium text-xs transition",
+            "flex-1 rounded-lg px-3 py-2 text-xs font-medium transition",
             value === option ? "bg-[#D15ABB] text-white shadow-sm" : "text-muted-foreground hover:bg-muted",
           )}
           disabled={disabled}
@@ -295,7 +295,7 @@ function ChecklistItem({ checked, label }: { checked: boolean; label: string }) 
       <span className={checked ? "text-foreground" : "text-muted-foreground"}>{label}</span>
       <span
         className={cn(
-          "flex size-5 items-center justify-center rounded-md border border-border",
+          "border-border flex size-5 items-center justify-center rounded-md border",
           checked && "border-[#D15ABB] bg-[#D15ABB] text-white",
         )}
       >
@@ -307,7 +307,7 @@ function ChecklistItem({ checked, label }: { checked: boolean; label: string }) 
 
 function Suggestion({ icon, label }: { icon: React.ReactNode; label: string }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-border bg-background p-3">
+    <div className="border-border bg-background flex items-center gap-3 rounded-xl border p-3">
       <span className="text-muted-foreground">{icon}</span>
       <span>{label}</span>
     </div>

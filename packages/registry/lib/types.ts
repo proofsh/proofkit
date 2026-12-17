@@ -97,13 +97,12 @@ export const templateFileSchema = z.discriminatedUnion("type", [
   }),
 ]);
 
-const buildPostInstallStepsSchema = <T extends z.AnyZodObject, A extends string>(action: A, dataSchema: T) => {
-  return z.object({
+const buildPostInstallStepsSchema = <T extends z.AnyZodObject, A extends string>(action: A, dataSchema: T) =>
+  z.object({
     action: z.literal(action),
     data: dataSchema,
     _from: z.string().optional(),
   });
-};
 
 export const postInstallStepsSchema = z.discriminatedUnion("action", [
   buildPostInstallStepsSchema(

@@ -44,9 +44,9 @@ const OTTO_API_KEY = process.env.OTTO_API_KEY ?? process.env.DIFFERENT_OTTO_API_
 const FIXTURES_DIR = path.resolve(__dirname, "../tests/fixtures");
 
 interface FetchMetadataOptions {
-  tableName?: string;
-  reduceAnnotations?: boolean;
   outputFileName?: string;
+  reduceAnnotations?: boolean;
+  tableName?: string;
 }
 
 async function fetchAndCacheMetadata(options: FetchMetadataOptions = {}): Promise<void> {

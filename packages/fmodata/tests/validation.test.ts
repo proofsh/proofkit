@@ -17,7 +17,8 @@ import { fmTableOccurrence, textField } from "@proofkit/fmodata";
 import { MockFMServerConnection } from "@proofkit/fmodata/testing";
 import { assert, describe, expect, expectTypeOf, it } from "vitest";
 import type { z } from "zod/v4";
-import { contacts, type hobbyEnum, users } from "./utils/test-setup";
+import type { hobbyEnum } from "./utils/test-setup";
+import { contacts, users } from "./utils/test-setup";
 
 describe("Validation Tests", () => {
   describe("validateRecord", () => {

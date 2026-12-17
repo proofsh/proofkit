@@ -1,11 +1,12 @@
 "use client";
 
-import { cva, type VariantProps } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
 import { Avatar as AvatarPrimitive } from "radix-ui";
 import type * as React from "react";
 import { cn } from "@/lib/utils";
 
-const avatarStatusVariants = cva("flex size-2 items-center rounded-full border-2 border-background", {
+const avatarStatusVariants = cva("border-background flex size-2 items-center rounded-full border-2", {
   variants: {
     variant: {
       online: "bg-green-600",
@@ -37,7 +38,7 @@ function AvatarFallback({ className, ...props }: React.ComponentProps<typeof Ava
   return (
     <AvatarPrimitive.Fallback
       className={cn(
-        "flex h-full w-full items-center justify-center rounded-full border border-border bg-accent text-accent-foreground text-xs",
+        "border-border bg-accent text-accent-foreground flex h-full w-full items-center justify-center rounded-full border text-xs",
         className,
       )}
       data-slot="avatar-fallback"

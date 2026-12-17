@@ -18,8 +18,8 @@ const defaultConfigPaths = defaultConfigNames.flatMap((configName) =>
 const oldConfigPaths = ["fmschema.config.mjs", "fmschema.config.js"];
 interface ConfigArgs {
   configLocation: string;
-  resetOverrides?: boolean;
   proofkitToken?: string;
+  resetOverrides?: boolean;
 }
 
 function init({ configLocation }: ConfigArgs) {
@@ -29,7 +29,7 @@ function init({ configLocation }: ConfigArgs) {
   } else {
     const stubFile = fs.readFileSync(
       path.resolve(
-        typeof __dirname !== "undefined" ? __dirname : path.dirname(fileURLToPath(import.meta.url)),
+        typeof import.meta.dirname === "undefined" ? path.dirname(fileURLToPath(import.meta.url)) : import.meta.dirname,
         "../../stubs/proofkit-typegen.config.jsonc",
       ),
       "utf8",
@@ -197,7 +197,7 @@ program
         try {
           const { default: open } = await import("open");
           await open(url);
-        } catch (_err) {
+        } catch {
           // Ignore errors opening browser
         }
       }
@@ -286,7 +286,7 @@ export function getConfigPath(configPath?: string): string | null {
     try {
       fs.accessSync(configPath, fs.constants.F_OK);
       return configPath;
-    } catch (_e) {
+    } catch {
       // If it doesn't exist, continue to default paths
     }
   }
@@ -296,7 +296,7 @@ export function getConfigPath(configPath?: string): string | null {
     try {
       fs.accessSync(path, fs.constants.F_OK);
       return path;
-    } catch (_e) {
+    } catch {
       // If path doesn't exist, try the next one
     }
   }

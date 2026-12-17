@@ -263,9 +263,6 @@ export interface FMTableOccurrenceOptions<
   TFields extends Record<string, FieldBuilder<any, any, any, any>>,
   TName extends string,
 > {
-  /** The entity ID (FMTID) for this table occurrence */
-  entityId?: `FMTID:${string}`;
-
   /** The comment for this table */
   comment?: string;
 
@@ -277,6 +274,8 @@ export interface FMTableOccurrenceOptions<
    */
   // biome-ignore lint/suspicious/noExplicitAny: Generic constraint accepting any Column configuration
   defaultSelect?: "all" | "schema" | ((columns: ColumnMap<TFields, TName>) => Record<string, Column<any, any, TName>>);
+  /** The entity ID (FMTID) for this table occurrence */
+  entityId?: `FMTID:${string}`;
 
   /** Navigation paths available from this table (for expand operations) */
   navigationPaths?: readonly string[];
@@ -553,12 +552,13 @@ export type ValidExpandTarget<
   SourceTable extends FMTable<any, any, any> | undefined,
   // biome-ignore lint/suspicious/noExplicitAny: Accepts any FMTable configuration
   TargetTable extends FMTable<any, any, any>,
+> =
   // biome-ignore lint/suspicious/noExplicitAny: Required for type inference with infer
-> = SourceTable extends FMTable<any, any, infer SourceNavPaths>
-  ? ExtractTableName<TargetTable> extends SourceNavPaths[number]
-    ? TargetTable
-    : never
-  : TargetTable;
+  SourceTable extends FMTable<any, any, infer SourceNavPaths>
+    ? ExtractTableName<TargetTable> extends SourceNavPaths[number]
+      ? TargetTable
+      : never
+    : TargetTable;
 
 // ============================================================================
 // Helper Functions for Accessing FMTable Internal Properties

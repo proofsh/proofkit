@@ -115,9 +115,9 @@ export function createMockFetchSequence(responses: MockResponse[]): typeof fetch
  * Helper to create a simple mock response
  */
 export interface SimpleMockConfig {
-  status: number;
   body?: unknown;
   headers?: Record<string, string>;
+  status: number;
 }
 
 export function simpleMock(config: SimpleMockConfig): typeof fetch {

@@ -1,13 +1,7 @@
 "use client";
 
-import {
-  DndContext,
-  type DragEndEvent,
-  DragOverlay,
-  type DragStartEvent,
-  useDraggable,
-  useDroppable,
-} from "@dnd-kit/core";
+import type { DragEndEvent, DragStartEvent } from "@dnd-kit/core";
+import { DndContext, DragOverlay, useDraggable, useDroppable } from "@dnd-kit/core";
 import {
   CalendarDays,
   Check,
@@ -257,25 +251,25 @@ export function InteractiveCalendar({ className, interactive = false }: Interact
   );
 
   return (
-    <div className={cn("min-h-[620px] bg-background", className)}>
+    <div className={cn("bg-background min-h-[620px]", className)}>
       <section className="p-6">
         <div className="flex items-start justify-between gap-6">
           <div>
             <Badge appearance="outline" className="border-[#D15ABB]/20 bg-[#D15ABB]/10 text-[#8b1f6a]" size="sm">
               Calendar
             </Badge>
-            <h3 className="mt-3 font-bold text-3xl tracking-tight">Customer schedule</h3>
-            <p className="mt-1 text-muted-foreground text-sm">
+            <h3 className="mt-3 text-3xl font-bold tracking-tight">Customer schedule</h3>
+            <p className="text-muted-foreground mt-1 text-sm">
               Plan meetings, follow-ups, and delivery milestones from one FileMaker view.
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <div className="rounded-2xl border border-border bg-card px-4 py-3 text-right shadow-sm">
+            <div className="border-border bg-card rounded-2xl border px-4 py-3 text-right shadow-sm">
               <div className="text-muted-foreground text-xs">This month</div>
-              <div className="font-bold text-lg">{visibleEvents.length} events</div>
+              <div className="text-lg font-bold">{visibleEvents.length} events</div>
             </div>
             <StaticOrButton
-              className="rounded-full bg-[#D15ABB] px-4 py-2 font-medium text-sm text-white shadow-sm hover:bg-[#BD4EA8]"
+              className="rounded-full bg-[#D15ABB] px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-[#BD4EA8]"
               interactive={interactive}
             >
               <Plus className="size-4" />
@@ -285,8 +279,8 @@ export function InteractiveCalendar({ className, interactive = false }: Interact
         </div>
 
         <div className="mt-6 grid grid-cols-[1fr_320px] gap-4">
-          <div className="rounded-2xl border border-border bg-card shadow-sm">
-            <div className="flex items-center justify-between gap-4 border-border border-b p-4">
+          <div className="border-border bg-card rounded-2xl border shadow-sm">
+            <div className="border-border flex items-center justify-between gap-4 border-b p-4">
               <div className="flex items-center gap-2">
                 <StaticOrButton
                   ariaLabel="Previous month"
@@ -307,16 +301,16 @@ export function InteractiveCalendar({ className, interactive = false }: Interact
                   <ChevronRight className="size-4" />
                 </StaticOrButton>
                 <div className="ml-2">
-                  <div className="font-bold text-xl">{activeMonth.label}</div>
+                  <div className="text-xl font-bold">{activeMonth.label}</div>
                   <div className="text-muted-foreground text-xs">Click a day to focus the agenda.</div>
                 </div>
               </div>
-              <div className="flex rounded-full border border-border bg-muted/35 p-1">
+              <div className="border-border bg-muted/35 flex rounded-full border p-1">
                 {eventTypes.map((type) => (
                   <StaticOrButton
                     ariaPressed={activeType === type.id}
                     className={cn(
-                      "rounded-full px-3 py-1.5 font-medium text-xs transition",
+                      "rounded-full px-3 py-1.5 text-xs font-medium transition",
                       activeType === type.id ? "bg-background text-foreground shadow-sm" : "text-muted-foreground",
                     )}
                     interactive={interactive}
@@ -329,7 +323,7 @@ export function InteractiveCalendar({ className, interactive = false }: Interact
               </div>
             </div>
 
-            <div className="grid grid-cols-7 border-border border-b bg-muted/35 px-4 py-3 font-medium text-[0.68rem] text-muted-foreground uppercase tracking-[0.16em]">
+            <div className="border-border bg-muted/35 text-muted-foreground grid grid-cols-7 border-b px-4 py-3 text-[0.68rem] font-medium tracking-[0.16em] uppercase">
               {weekDays.map((day) => (
                 <span key={day}>{day}</span>
               ))}
@@ -344,11 +338,11 @@ export function InteractiveCalendar({ className, interactive = false }: Interact
             )}
           </div>
 
-          <aside className="rounded-2xl border border-border bg-card p-4 shadow-sm">
+          <aside className="border-border bg-card rounded-2xl border p-4 shadow-sm">
             <div className="flex items-center gap-2">
               <CalendarDays className="size-4 text-[#D15ABB]" />
               <div>
-                <h4 className="font-semibold text-sm">Focused agenda</h4>
+                <h4 className="text-sm font-semibold">Focused agenda</h4>
                 <p className="text-muted-foreground text-xs">{formatDateLabel(selectedDate)}</p>
               </div>
             </div>
@@ -371,7 +365,7 @@ export function InteractiveCalendar({ className, interactive = false }: Interact
                 />
               ))}
               {visibleEvents.length === 0 && (
-                <div className="flex h-36 items-center justify-center rounded-2xl border border-border border-dashed bg-muted/35 text-center text-muted-foreground text-sm">
+                <div className="border-border bg-muted/35 text-muted-foreground flex h-36 items-center justify-center rounded-2xl border border-dashed text-center text-sm">
                   No events match this filter.
                 </div>
               )}
@@ -448,7 +442,7 @@ function CalendarDay({
     id: date ?? `blank-${index}`,
   });
   const className = cn(
-    "min-h-[86px] border-border border-r border-b p-2 text-left transition",
+    "border-border min-h-[86px] border-r border-b p-2 text-left transition",
     index < 7 && "border-t",
     index % 7 === 0 && "border-l",
     day ? "bg-background hover:bg-muted/45" : "bg-muted/20",
@@ -460,14 +454,14 @@ function CalendarDay({
       {interactive && date ? (
         <button
           aria-label={`Select ${formatDateLabel(date)}`}
-          className="rounded-md px-1 font-semibold text-sm transition hover:bg-muted"
+          className="hover:bg-muted rounded-md px-1 text-sm font-semibold transition"
           onClick={onSelect}
           type="button"
         >
           {day}
         </button>
       ) : (
-        <div className={cn("font-semibold text-sm", !day && "text-transparent")}>{day ?? 0}</div>
+        <div className={cn("text-sm font-semibold", !day && "text-transparent")}>{day ?? 0}</div>
       )}
       <div className="mt-2 space-y-1">
         {dayEvents.slice(0, 2).map((event) => (
@@ -525,7 +519,7 @@ function EventPill({
   const type = eventTypeFor(event.type);
   const className = cn(
     "flex w-full items-center gap-1.5 truncate rounded-md px-1 py-0.5 text-left text-xs transition",
-    interactive && "cursor-pointer hover:bg-muted",
+    interactive && "hover:bg-muted cursor-pointer",
     (isDragging || isActivelyDragging) && "opacity-35",
   );
   const content = (
@@ -534,7 +528,7 @@ function EventPill({
       <span className="truncate">{event.title}</span>
       {interactive && (
         <span
-          className="ml-auto rounded-sm text-muted-foreground opacity-55 outline-none transition hover:bg-background hover:opacity-100"
+          className="text-muted-foreground hover:bg-background ml-auto rounded-sm opacity-55 transition outline-none hover:opacity-100"
           ref={setActivatorNodeRef}
           {...attributes}
           {...listeners}
@@ -569,12 +563,12 @@ function EventPillSurface({ event }: { event: CalendarEvent }) {
   const type = eventTypeFor(event.type);
 
   return (
-    <div className="rounded-xl border border-border bg-card px-3 py-2 text-xs shadow-xl">
+    <div className="border-border bg-card rounded-xl border px-3 py-2 text-xs shadow-xl">
       <div className="flex items-center gap-2">
         <span className={cn("size-2 rounded-full", type.color)} />
         <span className="truncate font-semibold">{event.title}</span>
       </div>
-      <div className="mt-1 truncate text-muted-foreground">{formatDateLabel(event.date)}</div>
+      <div className="text-muted-foreground mt-1 truncate">{formatDateLabel(event.date)}</div>
     </div>
   );
 }
@@ -593,23 +587,23 @@ function AgendaItem({
     <>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h5 className="font-semibold text-sm leading-5">{event.title}</h5>
-          <p className="mt-1 text-muted-foreground text-xs">{event.account}</p>
+          <h5 className="text-sm leading-5 font-semibold">{event.title}</h5>
+          <p className="text-muted-foreground mt-1 text-xs">{event.account}</p>
         </div>
         <Badge appearance="light" size="xs" variant={type.badge}>
           {type.label}
         </Badge>
       </div>
       <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
-        <div className="flex items-center gap-1.5 text-muted-foreground">
+        <div className="text-muted-foreground flex items-center gap-1.5">
           <Clock className="size-3.5" />
           {event.time}
         </div>
-        <div className="flex items-center justify-end gap-1.5 text-muted-foreground">
+        <div className="text-muted-foreground flex items-center justify-end gap-1.5">
           <UserRound className="size-3.5" />
           {event.owner.split(" ")[0]}
         </div>
-        <div className="col-span-2 flex items-center gap-1.5 text-muted-foreground">
+        <div className="text-muted-foreground col-span-2 flex items-center gap-1.5">
           <MapPin className="size-3.5" />
           {event.location}
         </div>
@@ -618,12 +612,12 @@ function AgendaItem({
   );
 
   if (!interactive) {
-    return <article className="rounded-2xl border border-border bg-muted/25 p-4">{content}</article>;
+    return <article className="border-border bg-muted/25 rounded-2xl border p-4">{content}</article>;
   }
 
   return (
     <button
-      className="w-full rounded-2xl border border-border bg-muted/25 p-4 text-left transition hover:-translate-y-0.5 hover:bg-muted/45 hover:shadow-sm"
+      className="border-border bg-muted/25 hover:bg-muted/45 w-full rounded-2xl border p-4 text-left transition hover:-translate-y-0.5 hover:shadow-sm"
       onClick={onSelect}
       type="button"
     >
@@ -649,25 +643,25 @@ function EventDetailCard({
   const type = eventTypeFor(event.type);
 
   return (
-    <section className="rounded-2xl border border-[#D15ABB]/25 bg-background p-4 shadow-[#D15ABB]/10 shadow-lg ring-2 ring-[#D15ABB]/10">
+    <section className="bg-background rounded-2xl border border-[#D15ABB]/25 p-4 shadow-lg ring-2 shadow-[#D15ABB]/10 ring-[#D15ABB]/10">
       <div className="flex items-start justify-between gap-3">
         <div>
           <Badge appearance="light" size="xs" variant={type.badge}>
             {type.label}
           </Badge>
-          <h5 className="mt-2 font-bold text-base leading-5">Event details</h5>
-          <p className="mt-1 text-muted-foreground text-xs">
+          <h5 className="mt-2 text-base leading-5 font-bold">Event details</h5>
+          <p className="text-muted-foreground mt-1 text-xs">
             {event.account} · {formatDateLabel(event.date)}
           </p>
         </div>
-        <GripVertical className="size-4 text-muted-foreground" />
+        <GripVertical className="text-muted-foreground size-4" />
       </div>
 
       <div className="mt-4 space-y-3">
         <label className="block">
-          <span className="font-medium text-[0.68rem] text-muted-foreground uppercase tracking-[0.16em]">Title</span>
+          <span className="text-muted-foreground text-[0.68rem] font-medium tracking-[0.16em] uppercase">Title</span>
           <input
-            className="mt-1 h-9 w-full rounded-xl border border-border bg-card px-3 text-sm outline-none transition focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
+            className="border-border bg-card mt-1 h-9 w-full rounded-xl border px-3 text-sm transition outline-none focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
             onChange={(inputEvent) => setTitle(inputEvent.target.value)}
             value={title}
           />
@@ -675,17 +669,17 @@ function EventDetailCard({
 
         <div className="grid grid-cols-2 gap-2">
           <label className="block">
-            <span className="font-medium text-[0.68rem] text-muted-foreground uppercase tracking-[0.16em]">Time</span>
+            <span className="text-muted-foreground text-[0.68rem] font-medium tracking-[0.16em] uppercase">Time</span>
             <input
-              className="mt-1 h-9 w-full rounded-xl border border-border bg-card px-3 text-sm outline-none transition focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
+              className="border-border bg-card mt-1 h-9 w-full rounded-xl border px-3 text-sm transition outline-none focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
               onChange={(inputEvent) => setTime(inputEvent.target.value)}
               value={time}
             />
           </label>
           <label className="block">
-            <span className="font-medium text-[0.68rem] text-muted-foreground uppercase tracking-[0.16em]">Owner</span>
+            <span className="text-muted-foreground text-[0.68rem] font-medium tracking-[0.16em] uppercase">Owner</span>
             <input
-              className="mt-1 h-9 w-full rounded-xl border border-border bg-card px-3 text-sm outline-none transition focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
+              className="border-border bg-card mt-1 h-9 w-full rounded-xl border px-3 text-sm transition outline-none focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
               onChange={(inputEvent) => setOwner(inputEvent.target.value)}
               value={owner}
             />
@@ -693,28 +687,28 @@ function EventDetailCard({
         </div>
 
         <label className="block">
-          <span className="font-medium text-[0.68rem] text-muted-foreground uppercase tracking-[0.16em]">Location</span>
+          <span className="text-muted-foreground text-[0.68rem] font-medium tracking-[0.16em] uppercase">Location</span>
           <input
-            className="mt-1 h-9 w-full rounded-xl border border-border bg-card px-3 text-sm outline-none transition focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
+            className="border-border bg-card mt-1 h-9 w-full rounded-xl border px-3 text-sm transition outline-none focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
             onChange={(inputEvent) => setLocation(inputEvent.target.value)}
             value={location}
           />
         </label>
 
         <label className="block">
-          <span className="font-medium text-[0.68rem] text-muted-foreground uppercase tracking-[0.16em]">Notes</span>
+          <span className="text-muted-foreground text-[0.68rem] font-medium tracking-[0.16em] uppercase">Notes</span>
           <textarea
-            className="mt-1 min-h-20 w-full resize-none rounded-xl border border-border bg-card px-3 py-2 text-sm outline-none transition focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
+            className="border-border bg-card mt-1 min-h-20 w-full resize-none rounded-xl border px-3 py-2 text-sm transition outline-none focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
             onChange={(inputEvent) => setNotes(inputEvent.target.value)}
             value={notes}
           />
         </label>
       </div>
 
-      <div className="mt-4 flex items-center justify-between gap-3 border-border border-t pt-3">
+      <div className="border-border mt-4 flex items-center justify-between gap-3 border-t pt-3">
         <span className="text-muted-foreground text-xs">{isSaved ? "Saved changes" : "Drag to reschedule"}</span>
         <button
-          className="inline-flex items-center gap-2 rounded-full bg-[#D15ABB] px-3 py-1.5 font-medium text-sm text-white shadow-sm transition hover:bg-[#BD4EA8]"
+          className="inline-flex items-center gap-2 rounded-full bg-[#D15ABB] px-3 py-1.5 text-sm font-medium text-white shadow-sm transition hover:bg-[#BD4EA8]"
           onClick={() => onSave({ location, notes, owner, time, title })}
           type="button"
         >

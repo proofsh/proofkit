@@ -18,20 +18,13 @@
  * helping ensure the API remains ergonomic and type-safe as the library evolves.
  */
 
-import {
-  eq,
-  FMTable,
-  fmTableOccurrence,
-  getTableColumns,
-  type InferTableSchema,
-  listField,
-  numberField,
-  textField,
-} from "@proofkit/fmodata";
+import type { InferTableSchema } from "@proofkit/fmodata";
+import { eq, FMTable, fmTableOccurrence, getTableColumns, listField, numberField, textField } from "@proofkit/fmodata";
 import { MockFMServerConnection } from "@proofkit/fmodata/testing";
 import { describe, expect, expectTypeOf, it } from "vitest";
 import { z } from "zod/v4";
-import { contacts, type hobbyEnum, users } from "./utils/test-setup";
+import type { hobbyEnum } from "./utils/test-setup";
+import { contacts, users } from "./utils/test-setup";
 
 describe("fmodata", () => {
   describe("API ergonomics", () => {

@@ -5,7 +5,8 @@
  * This validates type safety, builder pattern, and operation modes.
  */
 
-import { and, eq, fmTableOccurrence, type InferTableSchema, lt, numberField, textField } from "@proofkit/fmodata";
+import type { InferTableSchema } from "@proofkit/fmodata";
+import { and, eq, fmTableOccurrence, lt, numberField, textField } from "@proofkit/fmodata";
 import { DeleteBuilder, ExecutableDeleteBuilder } from "@proofkit/fmodata/client/delete-builder";
 import { MockFMServerConnection } from "@proofkit/fmodata/testing";
 import { describe, expect, expectTypeOf, it } from "vitest";

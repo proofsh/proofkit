@@ -1,8 +1,8 @@
 import { Body, Container, Head, Heading, Html, Img, Section, Text } from "@react-email/components";
 
 interface AuthCodeEmailProps {
-  validationCode: string;
   type: "verification" | "password-reset";
+  validationCode: string;
 }
 
 export const AuthCodeEmail = ({ validationCode, type }: AuthCodeEmailProps) => (

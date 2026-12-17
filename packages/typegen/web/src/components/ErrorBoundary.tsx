@@ -1,5 +1,6 @@
 import { AlertTriangle } from "lucide-react";
-import { Component, type ErrorInfo, type ReactNode } from "react";
+import type { ErrorInfo, ReactNode } from "react";
+import { Component } from "react";
 import { Button } from "./ui/button";
 
 interface Props {
@@ -8,9 +9,9 @@ interface Props {
 }
 
 interface State {
-  hasError: boolean;
   error: Error | null;
   errorInfo: ErrorInfo | null;
+  hasError: boolean;
 }
 
 export class ErrorBoundary extends Component<Props, State> {
@@ -53,31 +54,31 @@ export class ErrorBoundary extends Component<Props, State> {
       }
 
       return (
-        <div className="flex min-h-screen items-center justify-center bg-background p-4">
-          <div className="w-full max-w-2xl rounded-lg border border-destructive/50 bg-destructive/10 p-6">
+        <div className="bg-background flex min-h-screen items-center justify-center p-4">
+          <div className="border-destructive/50 bg-destructive/10 w-full max-w-2xl rounded-lg border p-6">
             <div className="mb-4 flex items-center gap-3">
-              <AlertTriangle className="h-6 w-6 text-destructive" />
-              <h2 className="font-semibold text-2xl text-destructive">Something went wrong</h2>
+              <AlertTriangle className="text-destructive h-6 w-6" />
+              <h2 className="text-destructive text-2xl font-semibold">Something went wrong</h2>
             </div>
-            <p className="mb-4 text-destructive/90">
+            <p className="text-destructive/90 mb-4">
               An unexpected error occurred. Please try refreshing the page or contact support if the problem persists.
             </p>
             {this.state.error && (
               <details className="mb-4">
-                <summary className="mb-2 cursor-pointer text-muted-foreground text-sm hover:text-foreground">
+                <summary className="text-muted-foreground hover:text-foreground mb-2 cursor-pointer text-sm">
                   Error details
                 </summary>
-                <div className="max-h-64 overflow-auto rounded-md bg-muted p-4 font-mono text-sm">
-                  <div className="mb-2 font-semibold text-destructive">
+                <div className="bg-muted max-h-64 overflow-auto rounded-md p-4 font-mono text-sm">
+                  <div className="text-destructive mb-2 font-semibold">
                     {this.state.error.name}: {this.state.error.message}
                   </div>
                   {this.state.error.stack && (
-                    <pre className="whitespace-pre-wrap text-xs">{this.state.error.stack}</pre>
+                    <pre className="text-xs whitespace-pre-wrap">{this.state.error.stack}</pre>
                   )}
                   {this.state.errorInfo && (
-                    <div className="mt-4 border-border border-t pt-4">
-                      <div className="mb-2 font-semibold text-muted-foreground">Component Stack:</div>
-                      <pre className="whitespace-pre-wrap text-xs">{this.state.errorInfo.componentStack}</pre>
+                    <div className="border-border mt-4 border-t pt-4">
+                      <div className="text-muted-foreground mb-2 font-semibold">Component Stack:</div>
+                      <pre className="text-xs whitespace-pre-wrap">{this.state.errorInfo.componentStack}</pre>
                     </div>
                   )}
                 </div>

@@ -5,8 +5,8 @@ import { useTree } from "@headless-tree/react";
 import { Tree, TreeItem, TreeItemLabel } from "@/components/ui/tree";
 
 interface Item {
-  name: string;
   children?: string[];
+  name: string;
 }
 
 const items: Record<string, Item> = {
@@ -91,13 +91,11 @@ export default function Component() {
   return (
     <div className="self-start lg:w-[225px]">
       <Tree indent={indent} tree={tree}>
-        {tree.getItems().map((item) => {
-          return (
-            <TreeItem item={item} key={item.getId()}>
-              <TreeItemLabel />
-            </TreeItem>
-          );
-        })}
+        {tree.getItems().map((item) => (
+          <TreeItem item={item} key={item.getId()}>
+            <TreeItemLabel />
+          </TreeItem>
+        ))}
       </Tree>
     </div>
   );

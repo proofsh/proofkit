@@ -84,13 +84,13 @@ export function ShadcnPresetThemes() {
     <section className="py-16">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="font-bold text-2xl sm:text-3xl">Choose a shadcn preset</h2>
-          <p className="mt-4 text-gray-600 leading-7 dark:text-white/60">
+          <h2 className="text-2xl font-bold sm:text-3xl">Choose a shadcn preset</h2>
+          <p className="mt-4 leading-7 text-gray-600 dark:text-white/60">
             Pick a visual direction, copy the prompt, and hand it to your coding agent to apply the matching shadcn
             preset to your ProofKit project.
           </p>
           <a
-            className="mt-5 inline-flex items-center gap-2 font-medium text-gray-900 text-sm underline-offset-4 hover:underline dark:text-white"
+            className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-gray-900 underline-offset-4 hover:underline dark:text-white"
             href="https://ui.shadcn.com/create"
             rel="noreferrer"
             target="_blank"
@@ -126,7 +126,7 @@ export function ShadcnPresetThemes() {
                         src={theme.images[mode]}
                         width={1440}
                       />
-                      <div className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full border border-white/30 bg-black/55 px-2.5 py-1 text-white text-xs backdrop-blur">
+                      <div className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full border border-white/30 bg-black/55 px-2.5 py-1 text-xs text-white backdrop-blur">
                         {mode === "light" ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
                         <span className="capitalize">{mode}</span>
                       </div>
@@ -136,17 +136,17 @@ export function ShadcnPresetThemes() {
                 <div className="space-y-4 p-5">
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <h3 className="font-semibold text-lg">{theme.name}</h3>
-                      <span className="rounded-full border border-gray-200 px-2.5 py-1 font-mono text-gray-500 text-xs dark:border-white/10 dark:text-white/50">
+                      <h3 className="text-lg font-semibold">{theme.name}</h3>
+                      <span className="rounded-full border border-gray-200 px-2.5 py-1 font-mono text-xs text-gray-500 dark:border-white/10 dark:text-white/50">
                         {theme.preset ? `--preset ${theme.preset}` : "preset pending"}
                       </span>
                     </div>
-                    <p className="mt-2 text-gray-500 text-sm leading-6 dark:text-white/50">{theme.description}</p>
+                    <p className="mt-2 text-sm leading-6 text-gray-500 dark:text-white/50">{theme.description}</p>
                   </div>
 
                   {prompt && preset ? (
                     <button
-                      className="flex w-full items-center justify-between gap-3 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-left font-mono text-gray-600 text-xs transition hover:border-gray-300 hover:bg-gray-100 dark:border-white/10 dark:bg-white/[0.04] dark:text-white/65 dark:hover:border-white/20 dark:hover:bg-white/[0.08]"
+                      className="flex w-full items-center justify-between gap-3 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-left font-mono text-xs text-gray-600 transition hover:border-gray-300 hover:bg-gray-100 dark:border-white/10 dark:bg-white/[0.04] dark:text-white/65 dark:hover:border-white/20 dark:hover:bg-white/[0.08]"
                       onClick={async () => {
                         await copyPrompt(preset);
                       }}
@@ -160,7 +160,7 @@ export function ShadcnPresetThemes() {
                       )}
                     </button>
                   ) : (
-                    <div className="rounded-xl border border-gray-200 border-dashed bg-gray-50 px-3 py-2 font-mono text-gray-400 text-xs dark:border-white/10 dark:bg-white/[0.04] dark:text-white/35">
+                    <div className="rounded-xl border border-dashed border-gray-200 bg-gray-50 px-3 py-2 font-mono text-xs text-gray-400 dark:border-white/10 dark:bg-white/[0.04] dark:text-white/35">
                       Add Vega preset ID to enable copy prompt
                     </div>
                   )}
@@ -171,13 +171,13 @@ export function ShadcnPresetThemes() {
         </div>
 
         <div className="mx-auto mt-12 max-w-3xl rounded-2xl border border-gray-200 bg-gray-50 p-6 text-center dark:border-white/10 dark:bg-white/[0.04]">
-          <h3 className="font-semibold text-lg">Design beyond these presets</h3>
-          <p className="mt-3 text-gray-600 text-sm leading-6 dark:text-white/60">
+          <h3 className="text-lg font-semibold">Design beyond these presets</h3>
+          <p className="mt-3 text-sm leading-6 text-gray-600 dark:text-white/60">
             shadcn/ui Create is a visual theme builder for generating shadcn presets: choose fonts, colors, radius,
             charts, and component styling, then copy the resulting preset into your agent prompt. These examples are
             starting points, not limits.
           </p>
-          <p className="mt-3 text-gray-500 text-sm leading-6 dark:text-white/50">
+          <p className="mt-3 text-sm leading-6 text-gray-500 dark:text-white/50">
             ProofKit works with shadcn-compatible presets from shadcn/ui Create or any other shadcn theme creator,
             design tool, or preset generator that produces a usable preset ID or theme configuration.
           </p>

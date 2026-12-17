@@ -23,14 +23,13 @@
  */
 
 export interface MockResponse {
-  url: string;
-  method: string;
-  status: number;
   headers?: {
     "content-type"?: string;
   };
-  // biome-ignore lint/suspicious/noExplicitAny: FM API responses vary by endpoint
+  method: string;
   response: any;
+  status: number;
+  url: string;
 }
 
 export type MockResponses = Record<string, MockResponse>;

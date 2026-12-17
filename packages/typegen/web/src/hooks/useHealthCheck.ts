@@ -10,7 +10,7 @@ async function checkHealth(): Promise<boolean> {
   try {
     const res = await client.api.config.$get();
     return res.ok;
-  } catch (_error) {
+  } catch {
     // Connection errors indicate server is down
     return false;
   }
