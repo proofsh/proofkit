@@ -5,16 +5,8 @@
  * This validates type safety and required field constraints.
  */
 
-import {
-  and,
-  eq,
-  fmTableOccurrence,
-  type InferTableSchema,
-  lt,
-  numberField,
-  type Result,
-  textField,
-} from "@proofkit/fmodata";
+import type { InferTableSchema, Result } from "@proofkit/fmodata";
+import { and, eq, fmTableOccurrence, lt, numberField, textField } from "@proofkit/fmodata";
 import { InsertBuilder } from "@proofkit/fmodata/client/insert-builder";
 import { ExecutableUpdateBuilder, UpdateBuilder } from "@proofkit/fmodata/client/update-builder";
 import { MockFMServerConnection } from "@proofkit/fmodata/testing";

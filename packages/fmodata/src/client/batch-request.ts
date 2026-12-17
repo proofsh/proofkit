@@ -14,18 +14,18 @@ const OTTO_PREFIX_REGEX = /^\/otto/;
 const FMPRO_EXT_REGEX = /\.fmp12/;
 
 export interface RequestConfig {
-  method: string;
-  url: string;
   body?: string;
   headers?: Record<string, string>;
+  method: string;
+  url: string;
 }
 
 export interface ParsedBatchResponse {
-  status: number;
-  statusText: string;
-  headers: Record<string, string>;
   // biome-ignore lint/suspicious/noExplicitAny: Dynamic response body type from OData API
   body: any;
+  headers: Record<string, string>;
+  status: number;
+  statusText: string;
 }
 
 /**

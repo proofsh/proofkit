@@ -1,9 +1,11 @@
 "use client";
 
-import { cva, type VariantProps } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
 import { ChevronDown, Plus } from "lucide-react";
 import { Accordion as AccordionPrimitive } from "radix-ui";
-import { type ComponentProps, createContext, useContext } from "react";
+import type { ComponentProps } from "react";
+import { createContext, useContext } from "react";
 import { cn } from "@/lib/utils";
 
 // Variants
@@ -24,8 +26,8 @@ const accordionItemVariants = cva("", {
   variants: {
     variant: {
       default: "border-border border-b",
-      outline: "rounded-lg border border-border px-4",
-      solid: "rounded-lg bg-accent/70 px-4",
+      outline: "border-border rounded-lg border px-4",
+      solid: "bg-accent/70 rounded-lg px-4",
     },
   },
   defaultVariants: {
@@ -34,7 +36,7 @@ const accordionItemVariants = cva("", {
 });
 
 const accordionTriggerVariants = cva(
-  "flex flex-1 cursor-pointer items-center justify-between gap-2.5 py-4 font-medium text-foreground transition-all [&[data-state=open]>svg]:rotate-180",
+  "text-foreground flex flex-1 cursor-pointer items-center justify-between gap-2.5 py-4 font-medium transition-all [&[data-state=open]>svg]:rotate-180",
   {
     variants: {
       variant: {
@@ -44,7 +46,7 @@ const accordionTriggerVariants = cva(
       },
       indicator: {
         arrow: "",
-        plus: "[&>svg>path:last-child]:origin-center [&>svg>path:last-child]:transition-all [&>svg>path:last-child]:duration-200 [&[data-state=open]>svg>path:last-child]:rotate-90 [&[data-state=open]>svg>path:last-child]:opacity-0 [&[data-state=open]>svg]:rotate-180",
+        plus: "[&>svg>path:last-child]:origin-center [&>svg>path:last-child]:transition-all [&>svg>path:last-child]:duration-200 [&[data-state=open]>svg]:rotate-180 [&[data-state=open]>svg>path:last-child]:rotate-90 [&[data-state=open]>svg>path:last-child]:opacity-0",
         none: "",
       },
     },
@@ -56,7 +58,7 @@ const accordionTriggerVariants = cva(
 );
 
 const accordionContentVariants = cva(
-  "overflow-hidden text-accent-foreground text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down",
+  "text-accent-foreground data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden text-sm transition-all",
   {
     variants: {
       variant: {
@@ -73,8 +75,8 @@ const accordionContentVariants = cva(
 
 // Context
 interface AccordionContextType {
-  variant?: "default" | "outline" | "solid";
   indicator?: "arrow" | "plus" | "none";
+  variant?: "default" | "outline" | "solid";
 }
 
 const AccordionContext = createContext<AccordionContextType>({
@@ -156,4 +158,4 @@ function AccordionContent(props: ComponentProps<typeof AccordionPrimitive.Conten
 }
 
 // Exports
-export { Accordion, AccordionItem, AccordionTrigger, AccordionContent };
+export { Accordion, AccordionContent, AccordionItem, AccordionTrigger };

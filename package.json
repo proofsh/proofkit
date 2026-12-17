@@ -1,8 +1,10 @@
 {
-  "private": true,
+  "name": "with-changesets",
   "version": "0.1.0",
+  "private": true,
   "scripts": {
     "build": "turbo run build --filter={./packages/*} --filter=@proofkit/docs",
+    "changeset": "changeset",
     "ci": "pnpm ci:pr",
     "ci:build": "pnpm build",
     "ci:fmodata-e2e": "pnpm --filter @proofkit/fmodata test:e2e",
@@ -11,22 +13,26 @@
     "ci:release": "pnpm ci:lint && pnpm ci:typecheck && pnpm ci:test && pnpm ci:fmodata-e2e",
     "ci:test": "pnpm test",
     "ci:typecheck": "pnpm typecheck",
-    "dev": "turbo run dev",
-    "lint": "turbo run lint",
-    "skill:check-versions": "node scripts/check-skill-versions.mjs",
-    "skill:sync-versions": "node scripts/sync-skill-versions.mjs",
-    "typecheck": "turbo run typecheck",
     "clean": "turbo run clean && rm -rf node_modules",
+    "dev": "turbo run dev",
     "format": "biome format --write .",
-    "changeset": "changeset",
-    "version-packages": "pnpm skill:sync-versions && changeset version && pnpm skill:sync-versions",
+    "knip": "knip",
+    "lint": "turbo run lint",
+    "prepare": "husky",
+    "release": "turbo run build --filter={./packages/*} && changeset publish",
     "sherif": "pnpm dlx sherif@latest",
     "sherif:fix": "pnpm sherif --fix",
-    "release": "turbo run build --filter={./packages/*} && changeset publish",
+    "skill:check-versions": "node scripts/check-skill-versions.mjs",
+    "skill:sync-versions": "node scripts/sync-skill-versions.mjs",
     "test": "turbo run test",
     "test:e2e": "turbo run test:e2e",
-    "knip": "knip",
-    "prepare": "husky"
+    "typecheck": "turbo run typecheck",
+    "version-packages": "pnpm skill:sync-versions && changeset version && pnpm skill:sync-versions"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,json,jsonc,css,scss,md,mdx}": [
+      "pnpm dlx ultracite fix"
+    ]
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
@@ -46,11 +52,5 @@
   "packageManager": "pnpm@11.1.1",
   "engines": {
     "node": "^22.0.0 || ^24.0.0 || ^26.0.0"
-  },
-  "name": "with-changesets",
-  "lint-staged": {
-    "*.{js,jsx,ts,tsx,json,jsonc,css,scss,md,mdx}": [
-      "pnpm dlx ultracite fix"
-    ]
   }
 }

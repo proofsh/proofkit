@@ -1,7 +1,9 @@
 import { Effect } from "effect";
 import { requestFromService, runLayerOrThrow } from "../effect";
-import { type FMTable, getTableName } from "../orm";
-import { type Column, isColumn } from "../orm/column";
+import type { FMTable } from "../orm";
+import { getTableName } from "../orm";
+import type { Column } from "../orm/column";
+import { isColumn } from "../orm/column";
 import { FilterExpression } from "../orm/operators";
 import type { FMODataLayer, ODataConfig } from "../services";
 import type { ExecuteMethodOptions } from "../types";
@@ -9,40 +11,40 @@ import { formatSelectFields } from "./builders/select-utils";
 import { createClientRuntime } from "./runtime";
 
 export interface Webhook<TableName = string> {
-  webhook: string;
+  filter?: string | FilterExpression;
   headers?: Record<string, string>;
-  tableName: TableName;
   notifySchemaChanges?: boolean;
   // biome-ignore lint/suspicious/noExplicitAny: Generic constraint accepting any Column configuration
   select?: string | Column<any, any, any>[];
-  filter?: string | FilterExpression;
+  tableName: TableName;
+  webhook: string;
 }
 
 /** Observed delivery details. FileMaker does not document which fields are present. */
 export interface WebhookPendingOperation {
-  operation?: string;
-  rowIDs?: number[];
-  status?: string;
   lastErrorCode?: number;
   lastErrorMessage?: string;
+  operation?: string;
+  rowIDs?: number[];
   sendAttempts?: number;
+  status?: string;
 }
 
 /**
  * Webhook information returned by the API
  */
 export interface WebhookInfo {
-  webhookID: number;
-  tableName: string;
-  webhook: string;
-  headers?: Record<string, string>;
-  notifySchemaChanges: boolean;
-  select: string;
-  filter: string;
   /** Some servers count failed deliveries here even when each operation reports zero attempts. */
   failedAttempts?: number;
+  filter: string;
+  headers?: Record<string, string>;
   maxFailedAttempts?: number;
+  notifySchemaChanges: boolean;
   pendingOperations: WebhookPendingOperation[];
+  select: string;
+  tableName: string;
+  webhook: string;
+  webhookID: number;
 }
 
 /**

@@ -1,4 +1,5 @@
-import { type FMODataErrorType, HTTPError, ODataError, SchemaLockedError } from "../errors";
+import type { FMODataErrorType } from "../errors";
+import { HTTPError, ODataError, SchemaLockedError } from "../errors";
 import { safeJsonParse } from "./sanitize-json";
 
 /**

@@ -174,16 +174,16 @@ export async function executeMigration(db: Database, migrationPlan: MigrationPla
 
 interface FmField {
   name: string;
-  type: "string" | "numeric" | "timestamp";
   primary?: boolean;
+  type: "string" | "numeric" | "timestamp";
   unique?: boolean;
 }
 
 const migrationStepTypes = ["create", "update"] as const;
 interface MigrationStep {
-  tableName: string;
-  operation: (typeof migrationStepTypes)[number];
   fields: FmField[];
+  operation: (typeof migrationStepTypes)[number];
+  tableName: string;
 }
 
 export type MigrationPlan = MigrationStep[];

@@ -17,17 +17,17 @@ export function DesktopWindowFrame({
   return (
     <div
       className={cn(
-        "w-[1040px] overflow-hidden rounded-[2rem] border border-border bg-card text-card-foreground shadow-2xl shadow-black/10",
+        "border-border bg-card text-card-foreground w-[1040px] overflow-hidden rounded-[2rem] border shadow-2xl shadow-black/10",
         className,
       )}
     >
-      <div className="relative flex h-11 items-center border-border border-b bg-muted/55 px-4">
+      <div className="border-border bg-muted/55 relative flex h-11 items-center border-b px-4">
         <div className="flex items-center gap-2">
           <span className="size-3 rounded-full bg-[#ff5f57]" />
           <span className="size-3 rounded-full bg-[#ffbd2e]" />
           <span className="size-3 rounded-full bg-[#28c840]" />
         </div>
-        <div className="absolute left-1/2 -translate-x-1/2 rounded-full border border-border bg-background/70 px-3 py-1 font-medium text-muted-foreground text-xs shadow-sm">
+        <div className="border-border bg-background/70 text-muted-foreground absolute left-1/2 -translate-x-1/2 rounded-full border px-3 py-1 text-xs font-medium shadow-sm">
           {title}
         </div>
       </div>

@@ -1,13 +1,7 @@
 "use client";
 
-import {
-  DndContext,
-  type DragEndEvent,
-  DragOverlay,
-  type DragStartEvent,
-  useDraggable,
-  useDroppable,
-} from "@dnd-kit/core";
+import type { DragEndEvent, DragStartEvent } from "@dnd-kit/core";
+import { DndContext, DragOverlay, useDraggable, useDroppable } from "@dnd-kit/core";
 import { ArrowLeft, ArrowRight, CalendarDays, GripVertical, Plus, UserRound } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
@@ -162,24 +156,24 @@ export function KanbanBoard({ className, interactive = false }: KanbanBoardProps
   );
 
   return (
-    <div className={cn("min-h-[620px] bg-background", className)}>
+    <div className={cn("bg-background min-h-[620px]", className)}>
       <section className="p-6">
         <div className="flex items-start justify-between gap-6">
           <div>
             <Badge appearance="outline" className="border-[#D15ABB]/20 bg-[#D15ABB]/10 text-[#8b1f6a]" size="sm">
               Kanban
             </Badge>
-            <h3 className="mt-3 font-bold text-3xl tracking-tight">Project pipeline</h3>
-            <p className="mt-1 text-muted-foreground text-sm">
+            <h3 className="mt-3 text-3xl font-bold tracking-tight">Project pipeline</h3>
+            <p className="text-muted-foreground mt-1 text-sm">
               Move work across stages and keep customer projects in view.
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <div className="rounded-2xl border border-border bg-card px-4 py-3 text-right shadow-sm">
+            <div className="border-border bg-card rounded-2xl border px-4 py-3 text-right shadow-sm">
               <div className="text-muted-foreground text-xs">Open value</div>
-              <div className="font-bold text-lg">${Math.round(totalValue / 1000)}K</div>
+              <div className="text-lg font-bold">${Math.round(totalValue / 1000)}K</div>
             </div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#D15ABB] px-4 py-2 font-medium text-sm text-white shadow-sm">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#D15ABB] px-4 py-2 text-sm font-medium text-white shadow-sm">
               <Plus className="size-4" />
               New card
             </div>
@@ -215,7 +209,7 @@ function KanbanColumn({ cards, column, interactive, onMove }: KanbanColumnProps)
   return (
     <section
       className={cn(
-        "rounded-2xl border border-border bg-muted/35 p-3 transition",
+        "border-border bg-muted/35 rounded-2xl border p-3 transition",
         isOver && "border-[#D15ABB]/60 bg-[#D15ABB]/10 ring-2 ring-[#D15ABB]/15",
       )}
       ref={setNodeRef}
@@ -223,12 +217,12 @@ function KanbanColumn({ cards, column, interactive, onMove }: KanbanColumnProps)
       <div className="mb-3 flex items-center justify-between gap-3 px-1">
         <div className="flex items-center gap-2">
           <span className={cn("size-2.5 rounded-full", column.accent)} />
-          <h4 className="font-semibold text-sm">{column.label}</h4>
+          <h4 className="text-sm font-semibold">{column.label}</h4>
           <Badge appearance="light" size="sm" variant="secondary">
             {cards.length}
           </Badge>
         </div>
-        <span className="font-medium text-muted-foreground text-xs">${Math.round(columnValue / 1000)}K</span>
+        <span className="text-muted-foreground text-xs font-medium">${Math.round(columnValue / 1000)}K</span>
       </div>
 
       <div className="space-y-3">
@@ -236,7 +230,7 @@ function KanbanColumn({ cards, column, interactive, onMove }: KanbanColumnProps)
           <KanbanCard card={card} interactive={interactive} key={card.id} onMove={onMove} />
         ))}
         {cards.length === 0 && (
-          <div className="flex h-32 items-center justify-center rounded-2xl border border-border border-dashed bg-background/55 text-muted-foreground text-sm">
+          <div className="border-border bg-background/55 text-muted-foreground flex h-32 items-center justify-center rounded-2xl border border-dashed text-sm">
             Drop cards here
           </div>
         )}
@@ -268,7 +262,7 @@ function KanbanCard({ card, interactive, onMove }: KanbanCardProps) {
   return (
     <article
       className={cn(
-        "rounded-2xl border border-border bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md",
+        "border-border bg-card rounded-2xl border p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md",
         isDragging && "opacity-40",
       )}
       ref={setNodeRef}
@@ -276,13 +270,13 @@ function KanbanCard({ card, interactive, onMove }: KanbanCardProps) {
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h5 className="font-semibold text-sm leading-5">{card.title}</h5>
-          <p className="mt-1 text-muted-foreground text-xs">{card.account}</p>
+          <h5 className="text-sm leading-5 font-semibold">{card.title}</h5>
+          <p className="text-muted-foreground mt-1 text-xs">{card.account}</p>
         </div>
         <div
           className={cn(
-            "rounded-md text-muted-foreground",
-            interactive && "cursor-grab touch-none outline-none transition hover:bg-muted hover:text-foreground",
+            "text-muted-foreground rounded-md",
+            interactive && "hover:bg-muted hover:text-foreground cursor-grab touch-none transition outline-none",
           )}
           ref={setActivatorNodeRef}
           {...(interactive ? attributes : {})}
@@ -294,13 +288,13 @@ function KanbanCard({ card, interactive, onMove }: KanbanCardProps) {
 
       <KanbanCardDetails card={card} />
 
-      <div className="mt-4 flex items-center justify-between gap-3 border-border border-t pt-3">
-        <span className="font-bold text-sm">${card.value.toLocaleString()}</span>
+      <div className="border-border mt-4 flex items-center justify-between gap-3 border-t pt-3">
+        <span className="text-sm font-bold">${card.value.toLocaleString()}</span>
         {interactive ? (
           <div className="flex items-center gap-1">
             <button
               aria-label={`Move ${card.title} left`}
-              className="flex size-7 items-center justify-center rounded-full border border-border text-muted-foreground transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-35"
+              className="border-border text-muted-foreground hover:bg-muted flex size-7 items-center justify-center rounded-full border transition disabled:cursor-not-allowed disabled:opacity-35"
               disabled={!canMoveLeft}
               onClick={() => onMove(card.id, -1)}
               type="button"
@@ -309,7 +303,7 @@ function KanbanCard({ card, interactive, onMove }: KanbanCardProps) {
             </button>
             <button
               aria-label={`Move ${card.title} right`}
-              className="flex size-7 items-center justify-center rounded-full border border-border text-muted-foreground transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-35"
+              className="border-border text-muted-foreground hover:bg-muted flex size-7 items-center justify-center rounded-full border transition disabled:cursor-not-allowed disabled:opacity-35"
               disabled={!canMoveRight}
               onClick={() => onMove(card.id, 1)}
               type="button"
@@ -318,7 +312,7 @@ function KanbanCard({ card, interactive, onMove }: KanbanCardProps) {
             </button>
           </div>
         ) : (
-          <div className="flex items-center gap-1 text-muted-foreground">
+          <div className="text-muted-foreground flex items-center gap-1">
             <span className="size-2 rounded-full bg-current opacity-40" />
             <span className="size-2 rounded-full bg-current opacity-70" />
           </div>
@@ -330,16 +324,16 @@ function KanbanCard({ card, interactive, onMove }: KanbanCardProps) {
 
 function KanbanCardSurface({ card }: { card: KanbanCardItem }) {
   return (
-    <article className="rounded-2xl border border-border bg-card p-4 shadow-xl">
+    <article className="border-border bg-card rounded-2xl border p-4 shadow-xl">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h5 className="font-semibold text-sm leading-5">{card.title}</h5>
-          <p className="mt-1 text-muted-foreground text-xs">{card.account}</p>
+          <h5 className="text-sm leading-5 font-semibold">{card.title}</h5>
+          <p className="text-muted-foreground mt-1 text-xs">{card.account}</p>
         </div>
-        <GripVertical className="size-4 shrink-0 text-muted-foreground" />
+        <GripVertical className="text-muted-foreground size-4 shrink-0" />
       </div>
       <KanbanCardDetails card={card} />
-      <div className="mt-4 border-border border-t pt-3 font-bold text-sm">${card.value.toLocaleString()}</div>
+      <div className="border-border mt-4 border-t pt-3 text-sm font-bold">${card.value.toLocaleString()}</div>
     </article>
   );
 }
@@ -356,11 +350,11 @@ function KanbanCardDetails({ card }: { card: KanbanCardItem }) {
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
-        <div className="flex items-center gap-1.5 text-muted-foreground">
+        <div className="text-muted-foreground flex items-center gap-1.5">
           <UserRound className="size-3.5" />
           {card.owner}
         </div>
-        <div className="flex items-center justify-end gap-1.5 text-muted-foreground">
+        <div className="text-muted-foreground flex items-center justify-end gap-1.5">
           <CalendarDays className="size-3.5" />
           {card.due}
         </div>

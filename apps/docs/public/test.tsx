@@ -1,3 +1,1 @@
-export const Test = () => {
-  return <div>Test from the !</div>;
-};
+export const Test = () => <div>Test from the !</div>;

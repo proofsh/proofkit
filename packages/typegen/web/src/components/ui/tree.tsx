@@ -3,7 +3,8 @@
 import type { ItemInstance } from "@headless-tree/core";
 import { ChevronDownIcon, SquareMinus, SquarePlus } from "lucide-react";
 import { Slot as SlotPrimitive } from "radix-ui";
-import { type CSSProperties, createContext, type HTMLAttributes, useContext } from "react";
+import type { CSSProperties, HTMLAttributes } from "react";
+import { createContext, useContext } from "react";
 import { cn } from "@/lib/utils";
 
 type ToggleIconType = "chevron" | "plus-minus";
@@ -14,10 +15,10 @@ interface TreeInstance {
 }
 
 interface TreeContextValue<T = unknown> {
-  indent: number;
   currentItem?: ItemInstance<T>;
-  tree?: TreeInstance;
+  indent: number;
   toggleIconType?: ToggleIconType;
+  tree?: TreeInstance;
 }
 
 const TreeContext = createContext<TreeContextValue>({
@@ -33,8 +34,8 @@ function useTreeContext<T = unknown>() {
 
 interface TreeProps extends HTMLAttributes<HTMLDivElement> {
   indent?: number;
-  tree?: TreeInstance;
   toggleIconType?: ToggleIconType;
+  tree?: TreeInstance;
 }
 
 function Tree({ indent = 20, tree, className, toggleIconType = "chevron", ...props }: TreeProps) {
@@ -58,9 +59,9 @@ function Tree({ indent = 20, tree, className, toggleIconType = "chevron", ...pro
 }
 
 interface TreeItemProps<T = unknown> extends HTMLAttributes<HTMLButtonElement> {
-  item: ItemInstance<T>;
-  indent?: number;
   asChild?: boolean;
+  indent?: number;
+  item: ItemInstance<T>;
 }
 
 function TreeItem<T = unknown>({ item, className, asChild, children, ...props }: Omit<TreeItemProps<T>, "indent">) {
@@ -86,7 +87,7 @@ function TreeItem<T = unknown>({ item, className, asChild, children, ...props }:
       <Comp
         aria-expanded={item.isExpanded()}
         className={cn(
-          "z-10 select-none ps-(--tree-padding) not-last:pb-0.5 outline-hidden focus:z-20 data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+          "z-10 ps-(--tree-padding) outline-hidden select-none not-last:pb-0.5 focus:z-20 data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
           className,
         )}
         data-drag-target={typeof item.isDragTarget === "function" ? item.isDragTarget() : undefined}
@@ -120,7 +121,7 @@ function TreeItemLabel<T = unknown>({ item: propItem, children, className, ...pr
   return (
     <span
       className={cn(
-        "flex items-center gap-1 rounded-sm bg-background in-data-[drag-target=true]:bg-accent in-data-[search-match=true]:bg-blue-50! in-data-[selected=true]:bg-accent px-2 py-1.5 not-in-data-[folder=true]:ps-7 in-data-[selected=true]:text-accent-foreground text-sm in-focus-visible:ring-[3px] in-focus-visible:ring-ring/50 transition-colors hover:bg-accent [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "bg-background in-data-[drag-target=true]:bg-accent in-data-[selected=true]:bg-accent in-data-[selected=true]:text-accent-foreground in-focus-visible:ring-ring/50 hover:bg-accent flex items-center gap-1 rounded-sm px-2 py-1.5 text-sm transition-colors not-in-data-[folder=true]:ps-7 in-focus-visible:ring-[3px] in-data-[search-match=true]:bg-blue-50! [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className,
       )}
       data-slot="tree-item-label"
@@ -130,12 +131,12 @@ function TreeItemLabel<T = unknown>({ item: propItem, children, className, ...pr
         (() => {
           if (toggleIconType === "plus-minus") {
             return item.isExpanded() ? (
-              <SquareMinus className="size-3.5 text-muted-foreground" stroke="currentColor" strokeWidth="1" />
+              <SquareMinus className="text-muted-foreground size-3.5" stroke="currentColor" strokeWidth="1" />
             ) : (
-              <SquarePlus className="size-3.5 text-muted-foreground" stroke="currentColor" strokeWidth="1" />
+              <SquarePlus className="text-muted-foreground size-3.5" stroke="currentColor" strokeWidth="1" />
             );
           }
-          return <ChevronDownIcon className="size-4 in-aria-[expanded=false]:-rotate-90 text-muted-foreground" />;
+          return <ChevronDownIcon className="text-muted-foreground size-4 in-aria-[expanded=false]:-rotate-90" />;
         })()}
       {children || (typeof item.getItemName === "function" ? item.getItemName() : null)}
     </span>
@@ -154,7 +155,7 @@ function TreeDragLine({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={cn(
-        "absolute z-30 -mt-px h-0.5 w-[unset] bg-primary before:absolute before:-top-[3px] before:left-0 before:size-2 before:rounded-full before:border-2 before:border-primary before:bg-background",
+        "bg-primary before:border-primary before:bg-background absolute z-30 -mt-px h-0.5 w-[unset] before:absolute before:-top-[3px] before:left-0 before:size-2 before:rounded-full before:border-2",
         className,
       )}
       style={dragLine}
@@ -163,4 +164,4 @@ function TreeDragLine({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   );
 }
 
-export { Tree, TreeItem, TreeItemLabel, TreeDragLine };
+export { Tree, TreeDragLine, TreeItem, TreeItemLabel };

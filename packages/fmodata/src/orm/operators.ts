@@ -1,5 +1,6 @@
 import { needsFieldQuoting } from "../client/builders/select-utils";
-import { type Column, ColumnFunction, isColumn, isColumnFunction } from "./column";
+import type { Column } from "./column";
+import { ColumnFunction, isColumn, isColumnFunction } from "./column";
 
 /**
  * FilterExpression represents a filter condition that can be used in where() clauses.

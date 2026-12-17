@@ -122,15 +122,15 @@ export function DocumentCenter({ className, interactive = false }: DocumentCente
   };
 
   return (
-    <div className={cn("grid min-h-[620px] grid-cols-[1fr_330px] bg-background", className)}>
+    <div className={cn("bg-background grid min-h-[620px] grid-cols-[1fr_330px]", className)}>
       <section className="p-6">
         <div className="flex items-start justify-between gap-6">
           <div>
             <Badge appearance="outline" className="border-[#D15ABB]/20 bg-[#D15ABB]/10 text-[#8b1f6a]" size="sm">
               Documents
             </Badge>
-            <h3 className="mt-3 font-bold text-3xl tracking-tight">Document Center</h3>
-            <p className="mt-1 text-muted-foreground text-sm">Browse files, tags, metadata, and linked records.</p>
+            <h3 className="mt-3 text-3xl font-bold tracking-tight">Document Center</h3>
+            <p className="text-muted-foreground mt-1 text-sm">Browse files, tags, metadata, and linked records.</p>
           </div>
           <button
             className={cn(buttonVariants({ variant: "primary" }), "h-10 rounded-full px-5")}
@@ -142,12 +142,12 @@ export function DocumentCenter({ className, interactive = false }: DocumentCente
           </button>
         </div>
 
-        <div className="mt-6 rounded-2xl border border-border bg-card shadow-sm">
-          <div className="flex items-center justify-between gap-4 border-border border-b p-4">
+        <div className="border-border bg-card mt-6 rounded-2xl border shadow-sm">
+          <div className="border-border flex items-center justify-between gap-4 border-b p-4">
             <div className="relative min-w-[320px]">
-              <Search className="absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className="text-muted-foreground absolute top-1/2 left-4 size-4 -translate-y-1/2" />
               <input
-                className="h-10 w-full rounded-full border border-border bg-background pr-4 pl-11 text-sm outline-none transition placeholder:text-muted-foreground focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
+                className="border-border bg-background placeholder:text-muted-foreground h-10 w-full rounded-full border pr-4 pl-11 text-sm transition outline-none focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
                 disabled={!interactive}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search files, accounts, or status..."
@@ -158,10 +158,10 @@ export function DocumentCenter({ className, interactive = false }: DocumentCente
               {tags.map((tag) => (
                 <button
                   className={cn(
-                    "rounded-full px-3 py-2 font-medium text-xs transition",
+                    "rounded-full px-3 py-2 text-xs font-medium transition",
                     activeTag === tag
                       ? "bg-[#D15ABB] text-white"
-                      : "border border-border bg-background text-muted-foreground hover:bg-muted",
+                      : "border-border bg-background text-muted-foreground hover:bg-muted border",
                   )}
                   disabled={!interactive}
                   key={tag}
@@ -178,7 +178,7 @@ export function DocumentCenter({ className, interactive = false }: DocumentCente
             {filteredDocuments.map((document) => (
               <button
                 className={cn(
-                  "rounded-2xl border border-border bg-background p-4 text-left shadow-sm transition",
+                  "border-border bg-background rounded-2xl border p-4 text-left shadow-sm transition",
                   interactive && "hover:border-[#D15ABB]/35",
                   selectedDocument.id === document.id && "border-[#D15ABB]/45 shadow-md",
                 )}
@@ -193,8 +193,8 @@ export function DocumentCenter({ className, interactive = false }: DocumentCente
                       <FileText className="size-5" />
                     </div>
                     <div>
-                      <div className="font-semibold text-sm">{document.title}</div>
-                      <div className="mt-1 text-muted-foreground text-xs">{document.account}</div>
+                      <div className="text-sm font-semibold">{document.title}</div>
+                      <div className="text-muted-foreground mt-1 text-xs">{document.account}</div>
                     </div>
                   </div>
                   {starredIds.includes(document.id) && <Star className="size-4 fill-[#D15ABB] text-[#D15ABB]" />}
@@ -211,8 +211,8 @@ export function DocumentCenter({ className, interactive = false }: DocumentCente
         </div>
       </section>
 
-      <aside className="border-border border-l bg-muted/35 p-5">
-        <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+      <aside className="border-border bg-muted/35 border-l p-5">
+        <div className="border-border bg-card rounded-2xl border p-5 shadow-sm">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <FolderOpen className="size-5 text-[#8b1f6a]" />
@@ -234,11 +234,11 @@ export function DocumentCenter({ className, interactive = false }: DocumentCente
             </button>
           </div>
 
-          <div className="mt-5 rounded-2xl border border-border bg-background p-4">
-            <div className="flex h-36 items-center justify-center rounded-xl bg-muted/55">
-              <FileText className="size-10 text-muted-foreground" />
+          <div className="border-border bg-background mt-5 rounded-2xl border p-4">
+            <div className="bg-muted/55 flex h-36 items-center justify-center rounded-xl">
+              <FileText className="text-muted-foreground size-10" />
             </div>
-            <p className="mt-4 text-muted-foreground text-sm leading-6">{selectedDocument.summary}</p>
+            <p className="text-muted-foreground mt-4 text-sm leading-6">{selectedDocument.summary}</p>
           </div>
 
           <div className="mt-4 flex flex-wrap gap-2">
@@ -276,8 +276,8 @@ export function DocumentCenter({ className, interactive = false }: DocumentCente
           </div>
         </div>
 
-        <div className="mt-4 rounded-2xl border border-border bg-card p-5 shadow-sm">
-          <div className="font-semibold text-sm">Attachment metadata</div>
+        <div className="border-border bg-card mt-4 rounded-2xl border p-5 shadow-sm">
+          <div className="text-sm font-semibold">Attachment metadata</div>
           <div className="mt-4 space-y-3 text-sm">
             <MetadataRow label="Type" value={selectedDocument.type} />
             <MetadataRow label="Account" value={selectedDocument.account} />

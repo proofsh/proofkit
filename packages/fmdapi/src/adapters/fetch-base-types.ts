@@ -1,6 +1,6 @@
 export interface BaseFetchAdapterOptions {
-  server: string;
   db: string;
+  server: string;
 }
 export interface GetTokenArguments {
   refresh?: boolean;

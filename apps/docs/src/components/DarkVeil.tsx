@@ -78,11 +78,11 @@ void main(){
 interface Props {
   hueShift?: number;
   noiseIntensity?: number;
+  resolutionScale?: number;
+  scanlineFrequency?: number;
   scanlineIntensity?: number;
   speed?: number;
-  scanlineFrequency?: number;
   warpAmount?: number;
-  resolutionScale?: number;
 }
 
 export default function DarkVeil({

@@ -6,15 +6,8 @@
  * and return properly typed data.
  */
 
-import {
-  eq,
-  fmTableOccurrence,
-  textField,
-  type WebhookAddResponse,
-  type WebhookInfo,
-  type WebhookListResponse,
-  type WebhookPendingOperation,
-} from "@proofkit/fmodata";
+import type { WebhookAddResponse, WebhookInfo, WebhookListResponse, WebhookPendingOperation } from "@proofkit/fmodata";
+import { eq, fmTableOccurrence, textField } from "@proofkit/fmodata";
 import { MockFMServerConnection } from "@proofkit/fmodata/testing";
 import { assert, describe, expect, expectTypeOf, it } from "vitest";
 import { mockResponses } from "./fixtures/responses";

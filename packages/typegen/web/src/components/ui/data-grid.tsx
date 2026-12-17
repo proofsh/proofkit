@@ -8,7 +8,8 @@ import type {
   SortingState,
   TableFeatures,
 } from "@tanstack/react-table";
-import { createContext, type ReactNode, useContext } from "react";
+import type { ReactNode } from "react";
+import { createContext, useContext } from "react";
 import type { DataGridFeatures } from "@/lib/data-grid-features";
 import { cn } from "@/lib/utils";
 
@@ -16,20 +17,20 @@ type Table<TData extends RowData> = ReactTable<DataGridFeatures, TData>;
 
 declare module "@tanstack/react-table" {
   interface ColumnMeta<TFeatures extends TableFeatures, TData extends RowData, TValue extends CellData = CellData> {
-    headerTitle?: string;
-    headerClassName?: string;
     cellClassName?: string;
-    skeleton?: ReactNode;
     expandedContent?: (row: TData) => ReactNode;
+    headerClassName?: string;
+    headerTitle?: string;
+    skeleton?: ReactNode;
   }
 }
 
 export interface DataGridApiFetchParams {
+  filters?: ColumnFiltersState;
   pageIndex: number;
   pageSize: number;
-  sorting?: SortingState;
-  filters?: ColumnFiltersState;
   searchQuery?: string;
+  sorting?: SortingState;
 }
 
 export interface DataGridApiResponse<T> {
@@ -42,29 +43,39 @@ export interface DataGridApiResponse<T> {
 }
 
 export interface DataGridContextProps<TData extends RowData> {
-  props: DataGridProps<TData>;
-  table: Table<TData>;
-  recordCount: number;
   isLoading: boolean;
+  props: DataGridProps<TData>;
+  recordCount: number;
+  table: Table<TData>;
 }
 
 export interface DataGridRequestParams {
+  columnFilters?: ColumnFiltersState;
   pageIndex: number;
   pageSize: number;
   sorting?: SortingState;
-  columnFilters?: ColumnFiltersState;
 }
 
 export interface DataGridProps<TData extends RowData> {
-  className?: string;
-  table?: Table<TData>;
-  recordCount: number;
   children?: ReactNode;
-  onRowClick?: (row: TData) => void;
-  isLoading?: boolean;
-  loadingMode?: "skeleton" | "spinner";
-  loadingMessage?: ReactNode | string;
+  className?: string;
   emptyMessage?: ReactNode | string;
+  isLoading?: boolean;
+  loadingMessage?: ReactNode | string;
+  loadingMode?: "skeleton" | "spinner";
+  onRowClick?: (row: TData) => void;
+  recordCount: number;
+  table?: Table<TData>;
+  tableClassNames?: {
+    base?: string;
+    header?: string;
+    headerRow?: string;
+    headerSticky?: string;
+    body?: string;
+    bodyRow?: string;
+    footer?: string;
+    edgeCell?: string;
+  };
   tableLayout?: {
     dense?: boolean;
     cellBorder?: boolean;
@@ -81,16 +92,6 @@ export interface DataGridProps<TData extends RowData> {
     columnsMovable?: boolean;
     columnsDraggable?: boolean;
     rowsDraggable?: boolean;
-  };
-  tableClassNames?: {
-    base?: string;
-    header?: string;
-    headerRow?: string;
-    headerSticky?: string;
-    body?: string;
-    bodyRow?: string;
-    footer?: string;
-    edgeCell?: string;
   };
 }
 
@@ -192,10 +193,10 @@ function DataGridContainer({
   border?: boolean;
 }) {
   return (
-    <div className={cn("grid w-full", border && "rounded-lg border border-border", className)} data-slot="data-grid">
+    <div className={cn("grid w-full", border && "border-border rounded-lg border", className)} data-slot="data-grid">
       {children}
     </div>
   );
 }
 
-export { useDataGrid, DataGridProvider, DataGrid, DataGridContainer };
+export { DataGrid, DataGridContainer, DataGridProvider, useDataGrid };

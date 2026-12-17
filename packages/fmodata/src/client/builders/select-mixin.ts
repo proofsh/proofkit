@@ -1,5 +1,6 @@
 import type { InternalLogger } from "../../logger";
-import { type Column, isColumn } from "../../orm/column";
+import type { Column } from "../../orm/column";
+import { isColumn } from "../../orm/column";
 
 /**
  * Utility function for processing select() calls.

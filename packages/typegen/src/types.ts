@@ -55,7 +55,7 @@ export const envNamesBase = z
 const envNames = envNamesBase
   .transform((val) => {
     if (!val) {
-      return undefined;
+      return;
     }
 
     // Transform empty strings to undefined
@@ -92,7 +92,7 @@ const envNames = envNamesBase
 
     // Return undefined if all top-level values are undefined
     if (Object.values(transformed).every((v) => v === undefined)) {
-      return undefined;
+      return;
     }
 
     return transformed;
@@ -346,14 +346,14 @@ export interface TSchema {
 }
 
 export interface BuildSchemaArgs {
-  schemaName: string;
-  schema: TSchema[];
-  type: "zod" | "zod/v4" | "zod/v3" | "ts";
-  portalSchema?: { schemaName: string; schema: TSchema[] }[];
-  valueLists?: { name: string; values: string[] }[];
   envNames: NonNullable<z.infer<typeof envNames>>;
-  layoutName: string;
-  strictNumbers?: boolean;
-  webviewerScriptName?: string;
   fmMcp?: boolean;
+  layoutName: string;
+  portalSchema?: { schemaName: string; schema: TSchema[] }[];
+  schema: TSchema[];
+  schemaName: string;
+  strictNumbers?: boolean;
+  type: "zod" | "zod/v4" | "zod/v3" | "ts";
+  valueLists?: { name: string; values: string[] }[];
+  webviewerScriptName?: string;
 }

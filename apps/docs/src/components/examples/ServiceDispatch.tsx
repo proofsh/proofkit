@@ -116,21 +116,21 @@ export function ServiceDispatch({ className, interactive = false }: ServiceDispa
   };
 
   return (
-    <div className={cn("grid min-h-[620px] grid-cols-[285px_1fr_300px] bg-background", className)}>
-      <aside className="border-border border-r bg-muted/35 p-5">
+    <div className={cn("bg-background grid min-h-[620px] grid-cols-[285px_1fr_300px]", className)}>
+      <aside className="border-border bg-muted/35 border-r p-5">
         <Badge appearance="outline" className="border-[#D15ABB]/20 bg-[#D15ABB]/10 text-[#8b1f6a]" size="sm">
           Dispatch
         </Badge>
-        <h3 className="mt-3 font-bold text-2xl tracking-tight">Service Dispatch</h3>
-        <p className="mt-1 text-muted-foreground text-sm">Technician assignments and route status.</p>
+        <h3 className="mt-3 text-2xl font-bold tracking-tight">Service Dispatch</h3>
+        <p className="text-muted-foreground mt-1 text-sm">Technician assignments and route status.</p>
 
         <div className="mt-6 space-y-3">
           {technicians.map((technician) => (
             <button
               className={cn(
-                "w-full rounded-2xl border border-border bg-background p-4 text-left shadow-sm transition",
+                "border-border bg-background w-full rounded-2xl border p-4 text-left shadow-sm transition",
                 interactive && "hover:border-[#D15ABB]/35",
-                selectedTechnicianId === technician.id && "border-[#D15ABB]/45 bg-card shadow-md",
+                selectedTechnicianId === technician.id && "bg-card border-[#D15ABB]/45 shadow-md",
               )}
               disabled={!interactive}
               key={technician.id}
@@ -143,7 +143,7 @@ export function ServiceDispatch({ className, interactive = false }: ServiceDispa
                     <UserRound className="size-4" />
                   </div>
                   <div>
-                    <div className="font-semibold text-sm">{technician.name}</div>
+                    <div className="text-sm font-semibold">{technician.name}</div>
                     <div className="text-muted-foreground text-xs">{technician.zone} zone</div>
                   </div>
                 </div>
@@ -155,12 +155,12 @@ export function ServiceDispatch({ className, interactive = false }: ServiceDispa
           ))}
         </div>
 
-        <div className="mt-5 rounded-2xl border border-border bg-card p-4 shadow-sm">
+        <div className="border-border bg-card mt-5 rounded-2xl border p-4 shadow-sm">
           <div className="text-muted-foreground text-sm">Route progress</div>
-          <div className="mt-3 font-bold text-2xl">
+          <div className="mt-3 text-2xl font-bold">
             {completedCount}/{enrichedJobs.length}
           </div>
-          <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted">
+          <div className="bg-muted mt-3 h-2 overflow-hidden rounded-full">
             <div
               className="h-full rounded-full bg-[#D15ABB]"
               style={{ width: `${(completedCount / enrichedJobs.length) * 100}%` }}
@@ -172,8 +172,8 @@ export function ServiceDispatch({ className, interactive = false }: ServiceDispa
       <section className="p-6">
         <div className="flex items-start justify-between gap-6">
           <div>
-            <h3 className="font-bold text-3xl tracking-tight">{selectedTechnician.name}</h3>
-            <p className="mt-1 text-muted-foreground text-sm">
+            <h3 className="text-3xl font-bold tracking-tight">{selectedTechnician.name}</h3>
+            <p className="text-muted-foreground mt-1 text-sm">
               {selectedTechnician.zone} route - {visibleJobs.length} assigned jobs
             </p>
           </div>
@@ -187,13 +187,13 @@ export function ServiceDispatch({ className, interactive = false }: ServiceDispa
           </button>
         </div>
 
-        <div className="mt-6 rounded-[1.75rem] border border-border bg-card p-4 shadow-sm">
-          <div className="relative h-56 overflow-hidden rounded-2xl border border-border bg-muted/45">
-            <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_24px,hsl(var(--border))_25px,transparent_26px),linear-gradient(0deg,transparent_24px,hsl(var(--border))_25px,transparent_26px)] bg-[size:52px_52px] opacity-60" />
+        <div className="border-border bg-card mt-6 rounded-[1.75rem] border p-4 shadow-sm">
+          <div className="border-border bg-muted/45 relative h-56 overflow-hidden rounded-2xl border">
+            <div className="absolute inset-0 bg-[size:52px_52px] bg-[linear-gradient(90deg,transparent_24px,hsl(var(--border))_25px,transparent_26px),linear-gradient(0deg,transparent_24px,hsl(var(--border))_25px,transparent_26px)] opacity-60" />
             {visibleJobs.map((job, index) => (
               <button
                 className={cn(
-                  "absolute z-10 flex items-center gap-2 rounded-full border border-border bg-background px-3 py-2 text-sm shadow-sm transition",
+                  "border-border bg-background absolute z-10 flex items-center gap-2 rounded-full border px-3 py-2 text-sm shadow-sm transition",
                   interactive && "hover:border-[#D15ABB]/40",
                   selectedJob.id === job.id && "border-[#D15ABB]/50 bg-[#D15ABB] text-white",
                 )}
@@ -207,12 +207,12 @@ export function ServiceDispatch({ className, interactive = false }: ServiceDispa
                 {job.account}
               </button>
             ))}
-            <div className="absolute right-4 bottom-4 rounded-2xl border border-border bg-background/90 p-3 text-sm shadow-sm backdrop-blur">
+            <div className="border-border bg-background/90 absolute right-4 bottom-4 rounded-2xl border p-3 text-sm shadow-sm backdrop-blur">
               <div className="flex items-center gap-2 font-medium">
                 <Route className="size-4 text-[#8b1f6a]" />
                 {selectedTechnician.zone} loop
               </div>
-              <div className="mt-1 text-muted-foreground text-xs">Estimated drive: 42 min</div>
+              <div className="text-muted-foreground mt-1 text-xs">Estimated drive: 42 min</div>
             </div>
           </div>
         </div>
@@ -221,7 +221,7 @@ export function ServiceDispatch({ className, interactive = false }: ServiceDispa
           {visibleJobs.map((job) => (
             <button
               className={cn(
-                "rounded-2xl border border-border bg-card p-4 text-left shadow-sm transition",
+                "border-border bg-card rounded-2xl border p-4 text-left shadow-sm transition",
                 interactive && "hover:border-[#D15ABB]/35",
                 selectedJob.id === job.id && "border-[#D15ABB]/45",
               )}
@@ -233,11 +233,11 @@ export function ServiceDispatch({ className, interactive = false }: ServiceDispa
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="font-semibold">{job.account}</div>
-                  <div className="mt-1 text-muted-foreground text-sm">{job.address}</div>
+                  <div className="text-muted-foreground mt-1 text-sm">{job.address}</div>
                 </div>
                 <StatusBadge status={job.status} />
               </div>
-              <div className="mt-4 flex items-center gap-2 text-muted-foreground text-sm">
+              <div className="text-muted-foreground mt-4 flex items-center gap-2 text-sm">
                 <Clock3 className="size-4" />
                 {job.window}
               </div>
@@ -246,8 +246,8 @@ export function ServiceDispatch({ className, interactive = false }: ServiceDispa
         </div>
       </section>
 
-      <aside className="border-border border-l bg-muted/35 p-5">
-        <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+      <aside className="border-border bg-muted/35 border-l p-5">
+        <div className="border-border bg-card rounded-2xl border p-5 shadow-sm">
           <div className="flex items-center justify-between gap-4">
             <div>
               <h4 className="font-semibold">{selectedJob.account}</h4>
@@ -263,12 +263,12 @@ export function ServiceDispatch({ className, interactive = false }: ServiceDispa
           </div>
 
           <div className="mt-5">
-            <div className="mb-2 font-medium text-muted-foreground text-xs uppercase tracking-[0.16em]">Status</div>
+            <div className="text-muted-foreground mb-2 text-xs font-medium tracking-[0.16em] uppercase">Status</div>
             <div className="grid grid-cols-2 gap-2">
               {statuses.map((status) => (
                 <button
                   className={cn(
-                    "rounded-full border border-border px-3 py-2 font-medium text-xs transition",
+                    "border-border rounded-full border px-3 py-2 text-xs font-medium transition",
                     selectedJob.status === status
                       ? "bg-[#D15ABB] text-white"
                       : "bg-background text-muted-foreground hover:bg-muted",
@@ -285,12 +285,12 @@ export function ServiceDispatch({ className, interactive = false }: ServiceDispa
           </div>
 
           <div className="mt-5">
-            <div className="mb-2 font-medium text-muted-foreground text-xs uppercase tracking-[0.16em]">Assign</div>
+            <div className="text-muted-foreground mb-2 text-xs font-medium tracking-[0.16em] uppercase">Assign</div>
             <div className="space-y-2">
               {technicians.map((technician) => (
                 <button
                   className={cn(
-                    "flex w-full items-center justify-between rounded-xl border border-border bg-background p-3 text-left text-sm transition",
+                    "border-border bg-background flex w-full items-center justify-between rounded-xl border p-3 text-left text-sm transition",
                     interactive && "hover:bg-muted",
                     selectedJob.technicianId === technician.id && "border-[#D15ABB]/45 bg-[#D15ABB]/5",
                   )}
@@ -307,13 +307,13 @@ export function ServiceDispatch({ className, interactive = false }: ServiceDispa
           </div>
         </div>
 
-        <div className="mt-4 rounded-2xl border border-border bg-card p-5 shadow-sm">
-          <div className="flex items-center gap-2 font-semibold text-sm">
+        <div className="border-border bg-card mt-4 rounded-2xl border p-5 shadow-sm">
+          <div className="flex items-center gap-2 text-sm font-semibold">
             <MessageSquareText className="size-4 text-[#8b1f6a]" />
             Route notes
           </div>
           <textarea
-            className="mt-4 min-h-24 w-full resize-none rounded-2xl border border-border bg-background p-3 text-sm outline-none transition focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
+            className="border-border bg-background mt-4 min-h-24 w-full resize-none rounded-2xl border p-3 text-sm transition outline-none focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
             disabled={!interactive}
             onChange={(event) => setRouteNote(event.target.value)}
             value={routeNote}
@@ -350,7 +350,7 @@ function StatusBadge({ status }: { status: JobStatus }) {
 
 function DetailRow({ icon, label }: { icon: ReactNode; label: string }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-border bg-background p-3">
+    <div className="border-border bg-background flex items-center gap-3 rounded-xl border p-3">
       <span className="text-muted-foreground">{icon}</span>
       <span>{label}</span>
     </div>

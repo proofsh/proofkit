@@ -230,13 +230,12 @@ export class BaseFetchAdapter implements Adapter {
     return resp as DeleteResponse;
   };
 
-  layoutMetadata = async (opts: LayoutMetadataOptions): Promise<LayoutMetadataResponse> => {
-    return (await this.request({
+  layoutMetadata = async (opts: LayoutMetadataOptions): Promise<LayoutMetadataResponse> =>
+    (await this.request({
       url: `/layouts/${opts.layout}`,
       fetchOptions: opts.fetch,
       timeout: opts.timeout,
     })) as LayoutMetadataResponse;
-  };
 
   /**
    * Execute a script within the database
@@ -255,24 +254,22 @@ export class BaseFetchAdapter implements Adapter {
   /**
    * Returns a list of available layouts on the database.
    */
-  layouts = async (opts?: Omit<BaseRequest, "layout">) => {
-    return (await this.request({
+  layouts = async (opts?: Omit<BaseRequest, "layout">) =>
+    (await this.request({
       url: "/layouts",
       fetchOptions: opts?.fetch,
       timeout: opts?.timeout,
     })) as AllLayoutsMetadataResponse;
-  };
 
   /**
    * Returns a list of available scripts on the database.
    */
-  scripts = async (opts?: Omit<BaseRequest, "layout">) => {
-    return (await this.request({
+  scripts = async (opts?: Omit<BaseRequest, "layout">) =>
+    (await this.request({
       url: "/scripts",
       fetchOptions: opts?.fetch,
       timeout: opts?.timeout,
     })) as ScriptsMetadataResponse;
-  };
 
   containerUpload = async (opts: ContainerUploadOptions) => {
     let url = `/layouts/${opts.layout}/records/${opts.data.recordId}/containers/${opts.data.containerFieldName}`;
@@ -298,13 +295,12 @@ export class BaseFetchAdapter implements Adapter {
     opts: Omit<BaseRequest, "layout"> & {
       globalFields: Record<string, string | number>;
     },
-  ) => {
-    return (await this.request({
+  ) =>
+    (await this.request({
       url: "/globals",
       method: "PATCH",
       body: { globalFields: opts.globalFields },
       fetchOptions: opts?.fetch,
       timeout: opts?.timeout,
     })) as Record<string, never>;
-  };
 }

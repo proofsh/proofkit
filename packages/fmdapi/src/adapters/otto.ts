@@ -53,7 +53,5 @@ export class OttoAdapter extends BaseFetchAdapter {
     }
   }
 
-  protected override getToken = (): Promise<string> => {
-    return Promise.resolve(this.apiKey);
-  };
+  protected override getToken = (): Promise<string> => Promise.resolve(this.apiKey);
 }

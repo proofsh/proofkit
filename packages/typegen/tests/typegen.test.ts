@@ -16,7 +16,7 @@ import { createLayoutMetadataMock, createLayoutMetadataSequenceMock } from "./ut
 
 // Helper function to get the base path for generated files
 function getBaseGenPath(): string {
-  return path.resolve(__dirname, "./unit-typegen-output");
+  return path.resolve(import.meta.dirname, "./unit-typegen-output");
 }
 
 async function cleanupGeneratedFiles(genPath: string): Promise<void> {
@@ -91,7 +91,7 @@ describe("typegen unit tests", () => {
     await generateTypedClients(config, { cwd: import.meta.dirname });
 
     // Verify the generated file exists
-    const schemaPath = path.join(__dirname, "unit-typegen-output/basic/generated/testSchema.ts");
+    const schemaPath = path.join(import.meta.dirname, "unit-typegen-output/basic/generated/testSchema.ts");
     const exists = await fs
       .access(schemaPath)
       .then(() => true)
@@ -131,7 +131,7 @@ describe("typegen unit tests", () => {
 
     await generateTypedClients(config, { cwd: import.meta.dirname });
 
-    const schemaPath = path.join(__dirname, "unit-typegen-output/portal/generated/customer.ts");
+    const schemaPath = path.join(import.meta.dirname, "unit-typegen-output/portal/generated/customer.ts");
     const content = await fs.readFile(schemaPath, "utf-8");
 
     // Check portal-related content
@@ -165,7 +165,7 @@ describe("typegen unit tests", () => {
 
     await generateTypedClients(config, { cwd: import.meta.dirname });
 
-    const schemaPath = path.join(__dirname, "unit-typegen-output/valuelists/generated/statusSchema.ts");
+    const schemaPath = path.join(import.meta.dirname, "unit-typegen-output/valuelists/generated/statusSchema.ts");
     const content = await fs.readFile(schemaPath, "utf-8");
 
     // Check value list literals are generated
@@ -200,7 +200,7 @@ describe("typegen unit tests", () => {
 
     await generateTypedClients(config, { cwd: import.meta.dirname });
 
-    const schemaPath = path.join(__dirname, "unit-typegen-output/allfields/generated/allFields.ts");
+    const schemaPath = path.join(import.meta.dirname, "unit-typegen-output/allfields/generated/allFields.ts");
     const content = await fs.readFile(schemaPath, "utf-8");
 
     // Check various field types are present
@@ -238,7 +238,7 @@ describe("typegen unit tests", () => {
 
     await generateTypedClients(config, { cwd: import.meta.dirname });
 
-    const schemaPath = path.join(__dirname, "unit-typegen-output/zod/generated/zodSchema.ts");
+    const schemaPath = path.join(import.meta.dirname, "unit-typegen-output/zod/generated/zodSchema.ts");
     const content = await fs.readFile(schemaPath, "utf-8");
 
     // Check for zod imports and schema definitions
@@ -270,7 +270,7 @@ describe("typegen unit tests", () => {
     await generateTypedClients(config, { cwd: import.meta.dirname });
 
     // Check client file exists
-    const clientPath = path.join(__dirname, "unit-typegen-output/client/client/clientSchema.ts");
+    const clientPath = path.join(import.meta.dirname, "unit-typegen-output/client/client/clientSchema.ts");
     const exists = await fs
       .access(clientPath)
       .then(() => true)
@@ -306,7 +306,7 @@ describe("typegen unit tests", () => {
     await generateTypedClients(config, { cwd: import.meta.dirname });
 
     // Check override file exists
-    const overridePath = path.join(__dirname, "unit-typegen-output/override/overrideSchema.ts");
+    const overridePath = path.join(import.meta.dirname, "unit-typegen-output/override/overrideSchema.ts");
     const exists = await fs
       .access(overridePath)
       .then(() => true)
@@ -345,8 +345,8 @@ describe("typegen unit tests", () => {
     await generateTypedClients(config, { cwd: import.meta.dirname });
 
     // Check both schema files exist
-    const schema1Path = path.join(__dirname, "unit-typegen-output/multi/generated/schema1.ts");
-    const schema2Path = path.join(__dirname, "unit-typegen-output/multi/generated/schema2.ts");
+    const schema1Path = path.join(import.meta.dirname, "unit-typegen-output/multi/generated/schema1.ts");
+    const schema2Path = path.join(import.meta.dirname, "unit-typegen-output/multi/generated/schema2.ts");
 
     const [exists1, exists2] = await Promise.all([
       fs
@@ -396,7 +396,7 @@ describe("typegen unit tests", () => {
 
     await generateTypedClients(config, { cwd: import.meta.dirname });
 
-    const clientPath = path.join(__dirname, "unit-typegen-output/fetch/client/fetchSchema.ts");
+    const clientPath = path.join(import.meta.dirname, "unit-typegen-output/fetch/client/fetchSchema.ts");
     const content = await fs.readFile(clientPath, "utf-8");
 
     expect(content).toContain("FetchAdapter");
@@ -429,7 +429,7 @@ describe("typegen unit tests", () => {
 
     await generateTypedClients(config, { cwd: import.meta.dirname });
 
-    const schemaPath = path.join(__dirname, "unit-typegen-output/strict/generated/strictSchema.ts");
+    const schemaPath = path.join(import.meta.dirname, "unit-typegen-output/strict/generated/strictSchema.ts");
     const content = await fs.readFile(schemaPath, "utf-8");
 
     // With strict numbers, number fields should have stricter validation
@@ -462,7 +462,7 @@ describe("typegen unit tests", () => {
     await generateTypedClients(config, { cwd: import.meta.dirname });
 
     // Check index file has the custom suffix
-    const indexPath = path.join(__dirname, "unit-typegen-output/suffix/client/index.ts");
+    const indexPath = path.join(import.meta.dirname, "unit-typegen-output/suffix/client/index.ts");
     const content = await fs.readFile(indexPath, "utf-8");
 
     expect(content).toContain("suffixSchemaLayout");
@@ -508,7 +508,7 @@ describe("typegen unit tests", () => {
 
     await generateTypedClients(config, { cwd: import.meta.dirname });
 
-    const indexPath = path.join(__dirname, "unit-typegen-output/multi-config/client/index.ts");
+    const indexPath = path.join(import.meta.dirname, "unit-typegen-output/multi-config/client/index.ts");
     const content = await fs.readFile(indexPath, "utf-8");
 
     expect(content).toContain('export { client as schemaALayout } from "./schemaA";');
@@ -524,7 +524,7 @@ describe("typegen unit tests", () => {
       }),
     );
 
-    const outputDir = path.join(__dirname, "unit-typegen-output/multi-config-clear");
+    const outputDir = path.join(import.meta.dirname, "unit-typegen-output/multi-config-clear");
     await fs.mkdir(path.join(outputDir, "client"), { recursive: true });
     await fs.mkdir(path.join(outputDir, "generated"), { recursive: true });
     await fs.writeFile(path.join(outputDir, "client", "stale.ts"), "stale client");
@@ -600,7 +600,7 @@ describe("typegen unit tests", () => {
 
     await generateTypedClients(config, { cwd: import.meta.dirname });
 
-    const clientPath = path.join(__dirname, "unit-typegen-output/fm-mcp/client/fmMcpSchema.ts");
+    const clientPath = path.join(import.meta.dirname, "unit-typegen-output/fm-mcp/client/fmMcpSchema.ts");
     const content = await fs.readFile(clientPath, "utf-8");
 
     expect(content).toContain("WebViewerAdapter");
@@ -741,7 +741,10 @@ describe("typegen unit tests", () => {
     const headers = fetchMock.mock.calls[0]?.[1]?.headers as Headers;
     expect(headers.get("X-ProofKit-Session")).toBe("env-proofkit-token");
 
-    const clientPath = path.join(__dirname, "unit-typegen-output/fm-mcp-env-token/client/fmMcpEnvTokenSchema.ts");
+    const clientPath = path.join(
+      import.meta.dirname,
+      "unit-typegen-output/fm-mcp-env-token/client/fmMcpEnvTokenSchema.ts",
+    );
     const content = await fs.readFile(clientPath, "utf-8");
     expect(content).not.toContain("env-proofkit-token");
   });

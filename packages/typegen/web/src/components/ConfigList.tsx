@@ -2,8 +2,8 @@ import "./ConfigList.css";
 
 interface ConfigListProps {
   configs: unknown[];
-  onSelectConfig: (index: number) => void;
   onAddConfig: () => void;
+  onSelectConfig: (index: number) => void;
 }
 
 export function ConfigList({ configs, onSelectConfig, onAddConfig }: ConfigListProps) {

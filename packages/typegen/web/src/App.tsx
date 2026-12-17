@@ -198,7 +198,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="bg-background min-h-screen">
       <div className="relative mx-auto max-w-7xl px-4 py-8">
         {/* Connection Warning Overlay - Shows when server is unreachable */}
         {/* Only show if we've lost connection (not during initial load or retries) */}
@@ -206,7 +206,7 @@ function App() {
 
         {/* Loading Overlay - Preserves form state underneath */}
         {isLoading && (
-          <div className="absolute inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm">
+          <div className="bg-background/80 absolute inset-0 z-50 flex items-center justify-center backdrop-blur-sm">
             <div className="text-muted-foreground">
               {isRetrying ? "Waiting for API server..." : "Loading config..."}
             </div>
@@ -215,14 +215,14 @@ function App() {
 
         {/* Error Overlay - Preserves form state underneath */}
         {isError && !isRetrying && (
-          <div className="absolute inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm">
-            <div className="max-w-md rounded-lg border border-destructive/50 bg-destructive/10 p-6">
-              <h2 className="mb-2 font-semibold text-2xl text-destructive">Error</h2>
-              <p className="mb-4 text-destructive/90">
+          <div className="bg-background/80 absolute inset-0 z-50 flex items-center justify-center backdrop-blur-sm">
+            <div className="border-destructive/50 bg-destructive/10 max-w-md rounded-lg border p-6">
+              <h2 className="text-destructive mb-2 text-2xl font-semibold">Error</h2>
+              <p className="text-destructive/90 mb-4">
                 {error instanceof Error ? error.message : "Failed to load config"}
               </p>
               <button
-                className="rounded-md bg-primary px-4 py-2 text-primary-foreground transition-colors hover:bg-primary/90"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-md px-4 py-2 transition-colors"
                 onClick={() => refetch()}
                 type="button"
               >
@@ -239,12 +239,12 @@ function App() {
               {/** biome-ignore lint/performance/noImgElement: just a logo */}
               {/** biome-ignore lint/correctness/useImageSize: just a logo */}
               <img alt="ProofKit" className="h-12" src="/proofkit-horiz.png" />
-              <h1 className="flex items-baseline gap-2 font-bold text-3xl">
+              <h1 className="flex items-baseline gap-2 text-3xl font-bold">
                 <div>
                   <span className="text-blue-600 dark:text-blue-400">type</span>
                   <span>gen</span>
                 </div>
-                <span className="caption-bottom rounded-md bg-muted px-2 py-1 text-[1.25rem]">UI</span>
+                <span className="bg-muted caption-bottom rounded-md px-2 py-1 text-[1.25rem]">UI</span>
               </h1>
             </div>
 
@@ -298,8 +298,8 @@ function App() {
               <>
                 {/* Global Settings Section */}
                 {!isFileMissing && (
-                  <div className="mx-auto mb-6 w-full rounded-lg border bg-card p-6 lg:w-[75%]">
-                    <h3 className="mb-4 font-semibold text-lg">Global Settings</h3>
+                  <div className="bg-card mx-auto mb-6 w-full rounded-lg border p-6 lg:w-[75%]">
+                    <h3 className="mb-4 text-lg font-semibold">Global Settings</h3>
                     <FormField
                       control={form.control}
                       name="postGenerateCommand"
@@ -375,7 +375,7 @@ function App() {
                           onClick={() => handleAddConfig("fmdapi")}
                         >
                           <div className="flex items-center gap-2">
-                            <p className="font-semibold text-base">Data API</p>
+                            <p className="text-base font-semibold">Data API</p>
                             <Badge appearance="light" shape="circle" variant="info">
                               Legacy
                             </Badge>
@@ -389,7 +389,7 @@ function App() {
                           onClick={() => handleAddConfig("fmodata")}
                         >
                           <div className="flex items-center gap-2">
-                            <p className="font-semibold text-base">OData</p>
+                            <p className="text-base font-semibold">OData</p>
                             <Badge appearance="light" shape="circle" variant="success">
                               New
                             </Badge>

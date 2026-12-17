@@ -139,7 +139,11 @@ async function testWebhookMethods() {
     }
 
     // Test 3: Get a webhook (if we have an ID)
-    if (webhookId !== undefined) {
+    if (webhookId === undefined) {
+      console.log("=== Test 3: Get Webhook ===\n");
+      console.log("⚠️  Skipping - no webhook ID available from add()");
+      console.log("\n");
+    } else {
       console.log("=== Test 3: Get Webhook ===\n");
       try {
         const getResult = await db.webhook.get(webhookId);
@@ -158,14 +162,14 @@ async function testWebhookMethods() {
         console.log("Error:", error);
         console.log("\n");
       }
-    } else {
-      console.log("=== Test 3: Get Webhook ===\n");
-      console.log("⚠️  Skipping - no webhook ID available from add()");
-      console.log("\n");
     }
 
     // Test 4: Invoke a webhook (if we have an ID)
-    if (webhookId !== undefined) {
+    if (webhookId === undefined) {
+      console.log("=== Test 4 & 5: Invoke Webhook ===\n");
+      console.log("⚠️  Skipping - no webhook ID available from add()");
+      console.log("\n");
+    } else {
       console.log("=== Test 4: Invoke Webhook (without rowIDs) ===\n");
       try {
         const invokeResult = await db.webhook.invoke(webhookId);
@@ -195,14 +199,14 @@ async function testWebhookMethods() {
         console.log("Error:", error);
         console.log("\n");
       }
-    } else {
-      console.log("=== Test 4 & 5: Invoke Webhook ===\n");
-      console.log("⚠️  Skipping - no webhook ID available from add()");
-      console.log("\n");
     }
 
     // Test 6: Remove a webhook (if we have an ID)
-    if (webhookId !== undefined) {
+    if (webhookId === undefined) {
+      console.log("=== Test 6: Remove Webhook ===\n");
+      console.log("⚠️  Skipping - no webhook ID available from add()");
+      console.log("\n");
+    } else {
       console.log("=== Test 6: Remove Webhook ===\n");
       try {
         await db.webhook.remove(webhookId);
@@ -214,10 +218,6 @@ async function testWebhookMethods() {
         console.log("Error:", error);
         console.log("\n");
       }
-    } else {
-      console.log("=== Test 6: Remove Webhook ===\n");
-      console.log("⚠️  Skipping - no webhook ID available from add()");
-      console.log("\n");
     }
 
     // Test 7: Try to get a webhook that doesn't exist (error case)

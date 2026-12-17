@@ -50,7 +50,6 @@ export default defineConfig({
             // Suppress ECONNREFUSED errors during startup
             if (err && "code" in err && err.code === "ECONNREFUSED" && res && !res.headersSent) {
               // Silently handle connection refused - the retry logic will handle it
-              return;
             }
           });
         },

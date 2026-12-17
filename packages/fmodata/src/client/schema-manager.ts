@@ -5,12 +5,12 @@ import type { FFetchRequestOptions } from "./fetch-options";
 import { createClientRuntime } from "./runtime";
 
 interface GenericField {
+  global?: boolean;
   name: string;
   nullable?: boolean;
   primary?: boolean;
-  unique?: boolean;
-  global?: boolean;
   repetitions?: number;
+  unique?: boolean;
 }
 
 type StringField = GenericField & {
@@ -45,15 +45,15 @@ type ContainerField = GenericField & {
 
 export type Field = StringField | NumericField | DateField | TimeField | TimestampField | ContainerField;
 
-export type { StringField, NumericField, DateField, TimeField, TimestampField, ContainerField };
+export type { ContainerField, DateField, NumericField, StringField, TimeField, TimestampField };
 
 type FileMakerField = Omit<Field, "type" | "repetitions" | "maxLength"> & {
   type: string;
 };
 
 interface TableDefinition {
-  tableName: string;
   fields: FileMakerField[];
+  tableName: string;
 }
 
 export class SchemaManager {

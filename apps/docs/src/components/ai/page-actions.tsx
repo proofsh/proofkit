@@ -2,7 +2,8 @@
 
 import { useCopyButton } from "fumadocs-ui/utils/use-copy-button";
 import { Check, ChevronDown, Copy, ExternalLinkIcon, TextIcon } from "lucide-react";
-import { type ComponentProps, type ReactNode, useMemo, useState } from "react";
+import type { ComponentProps, ReactNode } from "react";
+import { useMemo, useState } from "react";
 import { trackDocsActionClick } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "../ui/button";
@@ -247,17 +248,17 @@ export function ViewOptions({
             color: "secondary",
             size: "sm",
           }),
-          "gap-2 data-[state=open]:bg-fd-accent data-[state=open]:text-fd-accent-foreground",
+          "data-[state=open]:bg-fd-accent data-[state=open]:text-fd-accent-foreground gap-2",
           props.className,
         )}
       >
         {props.children ?? "Open"}
-        <ChevronDown className="size-3.5 text-fd-muted-foreground" />
+        <ChevronDown className="text-fd-muted-foreground size-3.5" />
       </PopoverTrigger>
       <PopoverContent className="flex flex-col">
         {items.map((item) => (
           <a
-            className="inline-flex items-center gap-2 rounded-lg p-2 text-sm hover:bg-fd-accent hover:text-fd-accent-foreground [&_svg]:size-4"
+            className="hover:bg-fd-accent hover:text-fd-accent-foreground inline-flex items-center gap-2 rounded-lg p-2 text-sm [&_svg]:size-4"
             href={item.href}
             key={item.href}
             onClick={() =>
@@ -272,7 +273,7 @@ export function ViewOptions({
           >
             {item.icon}
             {item.title}
-            <ExternalLinkIcon className="ms-auto size-3.5 text-fd-muted-foreground" />
+            <ExternalLinkIcon className="text-fd-muted-foreground ms-auto size-3.5" />
           </a>
         ))}
       </PopoverContent>

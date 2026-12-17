@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
 
 export interface FmMcpSessionKey {
-  cwd: string;
   baseUrl: string;
-  connectedFileName: string;
   clientName: string;
+  connectedFileName: string;
+  cwd: string;
 }
 
 const fmMcpSessionIds = new Map<string, string>();

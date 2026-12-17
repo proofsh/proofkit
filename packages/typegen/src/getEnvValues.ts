@@ -6,16 +6,16 @@ import type { typegenConfigSingle } from "./types";
 type EnvNames = z.infer<typeof typegenConfigSingle>["envNames"];
 
 export interface EnvValues {
-  server: string | undefined;
-  db: string | undefined;
   apiKey: string | undefined;
-  clarisIdUsername: string | undefined;
   clarisIdPassword: string | undefined;
-  username: string | undefined;
-  password: string | undefined;
+  clarisIdUsername: string | undefined;
+  db: string | undefined;
   fmMcpBaseUrl: string | undefined;
   fmMcpConnectedFileName: string | undefined;
   fmMcpPersistentToken: string | undefined;
+  password: string | undefined;
+  server: string | undefined;
+  username: string | undefined;
 }
 
 type StandardAuth =
@@ -42,8 +42,8 @@ export type EnvValidationResult =
     };
 
 interface EnvValidationOptions {
-  fmMcp?: boolean;
   allowClarisId?: boolean;
+  fmMcp?: boolean;
   fmMcpConfig?: { baseUrl?: string; connectedFileName?: string; persistentToken?: string };
 }
 

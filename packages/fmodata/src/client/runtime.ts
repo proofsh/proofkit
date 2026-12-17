@@ -1,9 +1,10 @@
 import type { InternalLogger } from "../logger";
-import { extractConfigFromLayer, type FMODataLayer, type ODataConfig } from "../services";
+import type { FMODataLayer, ODataConfig } from "../services";
+import { extractConfigFromLayer } from "../services";
 
 export interface ClientRuntime {
-  layer: FMODataLayer;
   config: ODataConfig;
+  layer: FMODataLayer;
   logger: InternalLogger;
 }
 

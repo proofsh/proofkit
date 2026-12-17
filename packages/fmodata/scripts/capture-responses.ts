@@ -68,14 +68,14 @@ if (!database) {
 
 // Type for captured response
 interface CapturedResponse {
-  url: string;
-  method: string;
-  status: number;
   headers?: {
     "content-type"?: string;
     location?: string;
   };
+  method: string;
   response: any;
+  status: number;
+  url: string;
 }
 
 // Storage for captured responses - maps query name to response

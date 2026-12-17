@@ -8,8 +8,8 @@ import { Button } from "./ui/button";
 
 interface TableItemEditorProps {
   configIndex: number;
-  tableIndex: number;
   onRemove: () => void;
+  tableIndex: number;
 }
 
 export function TableItemEditor({ configIndex, tableIndex, onRemove }: TableItemEditorProps) {

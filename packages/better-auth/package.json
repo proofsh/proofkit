@@ -2,36 +2,6 @@
   "name": "@proofkit/better-auth",
   "version": "0.4.4",
   "description": "FileMaker adapter for Better Auth",
-  "type": "module",
-  "engines": {
-    "node": "^22.12.0 || ^24.0.0 || ^26.0.0"
-  },
-  "main": "dist/esm/index.js",
-  "scripts": {
-    "dev": "pnpm build:watch",
-    "test": "vitest run",
-    "test:e2e": "doppler run -c test_betterauth -- vitest run tests/e2e",
-    "typecheck": "tsc --noEmit",
-    "build": "vite build && publint --strict",
-    "build:watch": "vite build --watch",
-    "ci": "pnpm run build && pnpm run test",
-    "prepublishOnly": "pnpm run build",
-    "lint": "biome check . --write",
-    "lint:summary": "biome check . --reporter=summary"
-  },
-  "bin": {
-    "better-auth": "./dist/esm/cli/index.js",
-    "intent": "./bin/intent.js"
-  },
-  "exports": {
-    ".": {
-      "import": {
-        "types": "./dist/esm/index.d.ts",
-        "default": "./dist/esm/index.js"
-      }
-    },
-    "./package.json": "./package.json"
-  },
   "keywords": [
     "proofkit",
     "better-auth",
@@ -42,6 +12,28 @@
     "fmrest",
     "tanstack-intent"
   ],
+  "homepage": "https://proofkit.proof.sh",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/proofsh/proofkit.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "dist/esm/index.js",
+  "bin": {
+    "better-auth": "./dist/esm/cli/index.js",
+    "intent": "./bin/intent.js"
+  },
   "files": [
     "dist",
     "src",
@@ -49,12 +41,17 @@
     "bin",
     "!skills/_artifacts"
   ],
-  "author": "",
-  "license": "ISC",
-  "homepage": "https://proofkit.proof.sh",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/proofsh/proofkit.git"
+  "scripts": {
+    "build": "vite build && publint --strict",
+    "build:watch": "vite build --watch",
+    "ci": "pnpm run build && pnpm run test",
+    "dev": "pnpm build:watch",
+    "lint": "biome check . --write",
+    "lint:summary": "biome check . --reporter=summary",
+    "prepublishOnly": "pnpm run build",
+    "test": "vitest run",
+    "test:e2e": "doppler run -c test_betterauth -- vitest run tests/e2e",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@babel/preset-react": "^7.28.5",
@@ -79,5 +76,8 @@
     "typescript": "^5.9.3",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || ^26.0.0"
   }
 }

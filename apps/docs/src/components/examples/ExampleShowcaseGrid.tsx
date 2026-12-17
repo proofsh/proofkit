@@ -197,7 +197,7 @@ interface ExamplePreviewCardProps {
 
 function ExamplePreviewCard({ example, onOpen }: ExamplePreviewCardProps) {
   return (
-    <div className="group relative aspect-video overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 text-left shadow-sm transition hover:-translate-y-1 hover:border-[#D15ABB]/40 hover:shadow-[#D15ABB]/10 hover:shadow-xl dark:border-white/10 dark:bg-white/[0.03]">
+    <div className="group relative aspect-video overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 text-left shadow-sm transition hover:-translate-y-1 hover:border-[#D15ABB]/40 hover:shadow-xl hover:shadow-[#D15ABB]/10 dark:border-white/10 dark:bg-white/[0.03]">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(209,90,187,0.18),transparent_38%)]" />
       <div className="absolute top-5 left-5 origin-top-left scale-[0.4] transition duration-300 group-hover:scale-[0.42] sm:scale-[0.37] sm:group-hover:scale-[0.39] lg:scale-[0.43] lg:group-hover:scale-[0.45]">
         <DesktopWindowFrame className="shadow-2xl" title={example.windowTitle}>
@@ -206,14 +206,14 @@ function ExamplePreviewCard({ example, onOpen }: ExamplePreviewCardProps) {
       </div>
       <button
         aria-label={`Open ${example.title} example`}
-        className="absolute inset-0 z-10 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D15ABB] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black"
+        className="absolute inset-0 z-10 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#D15ABB] focus-visible:ring-offset-2 focus-visible:outline-none dark:focus-visible:ring-offset-black"
         onClick={onOpen}
         type="button"
       />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-end justify-between gap-4 bg-gradient-to-t from-white via-white/90 to-transparent p-5 pt-20 dark:from-black dark:via-black/85">
         <div>
           <div className="font-semibold text-gray-900 dark:text-white">{example.title}</div>
-          <div className="mt-1 text-gray-500 text-sm dark:text-white/55">{example.description}</div>
+          <div className="mt-1 text-sm text-gray-500 dark:text-white/55">{example.description}</div>
         </div>
         <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-500 transition group-hover:border-[#D15ABB]/30 group-hover:text-[#D15ABB] dark:border-white/10 dark:bg-white/[0.06] dark:text-white/60">
           <ArrowUpRight className="size-4" />
@@ -230,7 +230,7 @@ interface ExamplePlaceholderCardProps {
 function ExamplePlaceholderCard({ example }: ExamplePlaceholderCardProps) {
   return (
     <div className="flex aspect-video items-center justify-center rounded-2xl border border-gray-200 bg-gray-50 dark:border-white/10 dark:bg-white/[0.03]">
-      <span className="text-gray-400 text-sm dark:text-white/30">[Screenshot: {example.title}]</span>
+      <span className="text-sm text-gray-400 dark:text-white/30">[Screenshot: {example.title}]</span>
     </div>
   );
 }
@@ -257,7 +257,7 @@ export function ExampleLightbox({ example, onClose }: ExampleLightboxProps) {
       <div className="relative max-h-[92vh] w-full max-w-[1120px] overflow-auto rounded-[2rem] border border-black/10 bg-gray-200 p-3 shadow-2xl dark:border-white/10 dark:bg-neutral-800">
         <div className="mb-3 flex items-center justify-between gap-4 px-2">
           <div>
-            <h3 className="font-semibold text-lg" id={`${example.id}-title`}>
+            <h3 className="text-lg font-semibold" id={`${example.id}-title`}>
               {example.title}
             </h3>
             <p className="text-muted-foreground text-sm">{example.modalDescription}</p>

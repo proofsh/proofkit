@@ -1,16 +1,16 @@
 interface YouTubeVideoProps {
-  title: string;
-  videoId?: string;
-  url?: string;
+  /** Append `autoplay`, `playsinline`, and `origin` to the embed URL. */
+  autoPlay?: boolean;
   /**
    * Full iframe `src` (e.g. built during a click handler with `getYouTubeNocookieEmbedSrc`).
    * When set, `url`, `videoId`, and `autoPlay` are ignored.
    */
   embedSrc?: string;
-  /** Append `autoplay`, `playsinline`, and `origin` to the embed URL. */
-  autoPlay?: boolean;
+  title: string;
+  url?: string;
   /** Inline embed only (no docs card chrome). */
   variant?: "card" | "plain";
+  videoId?: string;
 }
 
 const YOUTUBE_HOSTS = new Set([
@@ -70,11 +70,11 @@ function getYouTubeVideoId({ url, videoId }: Pick<YouTubeVideoProps, "url" | "vi
 }
 
 export interface YouTubeEmbedSrcArgs {
-  url?: string;
-  videoId?: string;
   autoPlay?: boolean;
   /** Register the embedding origin with YouTube (recommended with autoplay). */
   origin?: string;
+  url?: string;
+  videoId?: string;
 }
 
 export function getYouTubeNocookieEmbedSrc(args: YouTubeEmbedSrcArgs): string {
@@ -121,5 +121,5 @@ export function YouTubeVideo(props: YouTubeVideoProps) {
     return embed;
   }
 
-  return <div className="my-6 overflow-hidden rounded-xl border bg-fd-card shadow-md">{embed}</div>;
+  return <div className="bg-fd-card my-6 overflow-hidden rounded-xl border shadow-md">{embed}</div>;
 }

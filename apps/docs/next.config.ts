@@ -12,7 +12,7 @@ const config: NextConfig = {
   serverExternalPackages: ["typescript", "shiki"],
   transpilePackages: ["@proofkit/fmdapi", "@proofkit/typegen"],
   turbopack: {
-    root: path.resolve(__dirname, "../.."),
+    root: path.resolve(import.meta.dirname, "../.."),
   },
   webpack: (config) => {
     // Resolve @proofkit/typegen/config to source files for development

@@ -15,10 +15,10 @@ export default function HowItWorksPage() {
       <section className="py-24 pb-16">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-3xl text-center">
-            <h1 className="text-balance font-bold text-4xl tracking-tight sm:text-5xl md:text-6xl">
+            <h1 className="text-4xl font-bold tracking-tight text-balance sm:text-5xl md:text-6xl">
               How ProofKit Works
             </h1>
-            <p className="mt-6 text-gray-600 text-lg leading-8 dark:text-white/60">
+            <p className="mt-6 text-lg leading-8 text-gray-600 dark:text-white/60">
               Agent-first architecture — from schema to deployed app in a single session.
             </p>
           </div>
@@ -29,8 +29,8 @@ export default function HowItWorksPage() {
       <MarketingSection variant="alternate">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-3xl">
-            <h2 className="font-bold text-2xl sm:text-3xl">What gets installed</h2>
-            <p className="mt-4 mb-10 text-gray-600 leading-7 dark:text-white/60">
+            <h2 className="text-2xl font-bold sm:text-3xl">What gets installed</h2>
+            <p className="mt-4 mb-10 leading-7 text-gray-600 dark:text-white/60">
               ProofKit is four pieces that work together to connect your AI agent to your FileMaker file:
             </p>
           </div>
@@ -59,12 +59,12 @@ export default function HowItWorksPage() {
               },
             ].map((piece) => (
               <MarketingCard className="flex gap-4" key={piece.num} surface="alternate">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-gray-100 font-bold text-gray-500 text-sm dark:border-white/10 dark:bg-white/[0.06] dark:text-white/60">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-gray-100 text-sm font-bold text-gray-500 dark:border-white/10 dark:bg-white/[0.06] dark:text-white/60">
                   {piece.num}
                 </div>
                 <div>
                   <h3 className="font-semibold">{piece.title}</h3>
-                  <p className="mt-1 text-gray-500 text-sm dark:text-white/50">{piece.desc}</p>
+                  <p className="mt-1 text-sm text-gray-500 dark:text-white/50">{piece.desc}</p>
                 </div>
               </MarketingCard>
             ))}
@@ -76,8 +76,8 @@ export default function HowItWorksPage() {
       <MarketingSection>
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-3xl">
-            <h2 className="font-bold text-2xl sm:text-3xl">How the pieces connect</h2>
-            <p className="mt-4 mb-10 text-gray-600 leading-7 dark:text-white/60">
+            <h2 className="text-2xl font-bold sm:text-3xl">How the pieces connect</h2>
+            <p className="mt-4 mb-10 leading-7 text-gray-600 dark:text-white/60">
               A chain from your editor to your FileMaker file:
             </p>
           </div>
@@ -86,7 +86,7 @@ export default function HowItWorksPage() {
             <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
               {["AI Agent", "MCP Server", "Plug-in", "Add-on", "Your FM File"].map((node, i) => (
                 <div className="flex items-center gap-3" key={node}>
-                  <div className="rounded-xl border border-gray-200 bg-white px-4 py-2 text-center font-medium text-gray-700 text-sm dark:border-white/10 dark:bg-white/[0.06] dark:text-white/80">
+                  <div className="rounded-xl border border-gray-200 bg-white px-4 py-2 text-center text-sm font-medium text-gray-700 dark:border-white/10 dark:bg-white/[0.06] dark:text-white/80">
                     {node}
                   </div>
                   {i < 4 && <ArrowRight className="hidden size-4 text-gray-300 sm:block dark:text-white/30" />}
@@ -101,8 +101,8 @@ export default function HowItWorksPage() {
       <MarketingSection variant="alternate">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-3xl">
-            <h2 className="font-bold text-2xl sm:text-3xl">The feedback loop</h2>
-            <p className="mt-4 text-gray-600 leading-7 dark:text-white/60">
+            <h2 className="text-2xl font-bold sm:text-3xl">The feedback loop</h2>
+            <p className="mt-4 leading-7 text-gray-600 dark:text-white/60">
               This is what makes ProofKit different from "just using ChatGPT to write code." The agent doesn't just
               write — it deploys, verifies in a real browser, sees what it built, and can inspect, iterate, and fix
               common issues in the same loop.
@@ -121,7 +121,7 @@ export default function HowItWorksPage() {
                     <div className="flex size-8 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-gray-100 text-gray-500 dark:border-white/10 dark:bg-white/[0.06] dark:text-white/60">
                       {step.icon}
                     </div>
-                    <span className="text-gray-600 text-sm dark:text-white/70">{step.label}</span>
+                    <span className="text-sm text-gray-600 dark:text-white/70">{step.label}</span>
                   </div>
                 ))}
               </div>
@@ -134,8 +134,8 @@ export default function HowItWorksPage() {
       <MarketingSection>
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-3xl">
-            <h2 className="font-bold text-2xl sm:text-3xl">TypeGen and type safety</h2>
-            <p className="mt-4 text-gray-600 leading-7 dark:text-white/60">
+            <h2 className="text-2xl font-bold sm:text-3xl">TypeGen and type safety</h2>
+            <p className="mt-4 leading-7 text-gray-600 dark:text-white/60">
               The agent can work from the shape of your data at compile time. TypeGen reads your FileMaker schema and
               generates TypeScript types — field names, value lists, relationships. Many field-name mistakes are caught
               before you run the app.
@@ -148,8 +148,8 @@ export default function HowItWorksPage() {
       <MarketingSection variant="alternate">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-3xl">
-            <h2 className="font-bold text-2xl sm:text-3xl">The opinionated stack</h2>
-            <p className="mt-4 text-gray-600 leading-7 dark:text-white/60">
+            <h2 className="text-2xl font-bold sm:text-3xl">The opinionated stack</h2>
+            <p className="mt-4 leading-7 text-gray-600 dark:text-white/60">
               ProofKit ships with a curated set of tools that AI agents work best with:
             </p>
             <ul className="mt-6 space-y-3 text-gray-600 dark:text-white/60">
@@ -181,7 +181,7 @@ export default function HowItWorksPage() {
                 </span>
               </li>
             </ul>
-            <p className="mt-6 text-gray-500 text-sm dark:text-white/50">
+            <p className="mt-6 text-sm text-gray-500 dark:text-white/50">
               Already using Svelte, Vue, or another framework? ProofKit can accommodate your existing stack too.
             </p>
           </div>
@@ -192,10 +192,10 @@ export default function HowItWorksPage() {
       <MarketingSection className="py-24">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="font-bold text-2xl sm:text-3xl">Ready to try it?</h2>
+            <h2 className="text-2xl font-bold sm:text-3xl">Ready to try it?</h2>
             <div className="mt-8">
               <Link
-                className="inline-flex h-12 items-center gap-3 rounded-full border border-gray-900 bg-gray-900 px-6 font-semibold text-base text-white shadow-lg transition hover:bg-gray-800 dark:border-white/15 dark:bg-white/[0.06] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_36px_rgba(255,255,255,0.08)] dark:hover:border-white/25 dark:hover:bg-white/[0.1]"
+                className="inline-flex h-12 items-center gap-3 rounded-full border border-gray-900 bg-gray-900 px-6 text-base font-semibold text-white shadow-lg transition hover:bg-gray-800 dark:border-white/15 dark:bg-white/[0.06] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_36px_rgba(255,255,255,0.08)] dark:hover:border-white/25 dark:hover:bg-white/[0.1]"
                 href="/docs/ai/agent-workflow"
               >
                 <Download className="size-5" />

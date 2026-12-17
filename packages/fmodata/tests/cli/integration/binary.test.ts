@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
-const CLI_PATH = resolve(__dirname, "../../../dist/cli/index.js");
+const CLI_PATH = resolve(import.meta.dirname, "../../../dist/cli/index.js");
 
 describe("CLI binary integration", () => {
   it("dist/cli/index.js exists after build", () => {

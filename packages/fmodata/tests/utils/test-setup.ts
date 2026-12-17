@@ -5,12 +5,11 @@
  * for use across test files. Based on e2e.test.ts schemas.
  */
 
+import type { FieldBuilder, InferTableSchema } from "@proofkit/fmodata";
 import {
   dateField,
-  type FieldBuilder,
   FMServerConnection,
   fmTableOccurrence,
-  type InferTableSchema,
   numberField,
   textField,
   timestampField,

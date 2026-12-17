@@ -1,5 +1,6 @@
 import type { StandardSchemaV1 } from "@standard-schema/spec";
-import buildQuery, { type QueryOptions } from "odata-query";
+import type { QueryOptions } from "odata-query";
+import buildQuery from "odata-query";
 import type { InternalLogger } from "../../logger";
 import { FMTable, getBaseTableConfig, getNavigationPaths, getTableName } from "../../orm/table";
 import type { ExpandValidationConfig } from "../../validation";

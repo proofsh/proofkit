@@ -1,12 +1,11 @@
 import Script from "next/script";
 import { createElement } from "react";
-
+import type { FmBridgeOptions as InternalFmBridgeOptions } from "./fm-bridge.js";
 import {
   buildMockScriptUrl,
   buildNoConnectedFilesRuntimeScript,
   defaultFmMcpBaseUrl,
   discoverConnectedFileName,
-  type FmBridgeOptions as InternalFmBridgeOptions,
   resolveWsUrl,
   trimToNull,
 } from "./fm-bridge.js";
@@ -14,12 +13,12 @@ import {
 export interface FmBridgeOptions extends InternalFmBridgeOptions {}
 
 export interface NextFmBridgeScriptProps {
-  strategy: "beforeInteractive";
-  src?: string;
-  id?: string;
   dangerouslySetInnerHTML?: {
     __html: string;
   };
+  id?: string;
+  src?: string;
+  strategy: "beforeInteractive";
 }
 
 export interface ResolvedFmBridgeScriptProps {

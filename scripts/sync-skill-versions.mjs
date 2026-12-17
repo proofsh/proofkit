@@ -42,11 +42,13 @@ for (const packageDir of packageDirs) {
     for (const skillFile of skillFiles) {
       const content = readFileSync(skillFile, "utf8");
       const nextContent = content.replace(
-        /^  library_version:\s*"[^"]*"$/m,
+        /^ {2}library_version:\s*"[^"]*"$/m,
         `  library_version: "${packageJson.version}"`,
       );
 
-      if (nextContent === content) continue;
+      if (nextContent === content) {
+        continue;
+      }
 
       writeFileSync(skillFile, nextContent);
       updatedCount += 1;

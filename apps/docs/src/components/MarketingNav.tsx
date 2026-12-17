@@ -59,7 +59,7 @@ export function MarketingNav({ variant = "light" }: MarketingNavProps) {
           {primaryNavLinks.map((link) => (
             <Link
               className={cn(
-                "whitespace-nowrap font-medium text-sm transition",
+                "text-sm font-medium whitespace-nowrap transition",
                 isDark
                   ? "text-white/55 hover:text-white"
                   : "text-gray-500 hover:text-gray-900 dark:text-white/55 dark:hover:text-white",
@@ -108,7 +108,7 @@ function NavPopover({ isDark, label, links }: { isDark: boolean; label: string; 
     <Popover>
       <PopoverTrigger
         className={cn(
-          "inline-flex items-center gap-1.5 whitespace-nowrap font-medium text-sm transition",
+          "inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap transition",
           isDark
             ? "text-white/55 hover:text-white"
             : "text-gray-500 hover:text-gray-900 dark:text-white/55 dark:hover:text-white",
@@ -168,7 +168,7 @@ function NavMenuList({ isDark, links, navSurface }: { isDark: boolean; links: ty
         <PopoverClose asChild key={link.href}>
           <Link
             className={cn(
-              "rounded-lg px-3 py-2 font-medium text-sm transition",
+              "rounded-lg px-3 py-2 text-sm font-medium transition",
               isDark
                 ? "text-white/70 hover:bg-white/10 hover:text-white"
                 : "text-gray-600 hover:bg-gray-100 hover:text-gray-950 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white",

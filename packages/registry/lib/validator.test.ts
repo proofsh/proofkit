@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { isValidRegistryTemplate, type ValidationContext, validateTemplateMetadata } from "./validator.js";
+import type { ValidationContext } from "./validator.js";
+import { isValidRegistryTemplate, validateTemplateMetadata } from "./validator.js";
 
 // Mock fs module
 vi.mock("fs");
@@ -185,9 +186,7 @@ describe("validator", () => {
       };
 
       // Mock that react-email template exists
-      mockedFs.existsSync.mockImplementation((filePath) => {
-        return filePath === "/mock/templates/react-email/_meta.ts";
-      });
+      mockedFs.existsSync.mockImplementation((filePath) => filePath === "/mock/templates/react-email/_meta.ts");
 
       expect(() => validateTemplateMetadata(metaWithProofkitDeps, mockContext)).not.toThrow();
     });
@@ -226,9 +225,7 @@ describe("validator", () => {
       };
 
       // Mock that email/generic template exists
-      mockedFs.existsSync.mockImplementation((filePath) => {
-        return filePath === "/mock/templates/email/generic/_meta.ts";
-      });
+      mockedFs.existsSync.mockImplementation((filePath) => filePath === "/mock/templates/email/generic/_meta.ts");
 
       expect(() => validateTemplateMetadata(metaWithRegistryDeps, mockContext)).not.toThrow();
     });

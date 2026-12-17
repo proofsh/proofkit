@@ -1,7 +1,9 @@
 "use client";
 
-import { cva, type VariantProps } from "class-variance-authority";
-import { createContext, type HTMLAttributes, useContext } from "react";
+import type { VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
+import type { HTMLAttributes } from "react";
+import { createContext, useContext } from "react";
 import { cn } from "@/lib/utils";
 
 // Define CardContext
@@ -23,10 +25,10 @@ const useCardContext = () => {
 };
 
 // Variants
-const cardVariants = cva("flex flex-col items-stretch rounded-xl text-card-foreground", {
+const cardVariants = cva("text-card-foreground flex flex-col items-stretch rounded-xl", {
   variants: {
     variant: {
-      default: "black/5 border border-border bg-card shadow-xs",
+      default: "black/5 border-border bg-card border shadow-xs",
       accent: "bg-muted p-1 shadow-xs",
     },
   },
@@ -51,7 +53,7 @@ const cardContentVariants = cva("grow p-5", {
   variants: {
     variant: {
       default: "",
-      accent: "rounded-t-xl bg-card [&:last-child]:rounded-b-xl",
+      accent: "bg-card rounded-t-xl [&:last-child]:rounded-b-xl",
     },
   },
   defaultVariants: {
@@ -63,7 +65,7 @@ const cardTableVariants = cva("grid grow", {
   variants: {
     variant: {
       default: "",
-      accent: "rounded-xl bg-card",
+      accent: "bg-card rounded-xl",
     },
   },
   defaultVariants: {
@@ -75,7 +77,7 @@ const cardFooterVariants = cva("flex min-h-14 items-center px-5", {
   variants: {
     variant: {
       default: "border-border border-t",
-      accent: "mt-[2px] rounded-b-xl bg-card",
+      accent: "bg-card mt-[2px] rounded-b-xl",
     },
   },
   defaultVariants: {
@@ -132,7 +134,7 @@ function CardToolbar({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
 function CardTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn("font-semibold text-base leading-none tracking-tight", className)}
+      className={cn("text-base leading-none font-semibold tracking-tight", className)}
       data-slot="card-title"
       {...props}
     />

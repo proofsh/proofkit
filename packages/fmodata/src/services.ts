@@ -42,9 +42,9 @@ export const HttpClient = Context.Service<HttpClient>("@proofkit/fmodata/HttpCli
 export interface ODataConfig {
   readonly baseUrl: string;
   readonly databaseName: string;
+  readonly includeSpecialColumns: boolean;
   readonly normalizeDatabaseName: boolean;
   readonly useEntityIds: boolean;
-  readonly includeSpecialColumns: boolean;
 }
 
 export const ODataConfig = Context.Service<ODataConfig>("@proofkit/fmodata/ODataConfig");

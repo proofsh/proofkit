@@ -4,10 +4,10 @@ const TRAILING_SLASH_PATTERN = /\/$/;
 const CONNECTED_FILES_TIMEOUT_MS = 5000;
 
 export interface FmBridgeOptions {
+  debug?: boolean;
   fileName?: string;
   fmMcpBaseUrl?: string;
   wsUrl?: string;
-  debug?: boolean;
 }
 
 export const defaultFmMcpBaseUrl = "http://localhost:1365";
@@ -160,13 +160,11 @@ export const buildNoConnectedFilesRuntimeScript = (baseUrl: string): string => {
 `.trim();
 };
 
-export const buildNoConnectedFilesScriptTag = (baseUrl: string): HtmlTagDescriptor => {
-  return {
-    tag: "script",
-    injectTo: "head-prepend",
-    children: buildNoConnectedFilesRuntimeScript(baseUrl),
-  };
-};
+export const buildNoConnectedFilesScriptTag = (baseUrl: string): HtmlTagDescriptor => ({
+  tag: "script",
+  injectTo: "head-prepend",
+  children: buildNoConnectedFilesRuntimeScript(baseUrl),
+});
 
 export const fmBridge = (options: FmBridgeOptions = {}): Plugin => {
   const baseUrl = trimToNull(options.fmMcpBaseUrl) ?? defaultFmMcpBaseUrl;

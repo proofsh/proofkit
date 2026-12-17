@@ -18,20 +18,20 @@ import type {
   ODataFieldResponse,
   Result,
 } from "../types";
+import type { ExpandConfig, ExpandedRelations } from "./builders/index";
 import {
   buildSelectExpandQueryString,
   cloneRecordReadBuilderState,
   createInitialRecordReadBuilderState,
   createODataRequest,
   ExpandBuilder,
-  type ExpandConfig,
-  type ExpandedRelations,
   mergeExecuteOptions,
   processRecordResponse,
   processSelectWithRenames,
   resolveTableId,
 } from "./builders/index";
-import { buildRecordPath, type RecordLocator } from "./builders/mutation-helpers";
+import type { RecordLocator } from "./builders/mutation-helpers";
+import { buildRecordPath } from "./builders/mutation-helpers";
 import { parseErrorResponse } from "./error-parser";
 import type { FFetchRequestOptions } from "./fetch-options";
 import type { ResolveExpandedRelations, SystemColumnsFromOption, SystemColumnsOption } from "./query/types";
@@ -323,7 +323,7 @@ export class RecordBuilder<
     mutableBuilder.readState = cloneRecordReadBuilderState(this.readState, {
       selectedFields: "selectedFields" in changes ? changes.selectedFields : this.selectedFields,
       fieldMapping: "fieldMapping" in changes ? changes.fieldMapping : this.fieldMapping,
-      systemColumns: changes.systemColumns !== undefined ? changes.systemColumns : this.systemColumns,
+      systemColumns: changes.systemColumns === undefined ? this.systemColumns : changes.systemColumns,
       expandConfigs: this.expandConfigs,
     });
     // Preserve navigation context

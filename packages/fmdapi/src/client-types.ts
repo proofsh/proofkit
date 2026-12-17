@@ -31,9 +31,9 @@ export type UpdatePortalsWithIds<U extends GenericPortalData = GenericPortalData
 
 export interface FMRecord<T extends FieldData = FieldData, U extends GenericPortalData = GenericPortalData> {
   fieldData: T;
-  recordId: string;
   modId: string;
   portalData: PortalsWithIds<U>;
+  recordId: string;
 }
 
 export interface ScriptParams {
@@ -88,12 +88,12 @@ export type DeleteParams = ScriptParams;
 export type DeleteResponse = ScriptResponse;
 
 export interface RangeParams {
-  offset?: number;
   limit?: number;
+  offset?: number;
 }
 export interface RangeParamsRaw {
-  _offset?: number;
   _limit?: number;
+  _offset?: number;
 }
 
 export type PortalRanges<U extends GenericPortalData = GenericPortalData> = Partial<{ [key in keyof U]: RangeParams }>;
@@ -160,8 +160,8 @@ export interface LayoutMetadataResponse {
   valueLists?: ValueList[];
 }
 export interface ProductInfoMetadataResponse {
-  name: string;
   dateFormat: string;
+  name: string;
   timeFormat: string;
   timeStampFormat: string;
 }
@@ -172,19 +172,19 @@ export interface DatabaseMetadataResponse {
 }
 
 export interface FieldMetaData {
-  name: string;
-  type: "normal" | "calculation" | "summary";
-  displayType: "editText" | "popupList" | "popupMenu" | "checkBox" | "calendar" | "radioButtons" | "secureText";
-  result: "text" | "number" | "date" | "time" | "timeStamp" | "container";
-  global: boolean;
   autoEnter: boolean;
+  displayType: "editText" | "popupList" | "popupMenu" | "checkBox" | "calendar" | "radioButtons" | "secureText";
   fourDigitYear: boolean;
-  maxRepeat: number;
+  global: boolean;
   maxCharacters: number;
+  maxRepeat: number;
+  name: string;
   notEmpty: boolean;
   numeric: boolean;
   repetitions: number;
+  result: "text" | "number" | "date" | "time" | "timeStamp" | "container";
   timeOfDay: boolean;
+  type: "normal" | "calculation" | "summary";
   valueList?: string;
 }
 
@@ -225,14 +225,14 @@ export interface Layout {
  */
 export interface LayoutsFolder {
   /**
-   * The name of the folder
-   */
-  name: string;
-  isFolder: boolean;
-  /**
    * A list of the Layout or LayoutsFolder objects in the folder.
    */
   folderLayoutNames?: LayoutOrFolder[];
+  isFolder: boolean;
+  /**
+   * The name of the folder
+   */
+  name: string;
 }
 
 export type LayoutOrFolder = Layout | LayoutsFolder;
@@ -247,19 +247,19 @@ export interface ScriptsMetadataResponse {
   scripts: ScriptOrFolder[];
 }
 interface Script {
-  name: string;
   isFolder: false;
+  name: string;
 }
 interface ScriptFolder {
-  name: string;
-  isFolder: true;
   folderScriptNames: ScriptOrFolder[];
+  isFolder: true;
+  name: string;
 }
 export type ScriptOrFolder = Script | ScriptFolder;
 
 export interface RawFMResponse<T = unknown> {
-  response?: T;
   messages?: [{ code: string }];
+  response?: T;
 }
 
 export class FileMakerError extends Error {

@@ -6,14 +6,14 @@ import { parse } from "jsonc-parser";
 import { typegenConfig } from "../types";
 
 export interface ApiContext {
-  cwd: string;
   configPath: string;
+  cwd: string;
 }
 
 export interface ApiResponse {
-  status: number;
-  headers: Record<string, string>;
   body: string;
+  headers: Record<string, string>;
+  status: number;
 }
 
 export async function handleApiRequest(req: IncomingMessage, url: URL, context: ApiContext): Promise<ApiResponse> {

@@ -54,24 +54,24 @@ const statusReason = (status: unknown): string => {
 };
 
 export interface FmMcpAdapterOptions {
+  /** Timeout for /authorizeSession. Defaults to 125 seconds. */
+  authorizationTimeoutMs?: number;
   /** Base URL of the local FM MCP server (e.g. "http://localhost:3000") */
   baseUrl: string;
+  /** Client description shown in FileMaker authorization prompts. */
+  clientDescription?: string;
+  /** Client name shown in FileMaker authorization prompts. Defaults to FM_MCP_CLIENT_NAME or "ProofKit Typegen". */
+  clientName?: string;
   /** Name of the connected FileMaker file */
   connectedFileName: string;
+  /** If true, do not open FileMaker interactive authorization after a 401. */
+  disableInteractiveAuthorization?: boolean;
+  /** Idle timeout requested for authorized sessions. Defaults to 3600 seconds. */
+  idleTimeoutSeconds?: number;
   /** Name of the FM script that executes Data API calls. Defaults to "PK_execute_data_api" */
   scriptName?: string;
   /** Session ID sent to the bridge. Defaults to FM_MCP_SESSION_ID or a random ID. */
   sessionId?: string;
-  /** Client name shown in FileMaker authorization prompts. Defaults to FM_MCP_CLIENT_NAME or "ProofKit Typegen". */
-  clientName?: string;
-  /** Client description shown in FileMaker authorization prompts. */
-  clientDescription?: string;
-  /** Idle timeout requested for authorized sessions. Defaults to 3600 seconds. */
-  idleTimeoutSeconds?: number;
-  /** Timeout for /authorizeSession. Defaults to 125 seconds. */
-  authorizationTimeoutMs?: number;
-  /** If true, do not open FileMaker interactive authorization after a 401. */
-  disableInteractiveAuthorization?: boolean;
 }
 
 export class FmMcpAdapter implements Adapter {
@@ -282,72 +282,65 @@ export class FmMcpAdapter implements Adapter {
     return (await res.json()) as Record<string, unknown>;
   };
 
-  list = async (opts: ListOptions): Promise<GetResponse> => {
-    return (await this.request({
+  list = async (opts: ListOptions): Promise<GetResponse> =>
+    (await this.request({
       body: opts.data,
       layout: opts.layout,
       timeout: opts.timeout,
       fetchOptions: opts.fetch,
     })) as GetResponse;
-  };
 
-  get = async (opts: GetOptions): Promise<GetResponse> => {
-    return (await this.request({
+  get = async (opts: GetOptions): Promise<GetResponse> =>
+    (await this.request({
       body: opts.data,
       layout: opts.layout,
       timeout: opts.timeout,
       fetchOptions: opts.fetch,
     })) as GetResponse;
-  };
 
-  find = async (opts: FindOptions): Promise<GetResponse> => {
-    return (await this.request({
+  find = async (opts: FindOptions): Promise<GetResponse> =>
+    (await this.request({
       body: opts.data,
       layout: opts.layout,
       timeout: opts.timeout,
       fetchOptions: opts.fetch,
     })) as GetResponse;
-  };
 
-  create = async (opts: CreateOptions): Promise<CreateResponse> => {
-    return (await this.request({
+  create = async (opts: CreateOptions): Promise<CreateResponse> =>
+    (await this.request({
       action: "create",
       body: opts.data,
       layout: opts.layout,
       timeout: opts.timeout,
       fetchOptions: opts.fetch,
     })) as CreateResponse;
-  };
 
-  update = async (opts: UpdateOptions): Promise<UpdateResponse> => {
-    return (await this.request({
+  update = async (opts: UpdateOptions): Promise<UpdateResponse> =>
+    (await this.request({
       action: "update",
       body: opts.data,
       layout: opts.layout,
       timeout: opts.timeout,
       fetchOptions: opts.fetch,
     })) as UpdateResponse;
-  };
 
-  delete = async (opts: DeleteOptions): Promise<DeleteResponse> => {
-    return (await this.request({
+  delete = async (opts: DeleteOptions): Promise<DeleteResponse> =>
+    (await this.request({
       action: "delete",
       body: opts.data,
       layout: opts.layout,
       timeout: opts.timeout,
       fetchOptions: opts.fetch,
     })) as DeleteResponse;
-  };
 
-  layoutMetadata = async (opts: LayoutMetadataOptions): Promise<LayoutMetadataResponse> => {
-    return (await this.request({
+  layoutMetadata = async (opts: LayoutMetadataOptions): Promise<LayoutMetadataResponse> =>
+    (await this.request({
       action: "metaData",
       layout: opts.layout,
       body: {},
       timeout: opts.timeout,
       fetchOptions: opts.fetch,
     })) as LayoutMetadataResponse;
-  };
 
   executeScript = async (opts: ExecuteScriptOptions): Promise<ScriptResponse> => {
     const raw = await this.postCallScript({

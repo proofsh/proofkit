@@ -1,6 +1,7 @@
 import { AlertTriangle, Loader2 } from "lucide-react";
 import { useMemo, useState } from "react";
-import { type Path, useFormContext } from "react-hook-form";
+import type { Path } from "react-hook-form";
+import { useFormContext } from "react-hook-form";
 import { Button, ButtonArrow } from "@/components/ui/button";
 import {
   Command,
@@ -73,7 +74,7 @@ export function TableSelector({ configIndex, path }: { configIndex: number; path
                     {(() => {
                       if (isLoading) {
                         return (
-                          <div className="py-6 text-center text-muted-foreground text-sm">
+                          <div className="text-muted-foreground py-6 text-center text-sm">
                             <Loader2 className="mx-auto mb-2 h-4 w-4 animate-spin" />
                             Loading tables...
                           </div>
@@ -81,7 +82,7 @@ export function TableSelector({ configIndex, path }: { configIndex: number; path
                       }
                       if (isError) {
                         return (
-                          <div className="space-y-2 px-4 py-6 text-destructive text-sm">
+                          <div className="text-destructive space-y-2 px-4 py-6 text-sm">
                             <div className="flex items-start gap-2">
                               <AlertTriangle className="mt-0.5 h-4 w-4 flex-shrink-0" />
                               <div className="flex-1">

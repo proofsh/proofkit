@@ -33,12 +33,12 @@ import { cn } from "@/lib/utils";
 interface DataGridColumnHeaderProps<TData extends RowData, TValue extends CellData>
   extends HTMLAttributes<HTMLDivElement> {
   column: Column<DataGridFeatures, TData, TValue>;
-  title?: string;
+  customActions?: ReactNode;
+  filter?: ReactNode;
   icon?: ReactNode;
   pinnable?: boolean;
-  filter?: ReactNode;
+  title?: string;
   visibility?: boolean;
-  customActions?: ReactNode;
 }
 
 function DataGridColumnHeader<TData extends RowData, TValue extends CellData>({
@@ -82,201 +82,191 @@ function DataGridColumnHeader<TData extends RowData, TValue extends CellData>({
     return currentIndex < currentOrder.length - 1;
   };
 
-  const headerLabel = () => {
-    return (
-      <div
-        className={cn(
-          "inline-flex h-full items-center gap-1.5 font-normal text-[0.8125rem] text-secondary-foreground/80 leading-[calc(1.125/0.8125)] [&_svg]:size-3.5 [&_svg]:opacity-60",
-          className,
-        )}
-      >
-        {icon && icon}
-        {title}
-      </div>
-    );
-  };
+  const headerLabel = () => (
+    <div
+      className={cn(
+        "text-secondary-foreground/80 inline-flex h-full items-center gap-1.5 text-[0.8125rem] leading-[calc(1.125/0.8125)] font-normal [&_svg]:size-3.5 [&_svg]:opacity-60",
+        className,
+      )}
+    >
+      {icon && icon}
+      {title}
+    </div>
+  );
 
-  const headerButton = () => {
-    return (
-      <Button
-        className={cn(
-          "-ms-2 h-7 rounded-md px-2 font-normal text-secondary-foreground/80 hover:bg-secondary hover:text-foreground data-[state=open]:bg-secondary data-[state=open]:text-foreground",
-          className,
-        )}
-        disabled={isLoading || recordCount === 0}
-        onClick={(e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          const isSorted = column.getIsSorted();
-          if (isSorted === "asc") {
-            column.toggleSorting(true);
-          } else if (isSorted === "desc") {
-            column.clearSorting();
-          } else {
-            column.toggleSorting(false);
+  const headerButton = () => (
+    <Button
+      className={cn(
+        "text-secondary-foreground/80 hover:bg-secondary hover:text-foreground data-[state=open]:bg-secondary data-[state=open]:text-foreground -ms-2 h-7 rounded-md px-2 font-normal",
+        className,
+      )}
+      disabled={isLoading || recordCount === 0}
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const isSorted = column.getIsSorted();
+        if (isSorted === "asc") {
+          column.toggleSorting(true);
+        } else if (isSorted === "desc") {
+          column.clearSorting();
+        } else {
+          column.toggleSorting(false);
+        }
+      }}
+      type="button"
+      variant="ghost"
+    >
+      {icon && icon}
+      {title}
+
+      {column.getCanSort() &&
+        (() => {
+          const sorted = column.getIsSorted();
+          if (sorted === "desc") {
+            return <ArrowDown className="mt-px size-[0.7rem]!" />;
           }
-        }}
-        type="button"
-        variant="ghost"
-      >
-        {icon && icon}
-        {title}
+          if (sorted === "asc") {
+            return <ArrowUp className="mt-px size-[0.7rem]!" />;
+          }
+          return <ChevronsUpDown className="mt-px size-[0.7rem]!" />;
+        })()}
+    </Button>
+  );
 
-        {column.getCanSort() &&
-          (() => {
-            const sorted = column.getIsSorted();
-            if (sorted === "desc") {
-              return <ArrowDown className="mt-px size-[0.7rem]!" />;
-            }
-            if (sorted === "asc") {
-              return <ArrowUp className="mt-px size-[0.7rem]!" />;
-            }
-            return <ChevronsUpDown className="mt-px size-[0.7rem]!" />;
-          })()}
-      </Button>
-    );
-  };
+  const headerPin = () => (
+    <Button
+      aria-label={`Unpin ${title} column`}
+      className="-me-1 size-7 rounded-md"
+      mode="icon"
+      onClick={() => column.pin(false)}
+      size="sm"
+      title={`Unpin ${title} column`}
+      variant="ghost"
+    >
+      <PinOff aria-hidden="true" className="size-3.5! opacity-50!" />
+    </Button>
+  );
 
-  const headerPin = () => {
-    return (
-      <Button
-        aria-label={`Unpin ${title} column`}
-        className="-me-1 size-7 rounded-md"
-        mode="icon"
-        onClick={() => column.pin(false)}
-        size="sm"
-        title={`Unpin ${title} column`}
-        variant="ghost"
-      >
-        <PinOff aria-hidden="true" className="size-3.5! opacity-50!" />
-      </Button>
-    );
-  };
+  const headerControls = () => (
+    <div className="flex h-full items-center justify-between gap-1.5">
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>{headerButton()}</DropdownMenuTrigger>
+        <DropdownMenuContent align="start" className="w-40">
+          {filter && <DropdownMenuLabel>{filter}</DropdownMenuLabel>}
 
-  const headerControls = () => {
-    return (
-      <div className="flex h-full items-center justify-between gap-1.5">
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>{headerButton()}</DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className="w-40">
-            {filter && <DropdownMenuLabel>{filter}</DropdownMenuLabel>}
+          {filter && (column.getCanSort() || column.getCanPin() || visibility) && <DropdownMenuSeparator />}
 
-            {filter && (column.getCanSort() || column.getCanPin() || visibility) && <DropdownMenuSeparator />}
+          {column.getCanSort() && (
+            <>
+              <DropdownMenuItem
+                disabled={!column.getCanSort()}
+                onClick={() => {
+                  if (column.getIsSorted() === "asc") {
+                    column.clearSorting();
+                  } else {
+                    column.toggleSorting(false);
+                  }
+                }}
+              >
+                <ArrowUp className="size-3.5!" />
+                <span className="grow">Asc</span>
+                {column.getIsSorted() === "asc" && <Check className="text-primary size-4 opacity-100!" />}
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                disabled={!column.getCanSort()}
+                onClick={() => {
+                  if (column.getIsSorted() === "desc") {
+                    column.clearSorting();
+                  } else {
+                    column.toggleSorting(true);
+                  }
+                }}
+              >
+                <ArrowDown className="size-3.5!" />
+                <span className="grow">Desc</span>
+                {column.getIsSorted() === "desc" && <Check className="text-primary size-4 opacity-100!" />}
+              </DropdownMenuItem>
+            </>
+          )}
 
-            {column.getCanSort() && (
-              <>
-                <DropdownMenuItem
-                  disabled={!column.getCanSort()}
-                  onClick={() => {
-                    if (column.getIsSorted() === "asc") {
-                      column.clearSorting();
-                    } else {
-                      column.toggleSorting(false);
-                    }
-                  }}
-                >
-                  <ArrowUp className="size-3.5!" />
-                  <span className="grow">Asc</span>
-                  {column.getIsSorted() === "asc" && <Check className="size-4 text-primary opacity-100!" />}
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  disabled={!column.getCanSort()}
-                  onClick={() => {
-                    if (column.getIsSorted() === "desc") {
-                      column.clearSorting();
-                    } else {
-                      column.toggleSorting(true);
-                    }
-                  }}
-                >
-                  <ArrowDown className="size-3.5!" />
-                  <span className="grow">Desc</span>
-                  {column.getIsSorted() === "desc" && <Check className="size-4 text-primary opacity-100!" />}
-                </DropdownMenuItem>
-              </>
-            )}
+          {(filter || column.getCanSort()) && (column.getCanSort() || column.getCanPin() || visibility) && (
+            <DropdownMenuSeparator />
+          )}
 
-            {(filter || column.getCanSort()) && (column.getCanSort() || column.getCanPin() || visibility) && (
+          {props.tableLayout?.columnsPinnable && column.getCanPin() && (
+            <>
+              <DropdownMenuItem onClick={() => column.pin(column.getIsPinned() === "start" ? false : "start")}>
+                <ArrowLeftToLine aria-hidden="true" className="size-3.5!" />
+                <span className="grow">Pin to left</span>
+                {column.getIsPinned() === "start" && <Check className="text-primary size-4 opacity-100!" />}
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => column.pin(column.getIsPinned() === "end" ? false : "end")}>
+                <ArrowRightToLine aria-hidden="true" className="size-3.5!" />
+                <span className="grow">Pin to right</span>
+                {column.getIsPinned() === "end" && <Check className="text-primary size-4 opacity-100!" />}
+              </DropdownMenuItem>
+            </>
+          )}
+
+          {props.tableLayout?.columnsMovable && (
+            <>
               <DropdownMenuSeparator />
-            )}
+              <DropdownMenuItem
+                disabled={!canMove("left") || column.getIsPinned() !== false}
+                onClick={() => moveColumn("left")}
+              >
+                <ArrowLeft aria-hidden="true" className="size-3.5!" />
+                <span>Move to Left</span>
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                disabled={!canMove("right") || column.getIsPinned() !== false}
+                onClick={() => moveColumn("right")}
+              >
+                <ArrowRight aria-hidden="true" className="size-3.5!" />
+                <span>Move to Right</span>
+              </DropdownMenuItem>
+            </>
+          )}
 
-            {props.tableLayout?.columnsPinnable && column.getCanPin() && (
-              <>
-                <DropdownMenuItem onClick={() => column.pin(column.getIsPinned() === "start" ? false : "start")}>
-                  <ArrowLeftToLine aria-hidden="true" className="size-3.5!" />
-                  <span className="grow">Pin to left</span>
-                  {column.getIsPinned() === "start" && <Check className="size-4 text-primary opacity-100!" />}
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => column.pin(column.getIsPinned() === "end" ? false : "end")}>
-                  <ArrowRightToLine aria-hidden="true" className="size-3.5!" />
-                  <span className="grow">Pin to right</span>
-                  {column.getIsPinned() === "end" && <Check className="size-4 text-primary opacity-100!" />}
-                </DropdownMenuItem>
-              </>
-            )}
+          {props.tableLayout?.columnsVisibility &&
+            visibility &&
+            (column.getCanSort() || column.getCanPin() || filter || customActions) && <DropdownMenuSeparator />}
 
-            {props.tableLayout?.columnsMovable && (
-              <>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  disabled={!canMove("left") || column.getIsPinned() !== false}
-                  onClick={() => moveColumn("left")}
-                >
-                  <ArrowLeft aria-hidden="true" className="size-3.5!" />
-                  <span>Move to Left</span>
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  disabled={!canMove("right") || column.getIsPinned() !== false}
-                  onClick={() => moveColumn("right")}
-                >
-                  <ArrowRight aria-hidden="true" className="size-3.5!" />
-                  <span>Move to Right</span>
-                </DropdownMenuItem>
-              </>
-            )}
+          {customActions && customActions}
 
-            {props.tableLayout?.columnsVisibility &&
-              visibility &&
-              (column.getCanSort() || column.getCanPin() || filter || customActions) && <DropdownMenuSeparator />}
+          {props.tableLayout?.columnsVisibility && visibility && customActions && <DropdownMenuSeparator />}
 
-            {customActions && customActions}
-
-            {props.tableLayout?.columnsVisibility && visibility && customActions && <DropdownMenuSeparator />}
-
-            {props.tableLayout?.columnsVisibility && visibility && (
-              <DropdownMenuSub>
-                <DropdownMenuSubTrigger>
-                  <Settings2 className="size-3.5!" />
-                  <span>Columns</span>
-                </DropdownMenuSubTrigger>
-                <DropdownMenuPortal>
-                  <DropdownMenuSubContent>
-                    {table
-                      .getAllColumns()
-                      .filter((col) => typeof col.accessorFn !== "undefined" && col.getCanHide())
-                      .map((col) => {
-                        return (
-                          <DropdownMenuCheckboxItem
-                            checked={col.getIsVisible()}
-                            className="capitalize"
-                            key={col.id}
-                            onCheckedChange={(value) => col.toggleVisibility(!!value)}
-                            onSelect={(event) => event.preventDefault()}
-                          >
-                            {col.columnDef.meta?.headerTitle || col.id}
-                          </DropdownMenuCheckboxItem>
-                        );
-                      })}
-                  </DropdownMenuSubContent>
-                </DropdownMenuPortal>
-              </DropdownMenuSub>
-            )}
-          </DropdownMenuContent>
-        </DropdownMenu>
-        {props.tableLayout?.columnsPinnable && column.getCanPin() && column.getIsPinned() && headerPin()}
-      </div>
-    );
-  };
+          {props.tableLayout?.columnsVisibility && visibility && (
+            <DropdownMenuSub>
+              <DropdownMenuSubTrigger>
+                <Settings2 className="size-3.5!" />
+                <span>Columns</span>
+              </DropdownMenuSubTrigger>
+              <DropdownMenuPortal>
+                <DropdownMenuSubContent>
+                  {table
+                    .getAllColumns()
+                    .filter((col) => typeof col.accessorFn !== "undefined" && col.getCanHide())
+                    .map((col) => (
+                      <DropdownMenuCheckboxItem
+                        checked={col.getIsVisible()}
+                        className="capitalize"
+                        key={col.id}
+                        onCheckedChange={(value) => col.toggleVisibility(!!value)}
+                        onSelect={(event) => event.preventDefault()}
+                      >
+                        {col.columnDef.meta?.headerTitle || col.id}
+                      </DropdownMenuCheckboxItem>
+                    ))}
+                </DropdownMenuSubContent>
+              </DropdownMenuPortal>
+            </DropdownMenuSub>
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
+      {props.tableLayout?.columnsPinnable && column.getCanPin() && column.getIsPinned() && headerPin()}
+    </div>
+  );
 
   if (
     props.tableLayout?.columnsMovable ||

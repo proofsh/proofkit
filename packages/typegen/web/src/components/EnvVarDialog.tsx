@@ -223,7 +223,7 @@ export function EnvVarDialog({ index }: EnvVarDialogProps) {
         </DialogTrigger>
         {(hasUndefinedValues || hasCustomValues) && (
           <span
-            className={`pointer-events-none absolute -top-1 -right-1 z-50 flex h-5 w-5 items-center justify-center rounded-full font-semibold text-[10px] ${
+            className={`pointer-events-none absolute -top-1 -right-1 z-50 flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-semibold ${
               hasUndefinedValues ? "bg-destructive text-destructive-foreground" : "bg-primary text-primary-foreground"
             }`}
           >
@@ -235,7 +235,7 @@ export function EnvVarDialog({ index }: EnvVarDialogProps) {
         <DialogHeader>
           <DialogTitle>Custom Environment Variable Names</DialogTitle>
           <DialogDescription>
-            Enter the <span className="font-medium text-foreground">names</span> of the environment variables below, not
+            Enter the <span className="text-foreground font-medium">names</span> of the environment variables below, not
             the values
           </DialogDescription>
         </DialogHeader>
@@ -272,7 +272,7 @@ export function EnvVarDialog({ index }: EnvVarDialogProps) {
                   {/* OR Divider */}
                   <div className="flex items-center gap-3">
                     <Separator className="flex-1" />
-                    <span className="font-medium text-muted-foreground text-sm">OR</span>
+                    <span className="text-muted-foreground text-sm font-medium">OR</span>
                     <Separator className="flex-1" />
                   </div>
 
@@ -296,7 +296,7 @@ export function EnvVarDialog({ index }: EnvVarDialogProps) {
 
                   <div className="flex items-center gap-3">
                     <Separator className="flex-1" />
-                    <span className="font-medium text-muted-foreground text-sm">OR</span>
+                    <span className="text-muted-foreground text-sm font-medium">OR</span>
                     <Separator className="flex-1" />
                   </div>
 
@@ -330,7 +330,7 @@ export function EnvVarDialog({ index }: EnvVarDialogProps) {
             <AlertContent>
               <AlertDescription>
                 You will need to rerun the{" "}
-                <code className="rounded-md bg-muted px-1 py-0.5 font-mono">@proofkit/typegen ui</code> command if you
+                <code className="bg-muted rounded-md px-1 py-0.5 font-mono">@proofkit/typegen ui</code> command if you
                 change any environment variables.
               </AlertDescription>
             </AlertContent>
@@ -339,7 +339,7 @@ export function EnvVarDialog({ index }: EnvVarDialogProps) {
           {/* Test Connection Section */}
           <div className="space-y-3 border-t pt-4">
             <div className="flex items-center justify-between">
-              <h4 className="font-medium text-sm">Connection Status</h4>
+              <h4 className="text-sm font-medium">Connection Status</h4>
               <Button
                 disabled={testStatus === "pending"}
                 onClick={() => runTest()}

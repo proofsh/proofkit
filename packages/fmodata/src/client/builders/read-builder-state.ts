@@ -5,15 +5,15 @@ import type { NavigationConfig } from "../query/url-builder";
 import type { ExpandConfig } from "./shared-types";
 
 export interface QueryReadBuilderState<TSchema> {
-  queryOptions: Partial<QueryOptions<TSchema>>;
-  filterExpression?: FilterExpression;
   expandConfigs: ExpandConfig[];
-  singleMode: "exact" | "maybe" | false;
-  isCountMode: boolean;
-  includeCountMode: boolean;
   fieldMapping?: Record<string, string>;
-  systemColumns?: SystemColumnsOption;
+  filterExpression?: FilterExpression;
+  includeCountMode: boolean;
+  isCountMode: boolean;
   navigation?: NavigationConfig;
+  queryOptions: Partial<QueryOptions<TSchema>>;
+  singleMode: "exact" | "maybe" | false;
+  systemColumns?: SystemColumnsOption;
 }
 
 export function createInitialQueryReadBuilderState<TSchema>(): QueryReadBuilderState<TSchema> {
@@ -50,9 +50,9 @@ export function cloneQueryReadBuilderState<TSchema>(
 }
 
 export interface RecordReadBuilderState {
-  selectedFields?: string[];
   expandConfigs: ExpandConfig[];
   fieldMapping?: Record<string, string>;
+  selectedFields?: string[];
   systemColumns?: SystemColumnsOption;
 }
 

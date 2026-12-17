@@ -74,28 +74,28 @@ export function ReportingBuilder({ className, interactive = false }: ReportingBu
   };
 
   return (
-    <div className={cn("grid min-h-[620px] grid-cols-[275px_1fr_310px] bg-background", className)}>
-      <aside className="border-border border-r bg-muted/35 p-5">
+    <div className={cn("bg-background grid min-h-[620px] grid-cols-[275px_1fr_310px]", className)}>
+      <aside className="border-border bg-muted/35 border-r p-5">
         <Badge appearance="outline" className="border-[#D15ABB]/20 bg-[#D15ABB]/10 text-[#8b1f6a]" size="sm">
           Reporting
         </Badge>
-        <h3 className="mt-3 font-bold text-2xl tracking-tight">Reporting Builder</h3>
-        <p className="mt-1 text-muted-foreground text-sm">Saved views, metrics, and configurable charts.</p>
+        <h3 className="mt-3 text-2xl font-bold tracking-tight">Reporting Builder</h3>
+        <p className="text-muted-foreground mt-1 text-sm">Saved views, metrics, and configurable charts.</p>
 
         <div className="mt-6 space-y-3">
           {savedViews.map((view) => (
             <button
               className={cn(
-                "w-full rounded-2xl border border-border bg-background p-4 text-left shadow-sm transition",
+                "border-border bg-background w-full rounded-2xl border p-4 text-left shadow-sm transition",
                 interactive && "hover:border-[#D15ABB]/35",
-                selectedView.id === view.id && "border-[#D15ABB]/45 bg-card shadow-md",
+                selectedView.id === view.id && "bg-card border-[#D15ABB]/45 shadow-md",
               )}
               disabled={!interactive}
               key={view.id}
               onClick={() => setSelectedViewId(view.id)}
               type="button"
             >
-              <div className="font-semibold text-sm">{view.name}</div>
+              <div className="text-sm font-semibold">{view.name}</div>
               <div className="mt-2 flex items-center justify-between text-xs">
                 <span className="text-muted-foreground">Group: {view.groupBy}</span>
                 <Badge appearance="outline" size="sm" variant="secondary">
@@ -119,8 +119,8 @@ export function ReportingBuilder({ className, interactive = false }: ReportingBu
       <section className="p-6">
         <div className="flex items-start justify-between gap-6">
           <div>
-            <h3 className="font-bold text-3xl tracking-tight">{selectedView.name}</h3>
-            <p className="mt-1 text-muted-foreground text-sm">
+            <h3 className="text-3xl font-bold tracking-tight">{selectedView.name}</h3>
+            <p className="text-muted-foreground mt-1 text-sm">
               Grouped by {selectedView.groupBy} - showing {selectedView.metric.toLowerCase()}
             </p>
           </div>
@@ -151,18 +151,18 @@ export function ReportingBuilder({ className, interactive = false }: ReportingBu
           <Metric label="Avg. margin" value={`${averageMargin}%`} />
         </div>
 
-        <div className="mt-5 rounded-[1.75rem] border border-border bg-card p-5 shadow-sm">
+        <div className="border-border bg-card mt-5 rounded-[1.75rem] border p-5 shadow-sm">
           <div className="flex items-center justify-between gap-4">
             <div>
               <h4 className="font-semibold">Chart block</h4>
               <p className="text-muted-foreground text-sm">Switch views and configure output.</p>
             </div>
-            <div className="flex rounded-full border border-border bg-background p-1">
+            <div className="border-border bg-background flex rounded-full border p-1">
               {chartTypes.map((type) => (
                 <button
                   aria-label={`${type.label} chart`}
                   className={cn(
-                    "rounded-full px-3 py-2 text-muted-foreground transition",
+                    "text-muted-foreground rounded-full px-3 py-2 transition",
                     chartType === type.id && "bg-[#D15ABB] text-white",
                   )}
                   disabled={!interactive}
@@ -179,8 +179,8 @@ export function ReportingBuilder({ className, interactive = false }: ReportingBu
           <ReportVisualization chartType={chartType} rows={sortedRows} />
         </div>
 
-        <div className="mt-5 rounded-2xl border border-border bg-card shadow-sm">
-          <div className="grid grid-cols-[1.3fr_0.8fr_0.8fr_0.8fr] border-border border-b bg-muted/35 px-4 py-3 font-medium text-[0.68rem] text-muted-foreground uppercase tracking-[0.16em]">
+        <div className="border-border bg-card mt-5 rounded-2xl border shadow-sm">
+          <div className="border-border bg-muted/35 text-muted-foreground grid grid-cols-[1.3fr_0.8fr_0.8fr_0.8fr] border-b px-4 py-3 text-[0.68rem] font-medium tracking-[0.16em] uppercase">
             <span>Group</span>
             <span>Revenue</span>
             <span>Jobs</span>
@@ -188,7 +188,7 @@ export function ReportingBuilder({ className, interactive = false }: ReportingBu
           </div>
           {sortedRows.map((row) => (
             <div
-              className="grid grid-cols-[1.3fr_0.8fr_0.8fr_0.8fr] items-center border-border border-b px-4 py-3 text-sm last:border-b-0"
+              className="border-border grid grid-cols-[1.3fr_0.8fr_0.8fr_0.8fr] items-center border-b px-4 py-3 text-sm last:border-b-0"
               key={row.label}
             >
               <span className="font-semibold">{row.label}</span>
@@ -200,9 +200,9 @@ export function ReportingBuilder({ className, interactive = false }: ReportingBu
         </div>
       </section>
 
-      <aside className="border-border border-l bg-muted/35 p-5">
-        <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
-          <div className="flex items-center gap-2 font-semibold text-sm">
+      <aside className="border-border bg-muted/35 border-l p-5">
+        <div className="border-border bg-card rounded-2xl border p-5 shadow-sm">
+          <div className="flex items-center gap-2 text-sm font-semibold">
             <Settings2 className="size-4 text-[#8b1f6a]" />
             Report settings
           </div>
@@ -212,7 +212,7 @@ export function ReportingBuilder({ className, interactive = false }: ReportingBu
               {["This month", "This quarter", "Year to date"].map((range) => (
                 <button
                   className={cn(
-                    "rounded-full border border-border px-3 py-2 font-medium text-xs transition",
+                    "border-border rounded-full border px-3 py-2 text-xs font-medium transition",
                     dateRange === range
                       ? "bg-[#D15ABB] text-white"
                       : "bg-background text-muted-foreground hover:bg-muted",
@@ -228,18 +228,18 @@ export function ReportingBuilder({ className, interactive = false }: ReportingBu
             </SettingBlock>
 
             <button
-              className="flex w-full items-center justify-between rounded-2xl border border-border bg-background p-4 text-left"
+              className="border-border bg-background flex w-full items-center justify-between rounded-2xl border p-4 text-left"
               disabled={!interactive}
               onClick={() => setIncludeDrafts((current) => !current)}
               type="button"
             >
               <span>
-                <span className="block font-semibold text-sm">Include draft records</span>
-                <span className="mt-1 block text-muted-foreground text-xs">Toggle records not yet finalized.</span>
+                <span className="block text-sm font-semibold">Include draft records</span>
+                <span className="text-muted-foreground mt-1 block text-xs">Toggle records not yet finalized.</span>
               </span>
               <span
                 className={cn(
-                  "flex size-6 items-center justify-center rounded-md border border-border",
+                  "border-border flex size-6 items-center justify-center rounded-md border",
                   includeDrafts && "border-[#D15ABB] bg-[#D15ABB] text-white",
                 )}
               >
@@ -249,9 +249,9 @@ export function ReportingBuilder({ className, interactive = false }: ReportingBu
           </div>
         </div>
 
-        <div className="mt-4 rounded-2xl border border-border bg-card p-5 shadow-sm">
-          <div className="flex items-center gap-2 font-semibold text-sm">
-            <Filter className="size-4 text-muted-foreground" />
+        <div className="border-border bg-card mt-4 rounded-2xl border p-5 shadow-sm">
+          <div className="flex items-center gap-2 text-sm font-semibold">
+            <Filter className="text-muted-foreground size-4" />
             Output
           </div>
           <div className="mt-4 space-y-3 text-sm">
@@ -269,9 +269,9 @@ export function ReportingBuilder({ className, interactive = false }: ReportingBu
           </button>
         </div>
 
-        <div className="mt-4 rounded-2xl border border-border bg-card p-5 shadow-sm">
+        <div className="border-border bg-card mt-4 rounded-2xl border p-5 shadow-sm">
           <div className="text-muted-foreground text-sm">Last action</div>
-          <p className="mt-2 font-medium text-sm">{lastRun}</p>
+          <p className="mt-2 text-sm font-medium">{lastRun}</p>
         </div>
       </aside>
     </div>
@@ -280,9 +280,9 @@ export function ReportingBuilder({ className, interactive = false }: ReportingBu
 
 function Metric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-border bg-card p-4 shadow-sm">
+    <div className="border-border bg-card rounded-2xl border p-4 shadow-sm">
       <div className="text-muted-foreground text-sm">{label}</div>
-      <div className="mt-3 font-bold text-2xl">{value}</div>
+      <div className="mt-3 text-2xl font-bold">{value}</div>
     </div>
   );
 }
@@ -292,7 +292,7 @@ function ReportVisualization({ chartType, rows }: { chartType: ChartTypeId; rows
     return (
       <div className="mt-6 flex h-56 items-center justify-center">
         <div className="relative flex size-40 items-center justify-center rounded-full bg-[conic-gradient(#D15ABB_0_42%,#8b5cf6_42%_70%,#f59e0b_70%_86%,#10b981_86%_100%)]">
-          <div className="flex size-24 items-center justify-center rounded-full bg-card font-bold">100%</div>
+          <div className="bg-card flex size-24 items-center justify-center rounded-full font-bold">100%</div>
         </div>
       </div>
     );
@@ -300,7 +300,7 @@ function ReportVisualization({ chartType, rows }: { chartType: ChartTypeId; rows
 
   if (chartType === "line") {
     return (
-      <div className="mt-6 flex h-56 items-end gap-5 border-border border-b px-4">
+      <div className="border-border mt-6 flex h-56 items-end gap-5 border-b px-4">
         {rows.map((row, index) => (
           <div className="flex flex-1 flex-col items-center gap-2" key={row.label}>
             <div className="w-full rounded-t-xl bg-[#D15ABB]" style={{ height: `${70 + index * 24}px` }} />
@@ -316,7 +316,7 @@ function ReportVisualization({ chartType, rows }: { chartType: ChartTypeId; rows
       <div className="mt-6 grid gap-3">
         {rows.map((row) => (
           <div
-            className="flex items-center justify-between rounded-xl border border-border bg-background p-3 text-sm"
+            className="border-border bg-background flex items-center justify-between rounded-xl border p-3 text-sm"
             key={row.label}
           >
             <span className="font-medium">{row.label}</span>
@@ -328,11 +328,11 @@ function ReportVisualization({ chartType, rows }: { chartType: ChartTypeId; rows
   }
 
   return (
-    <div className="mt-6 flex h-56 items-end gap-4 border-border border-b px-4">
+    <div className="border-border mt-6 flex h-56 items-end gap-4 border-b px-4">
       {rows.map((row) => (
         <div className="flex flex-1 flex-col items-center gap-2" key={row.label}>
           <div className="w-full rounded-t-xl bg-[#D15ABB]" style={{ height: `${row.revenue / 260}px` }} />
-          <span className="max-w-20 truncate text-muted-foreground text-xs">{row.label.split(" ")[0]}</span>
+          <span className="text-muted-foreground max-w-20 truncate text-xs">{row.label.split(" ")[0]}</span>
         </div>
       ))}
     </div>
@@ -342,7 +342,7 @@ function ReportVisualization({ chartType, rows }: { chartType: ChartTypeId; rows
 function SettingBlock({ children, label }: { children: ReactNode; label: string }) {
   return (
     <div>
-      <div className="mb-2 font-medium text-muted-foreground text-xs uppercase tracking-[0.16em]">{label}</div>
+      <div className="text-muted-foreground mb-2 text-xs font-medium tracking-[0.16em] uppercase">{label}</div>
       <div className="flex flex-wrap gap-2">{children}</div>
     </div>
   );

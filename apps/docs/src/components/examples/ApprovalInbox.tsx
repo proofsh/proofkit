@@ -103,14 +103,14 @@ export function ApprovalInbox({ className, interactive = false }: ApprovalInboxP
   };
 
   return (
-    <div className={cn("grid min-h-[620px] grid-cols-[330px_1fr] bg-background", className)}>
-      <aside className="border-border border-r bg-muted/35 p-5">
+    <div className={cn("bg-background grid min-h-[620px] grid-cols-[330px_1fr]", className)}>
+      <aside className="border-border bg-muted/35 border-r p-5">
         <div className="flex items-center justify-between">
           <div>
             <Badge appearance="outline" className="border-[#D15ABB]/20 bg-[#D15ABB]/10 text-[#8b1f6a]" size="sm">
               Review queue
             </Badge>
-            <h3 className="mt-3 font-bold text-2xl tracking-tight">Approval Inbox</h3>
+            <h3 className="mt-3 text-2xl font-bold tracking-tight">Approval Inbox</h3>
           </div>
           <Badge appearance="light" size="md" variant="warning">
             {pendingCount} pending
@@ -124,9 +124,9 @@ export function ApprovalInbox({ className, interactive = false }: ApprovalInboxP
             return (
               <button
                 className={cn(
-                  "w-full rounded-2xl border border-border bg-background p-4 text-left shadow-sm transition",
-                  interactive && "hover:border-[#D15ABB]/35 hover:bg-card",
-                  selectedRequest.id === request.id && "border-[#D15ABB]/45 bg-card shadow-md",
+                  "border-border bg-background w-full rounded-2xl border p-4 text-left shadow-sm transition",
+                  interactive && "hover:bg-card hover:border-[#D15ABB]/35",
+                  selectedRequest.id === request.id && "bg-card border-[#D15ABB]/45 shadow-md",
                 )}
                 disabled={!interactive}
                 key={request.id}
@@ -135,8 +135,8 @@ export function ApprovalInbox({ className, interactive = false }: ApprovalInboxP
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <div className="font-semibold text-sm">{request.title}</div>
-                    <div className="mt-1 text-muted-foreground text-xs">{request.account}</div>
+                    <div className="text-sm font-semibold">{request.title}</div>
+                    <div className="text-muted-foreground mt-1 text-xs">{request.account}</div>
                   </div>
                   <StatusBadge decision={decision} fallback={request.status} />
                 </div>
@@ -158,7 +158,7 @@ export function ApprovalInbox({ className, interactive = false }: ApprovalInboxP
                 <ShieldCheck className="size-6" />
               </div>
               <div>
-                <h3 className="font-bold text-3xl tracking-tight">{selectedRequest.title}</h3>
+                <h3 className="text-3xl font-bold tracking-tight">{selectedRequest.title}</h3>
                 <p className="text-muted-foreground text-sm">
                   {selectedRequest.account} - requested by {selectedRequest.requester}
                 </p>
@@ -174,23 +174,23 @@ export function ApprovalInbox({ className, interactive = false }: ApprovalInboxP
             ["Risk", selectedRequest.risk],
             ["Submitted", selectedRequest.submitted],
           ].map(([label, value]) => (
-            <div className="rounded-2xl border border-border bg-card p-4 shadow-sm" key={label}>
+            <div className="border-border bg-card rounded-2xl border p-4 shadow-sm" key={label}>
               <div className="text-muted-foreground text-sm">{label}</div>
-              <div className="mt-3 font-bold text-2xl">{value}</div>
+              <div className="mt-3 text-2xl font-bold">{value}</div>
             </div>
           ))}
         </div>
 
         <div className="mt-5 grid grid-cols-[1fr_320px] gap-4">
           <div className="space-y-4">
-            <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+            <div className="border-border bg-card rounded-2xl border p-5 shadow-sm">
               <div className="flex items-center justify-between">
                 <h4 className="font-semibold">Request summary</h4>
                 <Badge appearance={selectedRequest.risk === "High" ? "outline" : "light"} size="sm" variant="warning">
                   {selectedRequest.risk} risk
                 </Badge>
               </div>
-              <p className="mt-3 text-muted-foreground text-sm leading-6">{selectedRequest.detail}</p>
+              <p className="text-muted-foreground mt-3 text-sm leading-6">{selectedRequest.detail}</p>
 
               <div className="mt-5 grid grid-cols-2 gap-3">
                 <PolicyCard label="Policy" value="Manager approval required" />
@@ -198,13 +198,13 @@ export function ApprovalInbox({ className, interactive = false }: ApprovalInboxP
               </div>
             </div>
 
-            <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+            <div className="border-border bg-card rounded-2xl border p-5 shadow-sm">
               <div className="flex items-center gap-2 font-semibold">
-                <MessageSquareText className="size-4 text-muted-foreground" />
+                <MessageSquareText className="text-muted-foreground size-4" />
                 Reviewer comment
               </div>
               <textarea
-                className="mt-4 min-h-28 w-full resize-none rounded-2xl border border-border bg-background p-4 text-sm outline-none transition focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
+                className="border-border bg-background mt-4 min-h-28 w-full resize-none rounded-2xl border p-4 text-sm transition outline-none focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
                 disabled={!interactive}
                 onChange={(event) => setComment(event.target.value)}
                 value={comment}
@@ -226,9 +226,9 @@ export function ApprovalInbox({ className, interactive = false }: ApprovalInboxP
           </div>
 
           <aside className="space-y-4">
-            <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+            <div className="border-border bg-card rounded-2xl border p-5 shadow-sm">
               <div className="font-semibold">Decision</div>
-              <p className="mt-2 text-muted-foreground text-sm leading-6">
+              <p className="text-muted-foreground mt-2 text-sm leading-6">
                 Approve or reject the request and write the decision back to FileMaker.
               </p>
               <div className="mt-5 grid gap-2">
@@ -250,7 +250,7 @@ export function ApprovalInbox({ className, interactive = false }: ApprovalInboxP
                     buttonVariants({ variant: "outline" }),
                     "h-10 rounded-full",
                     selectedDecision === "rejected" &&
-                      "border-destructive/40 text-destructive ring-2 ring-destructive/15",
+                      "border-destructive/40 text-destructive ring-destructive/15 ring-2",
                   )}
                   disabled={!interactive}
                   onClick={() => decide("rejected")}
@@ -262,9 +262,9 @@ export function ApprovalInbox({ className, interactive = false }: ApprovalInboxP
               </div>
             </div>
 
-            <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
-              <div className="flex items-center gap-2 font-semibold text-sm">
-                <Clock3 className="size-4 text-muted-foreground" />
+            <div className="border-border bg-card rounded-2xl border p-5 shadow-sm">
+              <div className="flex items-center gap-2 text-sm font-semibold">
+                <Clock3 className="text-muted-foreground size-4" />
                 Status history
               </div>
               <div className="mt-4 space-y-4">
@@ -272,8 +272,8 @@ export function ApprovalInbox({ className, interactive = false }: ApprovalInboxP
                   <div className="flex gap-3" key={label}>
                     <span className="mt-1 size-2 rounded-full bg-[#D15ABB]" />
                     <div>
-                      <div className="font-medium text-sm">{label}</div>
-                      <div className="mt-1 text-muted-foreground text-xs">{detail}</div>
+                      <div className="text-sm font-medium">{label}</div>
+                      <div className="text-muted-foreground mt-1 text-xs">{detail}</div>
                     </div>
                   </div>
                 ))}
@@ -281,10 +281,10 @@ export function ApprovalInbox({ className, interactive = false }: ApprovalInboxP
                   <div className="flex gap-3">
                     <span className="mt-1 size-2 rounded-full bg-emerald-500" />
                     <div>
-                      <div className="font-medium text-sm">
+                      <div className="text-sm font-medium">
                         {selectedDecision === "approved" ? "Approved" : "Rejected"}
                       </div>
-                      <div className="mt-1 text-muted-foreground text-xs">Decision captured by reviewer</div>
+                      <div className="text-muted-foreground mt-1 text-xs">Decision captured by reviewer</div>
                     </div>
                   </div>
                 )}
@@ -324,12 +324,12 @@ function StatusBadge({ decision, fallback }: { decision: Decision; fallback: str
 
 function PolicyCard({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl border border-border bg-background p-4">
-      <div className="flex items-center gap-2 text-muted-foreground text-xs">
+    <div className="border-border bg-background rounded-xl border p-4">
+      <div className="text-muted-foreground flex items-center gap-2 text-xs">
         <UserRound className="size-3.5" />
         {label}
       </div>
-      <div className="mt-2 font-medium text-sm">{value}</div>
+      <div className="mt-2 text-sm font-medium">{value}</div>
     </div>
   );
 }

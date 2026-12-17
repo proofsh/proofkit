@@ -60,11 +60,11 @@ async function rawRequest(
 }
 
 interface TypeMismatch {
+  actual: string[];
   endpoint: string;
   expected: string[];
-  actual: string[];
-  missing: string[];
   extra: string[];
+  missing: string[];
 }
 
 const mismatches: TypeMismatch[] = [];
@@ -174,7 +174,9 @@ async function main() {
   }
 
   // 3. Webhook.Get (using the ID from add)
-  if (addedWebhookId !== undefined) {
+  if (addedWebhookId === undefined) {
+    console.log("\n  SKIP Webhook.Get and Webhook.Delete - no webhook ID from add");
+  } else {
     console.log(`\n--- Webhook.Get(${addedWebhookId}) ---`);
     const getRes = await rawRequest(`/Webhook.Get(${addedWebhookId})`);
     console.log(`  Status: ${getRes.status}`);
@@ -206,8 +208,6 @@ async function main() {
     if (deleteRes.json && typeof deleteRes.json === "object") {
       compareKeys("WebhookDeleteResponse", ["webhookResult"], deleteRes.json as Record<string, unknown>);
     }
-  } else {
-    console.log("\n  SKIP Webhook.Get and Webhook.Delete - no webhook ID from add");
   }
 
   // 5. Error case

@@ -1,7 +1,8 @@
 "use client";
 
 import { Check, Send } from "lucide-react";
-import { type FormEvent, useState } from "react";
+import type { FormEvent } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { trackDownloadRequest } from "@/lib/analytics";
@@ -13,8 +14,8 @@ const isValidEmail = (value: string) => emailPattern.test(value);
 type Platform = "mac" | "win";
 
 interface DownloadDialogProps {
-  open: boolean;
   onOpenChange: (open: boolean) => void;
+  open: boolean;
   platform: Platform;
 }
 
@@ -59,7 +60,7 @@ export function DownloadDialog({ open, onOpenChange, platform }: DownloadDialogP
               <Check className="size-5" />
             </div>
             <p className="font-semibold">Check your email</p>
-            <p className="text-gray-500 text-sm dark:text-gray-400">
+            <p className="text-sm text-gray-500 dark:text-gray-400">
               We sent a download link to{" "}
               <span className="font-medium text-gray-900 dark:text-gray-100">{submittedEmail}</span>.
             </p>
@@ -75,15 +76,15 @@ export function DownloadDialog({ open, onOpenChange, platform }: DownloadDialogP
             </DialogHeader>
             <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
               <div className="flex flex-col gap-1.5">
-                <label className="font-medium text-sm" htmlFor="download-email">
+                <label className="text-sm font-medium" htmlFor="download-email">
                   Email
                 </label>
                 <input
                   autoComplete="email"
                   className={cn(
                     "flex h-10 w-full rounded-lg border border-gray-300 bg-transparent px-3 py-2 text-sm shadow-sm ring-offset-white transition",
-                    "placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2",
-                    "dark:border-white/15 dark:ring-offset-gray-950 dark:focus:ring-gray-600 dark:placeholder:text-gray-500",
+                    "placeholder:text-gray-400 focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 focus:outline-none",
+                    "dark:border-white/15 dark:ring-offset-gray-950 dark:placeholder:text-gray-500 dark:focus:ring-gray-600",
                   )}
                   id="download-email"
                   onChange={(e) => setEmail(e.target.value)}

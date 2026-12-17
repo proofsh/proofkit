@@ -18,8 +18,8 @@ const defaultConfigPaths = defaultConfigNames.flatMap((configName) =>
 const oldConfigPaths = ["fmschema.config.mjs", "fmschema.config.js"];
 interface ConfigArgs {
   configLocation: string;
-  resetOverrides?: boolean;
   proofkitToken?: string;
+  resetOverrides?: boolean;
 }
 
 function init({ configLocation }: ConfigArgs) {
@@ -29,7 +29,7 @@ function init({ configLocation }: ConfigArgs) {
   } else {
     const stubFile = fs.readFileSync(
       path.resolve(
-        typeof __dirname !== "undefined" ? __dirname : path.dirname(fileURLToPath(import.meta.url)),
+        typeof import.meta.dirname === "undefined" ? path.dirname(fileURLToPath(import.meta.url)) : import.meta.dirname,
         "../../stubs/proofkit-typegen.config.jsonc",
       ),
       "utf8",

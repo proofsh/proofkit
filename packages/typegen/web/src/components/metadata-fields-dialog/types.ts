@@ -2,8 +2,8 @@
  * Type for field configuration within a table
  */
 export interface FieldConfig {
-  fieldName: string;
   exclude?: boolean;
+  fieldName: string;
   typeOverride?: "text" | "number" | "boolean" | "date" | "timestamp" | "container" | "list";
 }
 
@@ -11,12 +11,12 @@ export interface FieldConfig {
  * Type for table configuration
  */
 export interface TableConfig {
+  alwaysOverrideFieldNames?: boolean;
+  fields?: FieldConfig[];
+  includeAllFieldsByDefault?: boolean;
+  reduceMetadata?: boolean;
   tableName: string;
   variableName?: string;
-  fields?: FieldConfig[];
-  reduceMetadata?: boolean;
-  alwaysOverrideFieldNames?: boolean;
-  includeAllFieldsByDefault?: boolean;
 }
 
 /**
@@ -25,22 +25,22 @@ export interface TableConfig {
 export interface FieldRow {
   fieldName: string;
   fieldType: string;
-  nullable: boolean | undefined;
   global: boolean | undefined;
-  readOnly: boolean;
   isExcluded: boolean;
-  typeOverride?: string;
+  nullable: boolean | undefined;
   primaryKey: boolean;
+  readOnly: boolean;
+  typeOverride?: string;
 }
 
 /**
  * Props for the MetadataFieldsDialog component
  */
 export interface MetadataFieldsDialogProps {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  tableName: string | null;
   configIndex: number;
+  onOpenChange: (open: boolean) => void;
+  open: boolean;
+  tableName: string | null;
 }
 
 /**

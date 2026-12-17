@@ -17,8 +17,8 @@ import {
 } from "./createDataApiClient";
 
 export interface ApiContext {
-  cwd: string;
   configPath: string;
+  cwd: string;
 }
 
 const debugLogsEnabled = process.env.PROOFKIT_TYPEGEN_UI_DEBUG === "true" || process.env.DEBUG === "proofkit:typegen";

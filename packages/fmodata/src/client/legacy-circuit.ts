@@ -1,10 +1,11 @@
-import { CircuitOpenError, type ClientPlugin, type PluginRequestContext } from "@fetchkit/ffetch";
+import type { ClientPlugin, PluginRequestContext } from "@fetchkit/ffetch";
+import { CircuitOpenError } from "@fetchkit/ffetch";
 
 type CircuitHook = (req: Request) => void | Promise<void>;
 
 interface LegacyCircuitHooks {
-  onCircuitOpen?: CircuitHook;
   onCircuitClose?: CircuitHook;
+  onCircuitOpen?: CircuitHook;
 }
 
 const isFailureStatus = (status: number) => status >= 500 || status === 429;

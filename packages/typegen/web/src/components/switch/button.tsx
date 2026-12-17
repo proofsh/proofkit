@@ -8,10 +8,10 @@ export default function SwitchDemo() {
     <div className="flex items-center space-x-2.5">
       <SwitchWrapper className="inline-grid w-60" permanent={true}>
         <Switch className="h-9 w-full rounded-md" id={id} size="xl" thumbClassName="rounded-md" />
-        <SwitchIndicator className="w-1/2 text-accent-foreground peer-data-[state=unchecked]:text-primary" state="on">
+        <SwitchIndicator className="text-accent-foreground peer-data-[state=unchecked]:text-primary w-1/2" state="on">
           Partial upload
         </SwitchIndicator>
-        <SwitchIndicator className="w-1/2 text-accent-foreground peer-data-[state=checked]:text-primary" state="off">
+        <SwitchIndicator className="text-accent-foreground peer-data-[state=checked]:text-primary w-1/2" state="off">
           Full upload
         </SwitchIndicator>
       </SwitchWrapper>

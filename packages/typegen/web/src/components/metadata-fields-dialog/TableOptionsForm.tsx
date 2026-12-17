@@ -7,8 +7,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 
 interface TableOptionsFormProps {
   configIndex: number;
-  currentTableIndex: number;
   configType: string | undefined;
+  currentTableIndex: number;
   open: boolean;
   topLevelIncludeAllFieldsByDefault: boolean | undefined;
 }

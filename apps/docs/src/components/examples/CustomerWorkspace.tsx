@@ -79,14 +79,14 @@ export function CustomerWorkspace({ className, interactive = false }: CustomerWo
   };
 
   return (
-    <div className={cn("grid min-h-[620px] grid-cols-[290px_1fr] bg-background", className)}>
-      <aside className="border-border border-r bg-muted/35 p-5">
+    <div className={cn("bg-background grid min-h-[620px] grid-cols-[290px_1fr]", className)}>
+      <aside className="border-border bg-muted/35 border-r p-5">
         <div className="flex items-center justify-between">
           <div>
             <Badge appearance="outline" className="border-[#D15ABB]/20 bg-[#D15ABB]/10 text-[#8b1f6a]" size="sm">
               Accounts
             </Badge>
-            <h3 className="mt-3 font-bold text-2xl tracking-tight">Customer Workspace</h3>
+            <h3 className="mt-3 text-2xl font-bold tracking-tight">Customer Workspace</h3>
           </div>
           <div className="flex size-10 items-center justify-center rounded-xl bg-[#D15ABB] text-white">
             <Building2 className="size-5" />
@@ -97,9 +97,9 @@ export function CustomerWorkspace({ className, interactive = false }: CustomerWo
           {accounts.map((account) => (
             <button
               className={cn(
-                "w-full rounded-2xl border border-border bg-background p-4 text-left shadow-sm transition",
-                interactive && "hover:border-[#D15ABB]/35 hover:bg-card",
-                selectedAccount.id === account.id && "border-[#D15ABB]/45 bg-card shadow-md",
+                "border-border bg-background w-full rounded-2xl border p-4 text-left shadow-sm transition",
+                interactive && "hover:bg-card hover:border-[#D15ABB]/35",
+                selectedAccount.id === account.id && "bg-card border-[#D15ABB]/45 shadow-md",
               )}
               disabled={!interactive}
               key={account.id}
@@ -108,8 +108,8 @@ export function CustomerWorkspace({ className, interactive = false }: CustomerWo
             >
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <div className="font-semibold text-sm">{account.name}</div>
-                  <div className="mt-1 text-muted-foreground text-xs">{account.contact}</div>
+                  <div className="text-sm font-semibold">{account.name}</div>
+                  <div className="text-muted-foreground mt-1 text-xs">{account.contact}</div>
                 </div>
                 <Badge appearance={account.status === "At risk" ? "outline" : "light"} size="sm" variant="secondary">
                   {account.status}
@@ -132,7 +132,7 @@ export function CustomerWorkspace({ className, interactive = false }: CustomerWo
                 <UserRound className="size-6" />
               </div>
               <div>
-                <h3 className="font-bold text-3xl tracking-tight">{selectedAccount.name}</h3>
+                <h3 className="text-3xl font-bold tracking-tight">{selectedAccount.name}</h3>
                 <p className="text-muted-foreground text-sm">Primary contact: {selectedAccount.contact}</p>
               </div>
             </div>
@@ -158,20 +158,20 @@ export function CustomerWorkspace({ className, interactive = false }: CustomerWo
             ["Open value", selectedAccount.value],
             ["Last touch", selectedAccount.lastTouch],
           ].map(([label, value]) => (
-            <div className="rounded-2xl border border-border bg-card p-4 shadow-sm" key={label}>
+            <div className="border-border bg-card rounded-2xl border p-4 shadow-sm" key={label}>
               <div className="text-muted-foreground text-sm">{label}</div>
-              <div className="mt-3 font-bold text-2xl">{value}</div>
+              <div className="mt-3 text-2xl font-bold">{value}</div>
             </div>
           ))}
         </div>
 
         <div className="mt-5 grid grid-cols-[1fr_310px] gap-4">
-          <div className="rounded-2xl border border-border bg-card shadow-sm">
-            <div className="flex gap-2 border-border border-b p-3">
+          <div className="border-border bg-card rounded-2xl border shadow-sm">
+            <div className="border-border flex gap-2 border-b p-3">
               {tabs.map((tab) => (
                 <button
                   className={cn(
-                    "rounded-full px-4 py-2 font-medium text-sm transition",
+                    "rounded-full px-4 py-2 text-sm font-medium transition",
                     selectedTab === tab ? "bg-[#D15ABB] text-white" : "text-muted-foreground hover:bg-muted",
                   )}
                   disabled={!interactive}
@@ -187,13 +187,13 @@ export function CustomerWorkspace({ className, interactive = false }: CustomerWo
               {selectedTab === "Timeline" && (
                 <div className="space-y-4">
                   {timeline.map((item) => (
-                    <div className="flex gap-4 rounded-2xl border border-border bg-background p-4" key={item.title}>
-                      <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
+                    <div className="border-border bg-background flex gap-4 rounded-2xl border p-4" key={item.title}>
+                      <div className="bg-muted text-muted-foreground flex size-9 shrink-0 items-center justify-center rounded-full">
                         <item.icon className="size-4" />
                       </div>
                       <div>
-                        <div className="font-medium text-sm">{item.title}</div>
-                        <div className="mt-1 text-muted-foreground text-xs">{item.meta}</div>
+                        <div className="text-sm font-medium">{item.title}</div>
+                        <div className="text-muted-foreground mt-1 text-xs">{item.meta}</div>
                       </div>
                     </div>
                   ))}
@@ -203,7 +203,7 @@ export function CustomerWorkspace({ className, interactive = false }: CustomerWo
               {selectedTab === "Notes" && (
                 <div>
                   <textarea
-                    className="min-h-40 w-full resize-none rounded-2xl border border-border bg-background p-4 text-sm outline-none transition focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
+                    className="border-border bg-background min-h-40 w-full resize-none rounded-2xl border p-4 text-sm transition outline-none focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
                     disabled={!interactive}
                     onChange={(event) => setNote(event.target.value)}
                     value={note}
@@ -228,12 +228,12 @@ export function CustomerWorkspace({ className, interactive = false }: CustomerWo
                 <div className="space-y-3">
                   {files.map((file) => (
                     <div
-                      className="flex items-center justify-between rounded-2xl border border-border bg-background p-4"
+                      className="border-border bg-background flex items-center justify-between rounded-2xl border p-4"
                       key={file}
                     >
                       <div className="flex items-center gap-3">
-                        <FileText className="size-4 text-muted-foreground" />
-                        <span className="font-medium text-sm">{file}</span>
+                        <FileText className="text-muted-foreground size-4" />
+                        <span className="text-sm font-medium">{file}</span>
                       </div>
                       <Badge appearance="outline" size="sm" variant="secondary">
                         Linked
@@ -246,12 +246,12 @@ export function CustomerWorkspace({ className, interactive = false }: CustomerWo
           </div>
 
           <div className="space-y-4">
-            <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
-              <div className="flex items-center gap-2 font-semibold text-sm">
-                <Clock3 className="size-4 text-muted-foreground" />
+            <div className="border-border bg-card rounded-2xl border p-5 shadow-sm">
+              <div className="flex items-center gap-2 text-sm font-semibold">
+                <Clock3 className="text-muted-foreground size-4" />
                 Next step
               </div>
-              <p className="mt-3 text-muted-foreground text-sm leading-6">
+              <p className="text-muted-foreground mt-3 text-sm leading-6">
                 Schedule executive walkthrough and confirm deployment owner.
               </p>
               <button
@@ -263,8 +263,8 @@ export function CustomerWorkspace({ className, interactive = false }: CustomerWo
                 Add follow-up
               </button>
             </div>
-            <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
-              <div className="font-semibold text-sm">Related records</div>
+            <div className="border-border bg-card rounded-2xl border p-5 shadow-sm">
+              <div className="text-sm font-semibold">Related records</div>
               <div className="mt-4 space-y-3 text-sm">
                 {["3 open projects", "12 contacts", "7 support tickets"].map((item) => (
                   <div className="flex items-center justify-between" key={item}>

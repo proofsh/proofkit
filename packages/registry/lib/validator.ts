@@ -2,15 +2,16 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createJiti } from "jiti";
-import { type TemplateFile, templateMetadataSchema } from "./types.js";
+import type { TemplateFile } from "./types.js";
+import { templateMetadataSchema } from "./types.js";
 
 // Regex to match file extension for handlebars replacement (defined at top level for performance)
 const FILE_EXTENSION_REGEX = /\.[^/.]+$/;
 
 export interface ValidationContext {
-  templatesPath: string;
-  templateName: string;
   templateDir: string;
+  templateName: string;
+  templatesPath: string;
 }
 
 /**

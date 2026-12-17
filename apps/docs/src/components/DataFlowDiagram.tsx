@@ -26,8 +26,8 @@ const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(ma
 
 // ── Timeline context ─────────────────────────────────────────────────────────
 interface TimelineValue {
-  time: number;
   duration: number;
+  time: number;
 }
 const TimelineContext = createContext<TimelineValue>({ time: 0, duration: 20 });
 const useTime = () => useContext(TimelineContext).time;
@@ -47,28 +47,28 @@ function requirePoint(points: Point[], index: number): Point {
 }
 
 interface NodeDef {
-  x: number;
-  y: number;
-  w: number;
   h: number;
   label: string;
-  sub?: string;
   shape: "pill" | "hex" | "cyl" | "rect";
+  sub?: string;
+  w: number;
+  x: number;
+  y: number;
 }
 
 interface LayoutConfig {
-  orientation: string;
-  stageW: number;
-  stageH: number;
-  NODES: Record<string, NodeDef>;
+  arrows: Record<string, { end: Point; dir: string }>;
+  cycleIndicatorTop: number;
   FM_CONTAINER: { x: number; y: number; w: number; h: number };
-  PATHS: Record<string, Point[]>;
+  NODES: Record<string, NodeDef>;
   notches: {
     enter: { x: number; y: number; side: string };
     exit: { x: number; y: number; side: string };
   };
-  arrows: Record<string, { end: Point; dir: string }>;
-  cycleIndicatorTop: number;
+  orientation: string;
+  PATHS: Record<string, Point[]>;
+  stageH: number;
+  stageW: number;
 }
 
 // ── Geometry helpers ─────────────────────────────────────────────────────────

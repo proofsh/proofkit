@@ -14,8 +14,8 @@ export default function WhyProofkitPage() {
       <section className="py-24 pb-16">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-3xl text-center">
-            <h1 className="text-balance font-bold text-4xl tracking-tight sm:text-5xl md:text-6xl">Why ProofKit</h1>
-            <p className="mt-6 text-gray-600 text-lg leading-8 dark:text-white/60">
+            <h1 className="text-4xl font-bold tracking-tight text-balance sm:text-5xl md:text-6xl">Why ProofKit</h1>
+            <p className="mt-6 text-lg leading-8 text-gray-600 dark:text-white/60">
               Most tools were built for humans writing code. ProofKit is built for agents writing code with humans
               supervising. That's a different problem.
             </p>
@@ -27,8 +27,8 @@ export default function WhyProofkitPage() {
       <MarketingSection variant="alternate">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-3xl">
-            <h2 className="font-bold text-2xl sm:text-3xl">The shift that changes everything</h2>
-            <p className="mt-4 text-gray-600 leading-7 dark:text-white/60">
+            <h2 className="text-2xl font-bold sm:text-3xl">The shift that changes everything</h2>
+            <p className="mt-4 leading-7 text-gray-600 dark:text-white/60">
               AI agents don't just help you write code faster — they shift the problem. The bottleneck isn't typing
               speed or syntax knowledge. It's giving the agent enough context, feedback, and deployment access to be
               useful. ProofKit is built around those needs.
@@ -42,8 +42,8 @@ export default function WhyProofkitPage() {
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-4xl space-y-8">
             <MarketingCard className="p-8">
-              <h3 className="font-bold text-xl">Hand-rolled WebViewers</h3>
-              <p className="mt-3 text-gray-600 leading-7 dark:text-white/60">
+              <h3 className="text-xl font-bold">Hand-rolled WebViewers</h3>
+              <p className="mt-3 leading-7 text-gray-600 dark:text-white/60">
                 Works — but every iteration is a copy-paste cycle. You write the code, manually bundle it, paste it into
                 a FileMaker field or file, refresh the Web Viewer, and check. No agent feedback loop. No type safety. No
                 self-correction. It's 2015-era workflow with 2026-era tools sitting unused.
@@ -51,8 +51,8 @@ export default function WhyProofkitPage() {
             </MarketingCard>
 
             <MarketingCard className="p-8">
-              <h3 className="font-bold text-xl">Pre-agentic FileMaker web frameworks</h3>
-              <p className="mt-3 text-gray-600 leading-7 dark:text-white/60">
+              <h3 className="text-xl font-bold">Pre-agentic FileMaker web frameworks</h3>
+              <p className="mt-3 leading-7 text-gray-600 dark:text-white/60">
                 Good for their era. But they were designed for humans writing code by hand — not for agents that need
                 schema access through MCP, automated deployment, and visual verification in a real browser. The problem
                 has moved.
@@ -60,16 +60,16 @@ export default function WhyProofkitPage() {
             </MarketingCard>
 
             <MarketingCard className="p-8">
-              <h3 className="font-bold text-xl">Commercial tools</h3>
-              <p className="mt-3 text-gray-600 leading-7 dark:text-white/60">
+              <h3 className="text-xl font-bold">Commercial tools</h3>
+              <p className="mt-3 leading-7 text-gray-600 dark:text-white/60">
                 ProofKit is free, agent-first by design, and transparent about scope. No license fees. No lock-in. The
                 apps you build run without ProofKit installed.
               </p>
             </MarketingCard>
 
             <MarketingCard className="p-8">
-              <h3 className="font-bold text-xl">Leaving FileMaker entirely</h3>
-              <p className="mt-3 text-gray-600 leading-7 dark:text-white/60">
+              <h3 className="text-xl font-bold">Leaving FileMaker entirely</h3>
+              <p className="mt-3 leading-7 text-gray-600 dark:text-white/60">
                 Sometimes the right move. But it's the highest cost and highest risk path. You're rebuilding security,
                 multi-user data, scripting, file system access, and printing from scratch. Real stories of codebases
                 collapsing under that weight. ProofKit gives you the safe, staged on-ramp — start inside FileMaker,
@@ -84,8 +84,8 @@ export default function WhyProofkitPage() {
       <MarketingSection variant="alternate">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-3xl">
-            <h2 className="font-bold text-2xl sm:text-3xl">The bottom line</h2>
-            <p className="mt-4 text-gray-600 leading-7 dark:text-white/60">
+            <h2 className="text-2xl font-bold sm:text-3xl">The bottom line</h2>
+            <p className="mt-4 leading-7 text-gray-600 dark:text-white/60">
               It's not "ProofKit vs. X" — it's "what are you optimizing for?" If you want agent-first development that
               works with FileMaker instead of against it, ProofKit is built for that world.
             </p>
@@ -97,7 +97,7 @@ export default function WhyProofkitPage() {
       <MarketingSection className="py-24">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="font-bold text-2xl sm:text-3xl">Try ProofKit free</h2>
+            <h2 className="text-2xl font-bold sm:text-3xl">Try ProofKit free</h2>
             <div className="mt-8 flex justify-center">
               <DownloadButton variant="light" />
             </div>

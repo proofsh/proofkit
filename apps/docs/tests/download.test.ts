@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchManifest, type Manifest, resolveVersion } from "@/app/download/_lib";
+import type { Manifest } from "@/app/download/_lib";
+import { fetchManifest, resolveVersion } from "@/app/download/_lib";
 
 vi.mock("varlock/env", () => ({
   ENV: {},

@@ -1,17 +1,28 @@
 {
   "name": "@proofkit/fmdapi",
   "version": "5.2.2",
+  "private": false,
   "description": "FileMaker Data API client",
+  "keywords": [
+    "filemaker",
+    "fms",
+    "fm",
+    "data api",
+    "dapi",
+    "fmrest",
+    "fmdapi",
+    "proofgeist",
+    "proofsh",
+    "fm-dapi",
+    "tanstack-intent"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/proofsh/proofkit"
   },
-  "author": "Eric <37158449+eluce2@users.noreply.github.com>",
   "license": "MIT",
-  "private": false,
+  "author": "Eric <37158449+eluce2@users.noreply.github.com>",
   "type": "module",
-  "main": "./dist/esm/index.js",
-  "types": "./dist/esm/index.d.ts",
   "exports": {
     ".": {
       "import": {
@@ -39,23 +50,39 @@
     },
     "./package.json": "./package.json"
   },
+  "main": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "bin": {
+    "intent": "./bin/intent.js"
+  },
+  "files": [
+    "src",
+    "dist",
+    "dist-browser",
+    "tokenStore",
+    "utils",
+    "stubs",
+    "skills",
+    "bin",
+    "!skills/_artifacts"
+  ],
   "scripts": {
-    "prepublishOnly": "pnpm run build",
     "build": "tsc && vite build && publint --strict",
     "build:watch": "tsc && vite build --watch",
-    "check-format": "biome format --check .",
-    "format": "biome format --write .",
-    "dev": "tsc --watch",
-    "ci": "pnpm build && pnpm check-format && pnpm publint --strict && pnpm test",
-    "test": "vitest run",
-    "test:e2e": "varlock run -- vitest run --config vitest.e2e.config.ts",
     "capture": "varlock run -- npx tsx scripts/capture-responses.ts",
-    "typecheck": "tsc --noEmit",
     "changeset": "changeset",
-    "release": "pnpm build && changeset publish --access public",
+    "check-format": "biome format --check .",
+    "ci": "pnpm build && pnpm check-format && pnpm publint --strict && pnpm test",
+    "dev": "tsc --watch",
+    "format": "biome format --write .",
     "knip": "knip",
     "lint": "biome check . --write",
-    "lint:summary": "biome check . --reporter=summary"
+    "lint:summary": "biome check . --reporter=summary",
+    "prepublishOnly": "pnpm run build",
+    "release": "pnpm build && changeset publish --access public",
+    "test": "vitest run",
+    "test:e2e": "varlock run -- vitest run --config vitest.e2e.config.ts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@standard-schema/spec": "^1.1.0",
@@ -86,32 +113,5 @@
   },
   "engines": {
     "node": "^22.0.0 || ^24.0.0 || ^26.0.0"
-  },
-  "files": [
-    "src",
-    "dist",
-    "dist-browser",
-    "tokenStore",
-    "utils",
-    "stubs",
-    "skills",
-    "bin",
-    "!skills/_artifacts"
-  ],
-  "keywords": [
-    "filemaker",
-    "fms",
-    "fm",
-    "data api",
-    "dapi",
-    "fmrest",
-    "fmdapi",
-    "proofgeist",
-    "proofsh",
-    "fm-dapi",
-    "tanstack-intent"
-  ],
-  "bin": {
-    "intent": "./bin/intent.js"
   }
 }

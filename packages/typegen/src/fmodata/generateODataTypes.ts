@@ -1,14 +1,14 @@
 import { mkdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import fs from "fs-extra";
-import {
-  type CallExpression,
-  type ObjectLiteralExpression,
-  Project,
-  type PropertyAssignment,
-  type SourceFile,
-  type VariableDeclaration,
+import type {
+  CallExpression,
+  ObjectLiteralExpression,
+  PropertyAssignment,
+  SourceFile,
+  VariableDeclaration,
 } from "ts-morph";
+import { Project } from "ts-morph";
 import { formatAndSaveSourceFiles } from "../formatting";
 import type { FmodataConfig } from "../types";
 import type { EntityType, ParsedMetadata } from "./parseMetadata";
@@ -25,14 +25,14 @@ const REGEX_IMPORT_ALIAS = /^(\w+)(?:\s+as\s+\w+)?$/;
 const REGEX_LEADING_WHITESPACE = /^\s*/;
 
 interface GeneratedTO {
-  varName: string;
   code: string;
-  navigation: string[];
-  usedFieldBuilders: Set<string>;
-  needsZod: boolean;
   entitySetName: string;
   entityType: EntityType;
+  navigation: string[];
+  needsZod: boolean;
   tableOverride?: NonNullable<FmodataConfig["tables"]>[number];
+  usedFieldBuilders: Set<string>;
+  varName: string;
 }
 
 /**
@@ -430,8 +430,8 @@ function sanitizeFileName(name: string): string {
  * Represents a parsed field from an existing file
  */
 interface ParsedField {
-  fieldName: string;
   entityId?: string;
+  fieldName: string;
   fullChainText: string;
   userCustomizations: string; // Everything after the base chain (e.g., .inputValidator(...).outputValidator(...))
 }
@@ -440,14 +440,14 @@ interface ParsedField {
  * Represents a parsed table occurrence from an existing file
  */
 interface ParsedTableOccurrence {
-  varName: string;
   entitySetName: string;
-  tableEntityId?: string;
+  existingImports: string[]; // All existing import statements as strings
   fields: Map<string, ParsedField>; // keyed by field name
   fieldsByEntityId: Map<string, ParsedField>; // keyed by entity ID
-  existingImports: string[]; // All existing import statements as strings
   importAliases: Map<string, string>; // Map base name -> alias (e.g., "textField" -> "tf")
   preservedTopLevelStatements: string[];
+  tableEntityId?: string;
+  varName: string;
 }
 
 /**

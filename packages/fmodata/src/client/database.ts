@@ -2,7 +2,8 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 import { requestFromService, runLayerOrThrow, runLayerResult } from "../effect";
 import { BuilderInvariantError, MetadataNotFoundError, SchemaValidationFailedError } from "../errors";
 import { FMTable } from "../orm/table";
-import { createDatabaseLayer, type FMODataLayer } from "../services";
+import type { FMODataLayer } from "../services";
+import { createDatabaseLayer } from "../services";
 import type { ExecutableBuilder, ExecutionContext, Metadata, Result } from "../types";
 import { BatchBuilder } from "./batch-builder";
 import { stripFmp12Extension } from "./database-name";
@@ -14,14 +15,14 @@ import { WebhookManager } from "./webhook-builder";
 interface MetadataArgs {
   format?: "xml" | "json";
   /**
+   * If true, a reduced payload size will be returned by omitting certain annotations.
+   */
+  reduceAnnotations?: boolean;
+  /**
    * If provided, only the metadata for the specified table will be returned.
    * Requires FileMaker Server 22.0.4 or later.
    */
   tableName?: string;
-  /**
-   * If true, a reduced payload size will be returned by omitting certain annotations.
-   */
-  reduceAnnotations?: boolean;
 }
 
 export class Database<IncludeSpecialColumns extends boolean = false> {
@@ -133,14 +134,14 @@ export class Database<IncludeSpecialColumns extends boolean = false> {
 
     // If table overrides useEntityIds, create a new layer with the override
     const layer =
-      useEntityIds !== this._useEntityIds
-        ? createDatabaseLayer(this._layer, {
+      useEntityIds === this._useEntityIds
+        ? this._layer
+        : createDatabaseLayer(this._layer, {
             databaseName: this.databaseName,
             normalizeDatabaseName: this._normalizeDatabaseName,
             useEntityIds,
             includeSpecialColumns: this._includeSpecialColumns,
-          })
-        : this._layer;
+          });
 
     return new EntitySet<T, IncludeSpecialColumns>({
       occurrence: table as T,

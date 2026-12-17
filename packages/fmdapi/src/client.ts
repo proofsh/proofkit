@@ -57,8 +57,8 @@ export interface ContainerUploadArgs<T extends FieldData = FieldData> {
   containerFieldName: keyof T;
   containerFieldRepetition?: string | number;
   file: Blob;
-  recordId: number | string;
   modId?: number;
+  recordId: number | string;
   timeout?: number;
 }
 

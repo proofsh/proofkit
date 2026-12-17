@@ -1,4 +1,5 @@
-import { type SourceFile, VariableDeclarationKind } from "ts-morph";
+import type { SourceFile } from "ts-morph";
+import { VariableDeclarationKind } from "ts-morph";
 import { pragmaComment, varname } from "./constants";
 import type { BuildSchemaArgs, TSchema } from "./types";
 

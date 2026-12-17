@@ -1,18 +1,22 @@
 {
   "name": "@proofkit/fmodata",
   "version": "0.2.1",
-  "description": "FileMaker OData API client",
-  "repository": "git@github.com:proofsh/proofkit.git",
-  "author": "Eric <37158449+eluce2@users.noreply.github.com>",
-  "license": "MIT",
   "private": false,
+  "description": "FileMaker OData API client",
+  "keywords": [
+    "filemaker",
+    "fms",
+    "fm",
+    "odata",
+    "proofgeist",
+    "proofsh",
+    "proofkit",
+    "tanstack-intent"
+  ],
+  "repository": "git@github.com:proofsh/proofkit.git",
+  "license": "MIT",
+  "author": "Eric <37158449+eluce2@users.noreply.github.com>",
   "type": "module",
-  "main": "./dist/esm/index.js",
-  "types": "./dist/esm/index.d.ts",
-  "bin": {
-    "fmodata": "dist/cli/index.js",
-    "intent": "./bin/intent.js"
-  },
   "exports": {
     ".": {
       "import": {
@@ -40,24 +44,37 @@
     },
     "./package.json": "./package.json"
   },
+  "main": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "bin": {
+    "fmodata": "dist/cli/index.js",
+    "intent": "./bin/intent.js"
+  },
+  "files": [
+    "src",
+    "dist",
+    "skills",
+    "bin",
+    "!skills/_artifacts"
+  ],
   "scripts": {
     "build": "tsc && vite build && tsdown && publint --strict",
     "build:watch": "tsc && vite build --watch",
+    "capture": "varlock run -- tsx scripts/capture-responses.ts",
+    "dev": "tsc --watch",
+    "global:link": "pnpm link --global",
+    "knip": "knip",
     "lint": "biome check . --write",
     "lint:summary": "biome check . --reporter=summary",
-    "dev": "tsc --watch",
+    "pub:alpha": "bun run scripts/publish-alpha.ts",
     "test": "vitest run --typecheck",
-    "typecheck": "tsc --noEmit",
+    "test:build": "pnpm build && TEST_BUILD=true vitest run --typecheck",
+    "test:cli:e2e": "varlock run -- vitest run tests/cli/e2e",
+    "test:e2e": "varlock run -- vitest run tests/e2e",
     "test:typecheck": "vitest run --typecheck",
     "test:watch": "vitest --typecheck",
-    "test:build": "pnpm build && TEST_BUILD=true vitest run --typecheck",
     "test:watch:build": "TEST_BUILD=true vitest --typecheck",
-    "test:e2e": "varlock run -- vitest run tests/e2e",
-    "test:cli:e2e": "varlock run -- vitest run tests/cli/e2e",
-    "capture": "varlock run -- tsx scripts/capture-responses.ts",
-    "knip": "knip",
-    "pub:alpha": "bun run scripts/publish-alpha.ts",
-    "global:link": "pnpm link --global"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@fetchkit/ffetch": "^5.8.0",
@@ -68,14 +85,6 @@
     "effect": "^4.0.0",
     "es-toolkit": "^1.43.0",
     "odata-query": "^8.0.7"
-  },
-  "peerDependencies": {
-    "zod": ">=4.0.0"
-  },
-  "peerDependenciesMeta": {
-    "zod": {
-      "optional": true
-    }
   },
   "devDependencies": {
     "@standard-schema/spec": "^1.1.0",
@@ -92,24 +101,15 @@
     "vitest": "^5.1.2",
     "zod": "^4.3.5"
   },
+  "peerDependencies": {
+    "zod": ">=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "zod": {
+      "optional": true
+    }
+  },
   "engines": {
     "node": "^22.12.0 || ^24.0.0 || ^26.0.0"
-  },
-  "files": [
-    "src",
-    "dist",
-    "skills",
-    "bin",
-    "!skills/_artifacts"
-  ],
-  "keywords": [
-    "filemaker",
-    "fms",
-    "fm",
-    "odata",
-    "proofgeist",
-    "proofsh",
-    "proofkit",
-    "tanstack-intent"
-  ]
+  }
 }

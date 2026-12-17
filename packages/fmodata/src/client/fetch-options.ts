@@ -1,5 +1,6 @@
 import type { ClientPlugin, FFetchOptions as CoreFFetchOptions, Hooks as CoreHooks } from "@fetchkit/ffetch";
-import { type DedupeHashParams, dedupePlugin } from "@fetchkit/ffetch/plugins/dedupe";
+import type { DedupeHashParams } from "@fetchkit/ffetch/plugins/dedupe";
+import { dedupePlugin } from "@fetchkit/ffetch/plugins/dedupe";
 import { legacyCircuitPlugin } from "./legacy-circuit";
 
 export type { DedupeHashParams } from "@fetchkit/ffetch/plugins/dedupe";
@@ -72,7 +73,7 @@ export function toCoreFFetchOptions(options: FFetchOptions | undefined): CoreFFe
       hashFn: (params) => {
         const init = params.requestInit as Pick<FFetchOptions, "dedupe" | "dedupeHashFn"> | undefined;
         if (!(init?.dedupe ?? dedupe)) {
-          return undefined;
+          return;
         }
         return (init?.dedupeHashFn ?? dedupeHashFn ?? odataDedupeKey)(params);
       },

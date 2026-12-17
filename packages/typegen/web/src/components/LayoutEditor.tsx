@@ -40,7 +40,7 @@ export function LayoutEditor({ configIndex }: LayoutEditorProps) {
         </div>
       )}
 
-      <h3 className="font-semibold text-lg">Layouts</h3>
+      <h3 className="text-lg font-semibold">Layouts</h3>
 
       {fields.length === 0 && (
         <p className="text-muted-foreground text-sm">No layouts configured. Click "Add Layout" to add one.</p>

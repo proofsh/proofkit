@@ -1,6 +1,6 @@
+import type { Column } from "@proofkit/fmodata";
 import {
   and,
-  type Column,
   contains,
   eq,
   FMTable,

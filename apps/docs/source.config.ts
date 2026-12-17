@@ -11,7 +11,8 @@ import {
 import { defineConfig } from "fumadocs-mdx/config";
 import { transformerTwoslash } from "fumadocs-twoslash";
 import { createFileSystemTypesCache } from "fumadocs-twoslash/cache-fs";
-import { createHighlighter, type LanguageRegistration } from "shiki";
+import type { LanguageRegistration } from "shiki";
+import { createHighlighter } from "shiki";
 
 import FileMakerLang from "./src/lib/FileMaker-tmLanguage.json";
 

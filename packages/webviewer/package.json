@@ -1,15 +1,27 @@
 {
   "name": "@proofkit/webviewer",
   "version": "3.3.1",
-  "description": "A utility to fetch data from FileMaker webviewer",
-  "type": "module",
-  "files": [
-    "dist",
-    "skills",
-    "bin",
-    "!skills/_artifacts"
-  ],
   "private": false,
+  "description": "A utility to fetch data from FileMaker webviewer",
+  "keywords": [
+    "filemaker",
+    "proofgeist",
+    "proofsh",
+    "webviewer",
+    "fm",
+    "tanstack-intent"
+  ],
+  "homepage": "https://proofkit.proof.sh/docs/webviewer",
+  "bugs": {
+    "url": "https://github.com/proofsh/proofkit/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/proofsh/proofkit.git"
+  },
+  "license": "ISC",
+  "author": "Todd Geist",
+  "type": "module",
   "exports": {
     ".": {
       "import": {
@@ -73,20 +85,30 @@
     },
     "./package.json": "./package.json"
   },
+  "bin": {
+    "intent": "./bin/intent.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "bin",
+    "!skills/_artifacts"
+  ],
+  "scripts": {
+    "build": "tsc && vite build && publint --strict",
+    "build:watch": "tsc && vite build --watch",
+    "check-exports": "attw --pack .",
+    "dev": "vite",
+    "knip": "knip",
+    "lint": "biome check . --write",
+    "lint:summary": "biome check . --reporter=summary",
+    "prepublishOnly": "tsc",
+    "release": "pnpm build && changeset publish --access public",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
   "dependencies": {
     "uuid": "^11.1.0"
-  },
-  "peerDependencies": {
-    "next": ">=13.0.0",
-    "react": ">=18.0.0"
-  },
-  "peerDependenciesMeta": {
-    "next": {
-      "optional": true
-    },
-    "react": {
-      "optional": true
-    }
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.6",
@@ -102,41 +124,19 @@
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
   },
+  "peerDependencies": {
+    "next": ">=13.0.0",
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
   "publishConfig": {
     "access": "public"
-  },
-  "scripts": {
-    "test": "vitest run",
-    "typecheck": "tsc --noEmit",
-    "prepublishOnly": "tsc",
-    "build": "tsc && vite build && publint --strict",
-    "build:watch": "tsc && vite build --watch",
-    "dev": "vite",
-    "check-exports": "attw --pack .",
-    "release": "pnpm build && changeset publish --access public",
-    "knip": "knip",
-    "lint": "biome check . --write",
-    "lint:summary": "biome check . --reporter=summary"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/proofsh/proofkit.git"
-  },
-  "author": "Todd Geist",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/proofsh/proofkit/issues"
-  },
-  "homepage": "https://proofkit.proof.sh/docs/webviewer",
-  "keywords": [
-    "filemaker",
-    "proofgeist",
-    "proofsh",
-    "webviewer",
-    "fm",
-    "tanstack-intent"
-  ],
-  "bin": {
-    "intent": "./bin/intent.js"
   }
 }

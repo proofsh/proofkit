@@ -11,7 +11,8 @@ import type {
   ExecuteOptions,
   Result,
 } from "../types";
-import { formatBatchRequestFromNative, type ParsedBatchResponse, parseBatchResponse } from "./batch-request";
+import type { ParsedBatchResponse } from "./batch-request";
+import { formatBatchRequestFromNative, parseBatchResponse } from "./batch-request";
 import { normalizeDatabasePath } from "./database-name";
 import { createClientRuntime } from "./runtime";
 

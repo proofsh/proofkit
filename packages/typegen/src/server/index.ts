@@ -15,9 +15,9 @@ const __dirname = dirname(__filename);
 const WEB_DIR = resolve(__dirname, "../../web");
 
 export interface ServerOptions {
-  port: number | null;
-  cwd: string;
   configPath: string;
+  cwd: string;
+  port: number | null;
 }
 
 export async function startServer(options: ServerOptions) {

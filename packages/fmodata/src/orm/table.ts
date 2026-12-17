@@ -263,9 +263,6 @@ export interface FMTableOccurrenceOptions<
   TFields extends Record<string, FieldBuilder<any, any, any, any>>,
   TName extends string,
 > {
-  /** The entity ID (FMTID) for this table occurrence */
-  entityId?: `FMTID:${string}`;
-
   /** The comment for this table */
   comment?: string;
 
@@ -277,6 +274,8 @@ export interface FMTableOccurrenceOptions<
    */
   // biome-ignore lint/suspicious/noExplicitAny: Generic constraint accepting any Column configuration
   defaultSelect?: "all" | "schema" | ((columns: ColumnMap<TFields, TName>) => Record<string, Column<any, any, TName>>);
+  /** The entity ID (FMTID) for this table occurrence */
+  entityId?: `FMTID:${string}`;
 
   /** Navigation paths available from this table (for expand operations) */
   navigationPaths?: readonly string[];

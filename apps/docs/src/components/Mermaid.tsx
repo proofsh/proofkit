@@ -53,7 +53,7 @@ export function Mermaid({ chart }: { chart: string }) {
 
     return (
       <div
-        className="my-4 overflow-auto rounded-xl border bg-fd-card p-4 text-fd-foreground [&_.edge-label_text]:fill-current [&_.edge]:[stroke-dasharray:none]"
+        className="bg-fd-card text-fd-foreground my-4 overflow-auto rounded-xl border p-4 [&_.edge]:[stroke-dasharray:none] [&_.edge-label_text]:fill-current"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: Mermaid is rendered from local MDX content at build time.
         dangerouslySetInnerHTML={{ __html: svg }}
         style={mermaidStyle}

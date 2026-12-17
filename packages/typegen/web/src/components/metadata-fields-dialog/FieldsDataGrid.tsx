@@ -1,4 +1,5 @@
-import { flexRender, type ReactTable } from "@tanstack/react-table";
+import type { ReactTable } from "@tanstack/react-table";
+import { flexRender } from "@tanstack/react-table";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useEffect, useRef } from "react";
 import type { DataGridFeatures } from "../../lib/data-grid-features";
@@ -6,11 +7,11 @@ import { DataGrid, DataGridContainer } from "../ui/data-grid";
 import type { FieldRow } from "./types";
 
 interface FieldsDataGridProps {
-  table: ReactTable<DataGridFeatures, FieldRow>;
-  isLoading: boolean;
-  isError: boolean;
   error: Error | null;
+  isError: boolean;
+  isLoading: boolean;
   open: boolean;
+  table: ReactTable<DataGridFeatures, FieldRow>;
 }
 
 /**
@@ -59,7 +60,7 @@ export function FieldsDataGrid({ table, isLoading, isError, error, open }: Field
     return (
       <div className="flex h-full items-center justify-center p-8">
         <div className="space-y-2 text-center">
-          <div className="font-medium text-destructive">Failed to load fields</div>
+          <div className="text-destructive font-medium">Failed to load fields</div>
           {error instanceof Error && <div className="text-muted-foreground text-sm">{error.message}</div>}
         </div>
       </div>
@@ -84,12 +85,12 @@ export function FieldsDataGrid({ table, isLoading, isError, error, open }: Field
           }}
         >
           <table className="w-full border-separate border-spacing-0">
-            <thead className="sticky top-0 z-10 bg-background">
+            <thead className="bg-background sticky top-0 z-10">
               {table.getHeaderGroups().map((headerGroup) => (
                 <tr key={headerGroup.id}>
                   {headerGroup.headers.map((header) => (
                     <th
-                      className="h-10 border-b px-4 text-left align-middle font-normal text-secondary-foreground/80"
+                      className="text-secondary-foreground/80 h-10 border-b px-4 text-left align-middle font-normal"
                       key={header.id}
                       style={{
                         width: header.getSize(),
@@ -124,7 +125,7 @@ export function FieldsDataGrid({ table, isLoading, isError, error, open }: Field
                 if (virtualRows.length === 0 && rows.length > 0) {
                   // Fallback: if virtualizer hasn't initialized yet, show all rows
                   return rows.map((row) => (
-                    <tr className="border-b hover:bg-muted/40" key={row.id}>
+                    <tr className="hover:bg-muted/40 border-b" key={row.id}>
                       {row.getVisibleCells().map((cell) => (
                         <td className="px-4 py-3 align-middle" key={cell.id}>
                           {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -143,7 +144,7 @@ export function FieldsDataGrid({ table, isLoading, isError, error, open }: Field
                     {virtualRows.map((virtualRow) => {
                       const row = rows[virtualRow.index];
                       return (
-                        <tr className="border-b hover:bg-muted/40" key={row.id}>
+                        <tr className="hover:bg-muted/40 border-b" key={row.id}>
                           {row.getVisibleCells().map((cell) => (
                             <td className="px-4 py-3 align-middle" key={cell.id}>
                               {flexRender(cell.column.columnDef.cell, cell.getContext())}

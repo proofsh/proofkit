@@ -6,36 +6,37 @@ import type { z } from "zod/v4";
 import { defaultEnvNames, defaultFmMcpBaseUrl } from "../constants";
 import { getFmMcpSessionId } from "../fmMcpSession";
 import { rethrowMissingDependency } from "../optionalDeps";
-import { typegenConfig, type typegenConfigSingle } from "../types";
+import type { typegenConfigSingle } from "../types";
+import { typegenConfig } from "../types";
 import type { ApiContext } from "./app";
 
 interface LocalLayoutOrFolder {
-  name: string;
-  isFolder?: boolean;
   folderLayoutNames?: LocalLayoutOrFolder[];
+  isFolder?: boolean;
+  name: string;
   table?: string;
 }
 
 export interface CreateClientResult {
+  authType: "apiKey" | "username" | "fmMcp";
   client: {
     layouts?: () => Promise<{
       layouts: LocalLayoutOrFolder[];
     }>;
   };
   config: Extract<z.infer<typeof typegenConfigSingle>, { type: "fmdapi" }>;
-  server: string;
   db: string;
-  authType: "apiKey" | "username" | "fmMcp";
+  server: string;
 }
 
 export interface CreateClientError {
-  error: string;
-  statusCode: number;
   details?: Record<string, unknown>;
-  kind?: "missing_env" | "adapter_error" | "connection_error" | "unknown";
-  suspectedField?: "server" | "db" | "auth";
+  error: string;
   fmErrorCode?: string;
+  kind?: "missing_env" | "adapter_error" | "connection_error" | "unknown";
   message?: string;
+  statusCode: number;
+  suspectedField?: "server" | "db" | "auth";
 }
 
 type SingleConfig = z.infer<typeof typegenConfigSingle>;
@@ -49,8 +50,8 @@ interface ApiKeyAuth {
 }
 
 interface UsernameAuth {
-  username: string;
   password: string;
+  username: string;
 }
 
 interface ClarisIdAuth {
@@ -169,24 +170,24 @@ type EnvVarsResult =
     };
 
 export interface OdataClientResult {
-  db: {
-    listTableNames: () => Promise<string[]>;
-  };
+  authType: "apiKey" | "username" | "clarisId";
   connection: {
     listDatabaseNames: () => Promise<string[]>;
   };
-  server: string;
+  db: {
+    listTableNames: () => Promise<string[]>;
+  };
   dbName: string;
-  authType: "apiKey" | "username" | "clarisId";
+  server: string;
 }
 
 export interface OdataClientError {
-  error: string;
-  statusCode: number;
   details?: Record<string, unknown>;
+  error: string;
   kind?: "missing_env" | "adapter_error" | "connection_error" | "unknown";
-  suspectedField?: "server" | "db" | "auth";
   message?: string;
+  statusCode: number;
+  suspectedField?: "server" | "db" | "auth";
 }
 
 function getEnvVarsFromConfig(
@@ -265,7 +266,6 @@ function getEnvVarsFromConfig(
         if (!hasAnyAuth) {
           return "auth";
         }
-        return undefined;
       })(),
       message: (() => {
         if (!server) {

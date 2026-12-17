@@ -22,14 +22,14 @@
  */
 
 export interface MockResponse {
-  url: string;
-  method: string;
-  status: number;
   headers?: {
     "content-type"?: string;
     location?: string;
   };
+  method: string;
   response: unknown;
+  status: number;
+  url: string;
 }
 
 export type MockResponses = Record<string, MockResponse>;

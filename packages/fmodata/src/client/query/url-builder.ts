@@ -1,21 +1,22 @@
 import type { FMTable } from "../../orm/table";
 import { getTableName } from "../../orm/table";
-import { buildRecordPath, type RecordLocator } from "../builders/mutation-helpers";
+import type { RecordLocator } from "../builders/mutation-helpers";
+import { buildRecordPath } from "../builders/mutation-helpers";
 import { resolveTableId } from "../builders/table-utils";
 
 /**
  * Configuration for navigation from RecordBuilder or EntitySet
  */
 export interface NavigationConfig {
+  basePath?: string; // Full base path for chained entity set navigations
+  basePathEntityId?: string;
+  baseRelation?: string; // For chained navigations from navigated EntitySets
+  baseRelationEntityId?: string;
   recordLocator?: RecordLocator;
   relation: string;
   relationEntityId?: string;
-  sourceTableName: string;
   sourceTableEntityId?: string;
-  baseRelation?: string; // For chained navigations from navigated EntitySets
-  baseRelationEntityId?: string;
-  basePath?: string; // Full base path for chained entity set navigations
-  basePathEntityId?: string;
+  sourceTableName: string;
 }
 
 /**

@@ -118,15 +118,15 @@ export function InventoryTracker({ className, interactive = false }: InventoryTr
   };
 
   return (
-    <div className={cn("grid min-h-[620px] grid-cols-[1fr_310px] bg-background", className)}>
+    <div className={cn("bg-background grid min-h-[620px] grid-cols-[1fr_310px]", className)}>
       <section className="p-6">
         <div className="flex items-start justify-between gap-6">
           <div>
             <Badge appearance="outline" className="border-[#D15ABB]/20 bg-[#D15ABB]/10 text-[#8b1f6a]" size="sm">
               Inventory
             </Badge>
-            <h3 className="mt-3 font-bold text-3xl tracking-tight">Inventory Tracker</h3>
-            <p className="mt-1 text-muted-foreground text-sm">Monitor stock, reorder points, bins, and adjustments.</p>
+            <h3 className="mt-3 text-3xl font-bold tracking-tight">Inventory Tracker</h3>
+            <p className="text-muted-foreground mt-1 text-sm">Monitor stock, reorder points, bins, and adjustments.</p>
           </div>
           <button
             className={cn(buttonVariants({ variant: "primary" }), "h-10 rounded-full px-5")}
@@ -144,12 +144,12 @@ export function InventoryTracker({ className, interactive = false }: InventoryTr
           <Metric label="Incoming" value="126" />
         </div>
 
-        <div className="mt-5 rounded-2xl border border-border bg-card shadow-sm">
-          <div className="flex items-center justify-between gap-4 border-border border-b p-4">
+        <div className="border-border bg-card mt-5 rounded-2xl border shadow-sm">
+          <div className="border-border flex items-center justify-between gap-4 border-b p-4">
             <div className="relative min-w-[340px]">
-              <Search className="absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className="text-muted-foreground absolute top-1/2 left-4 size-4 -translate-y-1/2" />
               <input
-                className="h-10 w-full rounded-full border border-border bg-background pr-4 pl-11 text-sm outline-none transition placeholder:text-muted-foreground focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
+                className="border-border bg-background placeholder:text-muted-foreground h-10 w-full rounded-full border pr-4 pl-11 text-sm transition outline-none focus:border-[#D15ABB]/60 focus:ring-2 focus:ring-[#D15ABB]/15"
                 disabled={!interactive}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search item, SKU, bin..."
@@ -160,10 +160,10 @@ export function InventoryTracker({ className, interactive = false }: InventoryTr
               {categories.map((itemCategory) => (
                 <button
                   className={cn(
-                    "rounded-full px-3 py-2 font-medium text-xs transition",
+                    "rounded-full px-3 py-2 text-xs font-medium transition",
                     category === itemCategory
                       ? "bg-[#D15ABB] text-white"
-                      : "border border-border bg-background text-muted-foreground hover:bg-muted",
+                      : "border-border bg-background text-muted-foreground hover:bg-muted border",
                   )}
                   disabled={!interactive}
                   key={itemCategory}
@@ -176,7 +176,7 @@ export function InventoryTracker({ className, interactive = false }: InventoryTr
             </div>
           </div>
 
-          <div className="grid grid-cols-[1.4fr_0.8fr_0.7fr_0.7fr_0.8fr] border-border border-b bg-muted/35 px-4 py-3 font-medium text-[0.68rem] text-muted-foreground uppercase tracking-[0.16em]">
+          <div className="border-border bg-muted/35 text-muted-foreground grid grid-cols-[1.4fr_0.8fr_0.7fr_0.7fr_0.8fr] border-b px-4 py-3 text-[0.68rem] font-medium tracking-[0.16em] uppercase">
             <span>Item</span>
             <span>Bin</span>
             <span>Stock</span>
@@ -186,7 +186,7 @@ export function InventoryTracker({ className, interactive = false }: InventoryTr
           {filteredItems.map((item) => (
             <button
               className={cn(
-                "grid w-full grid-cols-[1.4fr_0.8fr_0.7fr_0.7fr_0.8fr] items-center border-border border-b px-4 py-3 text-left text-sm transition last:border-b-0",
+                "border-border grid w-full grid-cols-[1.4fr_0.8fr_0.7fr_0.7fr_0.8fr] items-center border-b px-4 py-3 text-left text-sm transition last:border-b-0",
                 interactive && "hover:bg-muted/35",
                 selectedItem.id === item.id && "bg-[#D15ABB]/5",
               )}
@@ -208,8 +208,8 @@ export function InventoryTracker({ className, interactive = false }: InventoryTr
         </div>
       </section>
 
-      <aside className="border-border border-l bg-muted/35 p-5">
-        <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+      <aside className="border-border bg-muted/35 border-l p-5">
+        <div className="border-border bg-card rounded-2xl border p-5 shadow-sm">
           <div className="flex items-center gap-3">
             <div className="flex size-11 items-center justify-center rounded-2xl bg-[#D15ABB]/10 text-[#8b1f6a]">
               <Boxes className="size-5" />
@@ -220,12 +220,12 @@ export function InventoryTracker({ className, interactive = false }: InventoryTr
             </div>
           </div>
 
-          <div className="mt-5 rounded-2xl border border-border bg-background p-4">
+          <div className="border-border bg-background mt-5 rounded-2xl border p-4">
             <div className="flex items-end justify-between">
               <span className="text-muted-foreground text-sm">Available stock</span>
-              <span className="font-bold text-4xl">{selectedItem.stock}</span>
+              <span className="text-4xl font-bold">{selectedItem.stock}</span>
             </div>
-            <div className="mt-4 h-2 overflow-hidden rounded-full bg-muted">
+            <div className="bg-muted mt-4 h-2 overflow-hidden rounded-full">
               <div
                 className={cn(
                   "h-full rounded-full",
@@ -275,14 +275,14 @@ export function InventoryTracker({ className, interactive = false }: InventoryTr
           </div>
         </div>
 
-        <div className="mt-4 rounded-2xl border border-border bg-card p-5 shadow-sm">
-          <div className="flex items-center gap-2 font-semibold text-sm">
+        <div className="border-border bg-card mt-4 rounded-2xl border p-5 shadow-sm">
+          <div className="flex items-center gap-2 text-sm font-semibold">
             <PackageCheck className="size-4 text-[#8b1f6a]" />
             Adjustment log
           </div>
-          <p className="mt-3 text-muted-foreground text-sm leading-6">{lastAdjustment}</p>
+          <p className="text-muted-foreground mt-3 text-sm leading-6">{lastAdjustment}</p>
           {selectedItem.stock <= selectedItem.reorderAt && (
-            <div className="mt-4 flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-amber-800 text-sm dark:border-amber-900 dark:bg-amber-950 dark:text-amber-300">
+            <div className="mt-4 flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-300">
               <AlertTriangle className="mt-0.5 size-4 shrink-0" />
               Below reorder point. Add this item to the next purchase order.
             </div>
@@ -295,9 +295,9 @@ export function InventoryTracker({ className, interactive = false }: InventoryTr
 
 function Metric({ label, tone = "default", value }: { label: string; tone?: "default" | "warning"; value: string }) {
   return (
-    <div className="rounded-2xl border border-border bg-card p-4 shadow-sm">
+    <div className="border-border bg-card rounded-2xl border p-4 shadow-sm">
       <div className="text-muted-foreground text-sm">{label}</div>
-      <div className={cn("mt-3 font-bold text-2xl", tone === "warning" && "text-amber-600")}>{value}</div>
+      <div className={cn("mt-3 text-2xl font-bold", tone === "warning" && "text-amber-600")}>{value}</div>
     </div>
   );
 }

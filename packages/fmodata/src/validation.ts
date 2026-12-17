@@ -98,14 +98,14 @@ export async function validateAndTransformInput<T extends Record<string, any>>(
 
 // Type for expand validation configuration
 export interface ExpandValidationConfig {
+  nestedExpands?: ExpandValidationConfig[];
   relation: string;
+  selectedFields?: string[];
+  // biome-ignore lint/suspicious/noExplicitAny: Accepts any FMTable configuration
+  table?: FMTable<any, any>; // For transformation
   targetSchema?: Partial<Record<string, StandardSchemaV1>>;
   // biome-ignore lint/suspicious/noExplicitAny: Accepts any FMTable configuration
   targetTable?: FMTable<any, any>;
-  // biome-ignore lint/suspicious/noExplicitAny: Accepts any FMTable configuration
-  table?: FMTable<any, any>; // For transformation
-  selectedFields?: string[];
-  nestedExpands?: ExpandValidationConfig[];
 }
 
 /**

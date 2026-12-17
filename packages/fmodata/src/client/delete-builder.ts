@@ -5,11 +5,11 @@ import { getTableName } from "../orm/table";
 import type { FMODataLayer, ODataConfig } from "../services";
 import type { ExecutableBuilder, ExecuteMethodOptions, ExecuteOptions, Result } from "../types";
 import { getAcceptHeader } from "../types";
+import type { RecordLocator } from "./builders/mutation-helpers";
 import {
   buildMutationUrl,
   extractAffectedRows,
   mergeMutationExecuteOptions,
-  type RecordLocator,
   resolveMutationTableId,
 } from "./builders/mutation-helpers";
 import { normalizeDatabasePath } from "./database-name";

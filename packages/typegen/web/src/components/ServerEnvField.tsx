@@ -1,4 +1,5 @@
-import { type Path, useFormContext, useWatch } from "react-hook-form";
+import type { Path } from "react-hook-form";
+import { useFormContext, useWatch } from "react-hook-form";
 import type { z } from "zod";
 import { useEnvValue } from "../lib/envValues";
 import type { configSchema } from "../lib/schema";
@@ -8,11 +9,11 @@ import { Input } from "./ui/input";
 type FormData = z.infer<typeof configSchema>;
 
 interface EnvVarFieldProps {
-  index: number;
+  defaultValue: string;
   fieldName: Path<{ config: FormData[] }>;
+  index: number;
   label: string;
   placeholder: string;
-  defaultValue: string;
   type?: "text" | "password";
 }
 
@@ -29,9 +30,8 @@ export function EnvVarField({ fieldName, label, placeholder, defaultValue, type 
   // Handle nested paths where watch might return objects or other types
   const envNameForQuery: string | undefined = (() => {
     if (typeof envName === "string") {
-      return envName.trim() !== "" ? envName : undefined;
+      return envName.trim() === "" ? undefined : envName;
     }
-    return undefined;
   })();
 
   // Get the resolved value from the server
@@ -53,7 +53,7 @@ export function EnvVarField({ fieldName, label, placeholder, defaultValue, type 
             />
           </FormControl>
           {(envNameForQuery || defaultValue) && (
-            <div className="mt-1 text-muted-foreground text-xs">
+            <div className="text-muted-foreground mt-1 text-xs">
               {(() => {
                 if (isLoading) {
                   return <span>Loading...</span>;

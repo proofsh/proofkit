@@ -1,15 +1,18 @@
 import { Effect } from "effect";
-import buildQuery, { type QueryOptions } from "odata-query";
+import type { QueryOptions } from "odata-query";
+import buildQuery from "odata-query";
 import { requestFromService, runLayerResult } from "../effect";
 import type { FMODataErrorType } from "../errors";
 import { BuilderInvariantError, isFMODataError, ResponseStructureError } from "../errors";
 import type { FilterExpression } from "../orm/operators";
-import { type FMTable, getTableName, type InferSchemaOutputFromFMTable } from "../orm/table";
+import type { FMTable, InferSchemaOutputFromFMTable } from "../orm/table";
+import { getTableName } from "../orm/table";
 import type { FMODataLayer, ODataConfig } from "../services";
 import type { ExecutableBuilder, ExecuteMethodOptions, ExecuteOptions, Result } from "../types";
 import { createODataRequest, mergeExecuteOptions } from "./builders/index";
 import { parseErrorResponse } from "./error-parser";
-import { type NavigationConfig, QueryUrlBuilder } from "./query/url-builder";
+import type { NavigationConfig } from "./query/url-builder";
+import { QueryUrlBuilder } from "./query/url-builder";
 import { createClientRuntime } from "./runtime";
 
 function normalizeCountBuildError(error: unknown): FMODataErrorType {

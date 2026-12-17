@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
-import { type Path, useFormContext } from "react-hook-form";
+import type { Path } from "react-hook-form";
+import { useFormContext } from "react-hook-form";
 import { Button, ButtonArrow } from "@/components/ui/button";
 import {
   Command,
@@ -23,13 +24,13 @@ interface FormData {
 }
 
 interface ErrorDetails {
+  fmErrorCode?: string;
   missing?: {
     server?: boolean;
     db?: boolean;
     auth?: boolean;
     password?: boolean;
   };
-  fmErrorCode?: string;
   suspectedField?: "server" | "db" | "auth";
 }
 
@@ -133,11 +134,11 @@ export function LayoutSelector({ configIndex, path }: { configIndex: number; pat
                   <CommandList>
                     {(() => {
                       if (isLoading) {
-                        return <div className="py-6 text-center text-muted-foreground text-sm">Loading layouts...</div>;
+                        return <div className="text-muted-foreground py-6 text-center text-sm">Loading layouts...</div>;
                       }
                       if (isError) {
                         return (
-                          <div className="space-y-2 px-4 py-6 text-destructive text-sm">
+                          <div className="text-destructive space-y-2 px-4 py-6 text-sm">
                             <div className="text-center font-medium">
                               {error instanceof Error ? error.message : "Failed to load layouts"}
                             </div>

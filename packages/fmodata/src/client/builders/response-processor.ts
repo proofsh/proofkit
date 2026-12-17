@@ -10,18 +10,18 @@ import { ExpandBuilder } from "./expand-builder";
 import type { ExpandConfig } from "./shared-types";
 
 export interface ProcessResponseConfig {
-  // biome-ignore lint/suspicious/noExplicitAny: Accepts any FMTable configuration
-  table?: FMTable<any, any>;
-  // biome-ignore lint/suspicious/noExplicitAny: Dynamic schema shape from table configuration
-  schema?: Record<string, any>;
-  singleMode: "exact" | "maybe" | false;
-  selectedFields?: string[];
   expandValidationConfigs?: ExpandValidationConfig[];
-  skipValidation?: boolean;
-  useEntityIds?: boolean;
-  includeSpecialColumns?: boolean;
   // Mapping from field names to output keys (for renamed fields in select)
   fieldMapping?: Record<string, string>;
+  includeSpecialColumns?: boolean;
+  // biome-ignore lint/suspicious/noExplicitAny: Dynamic schema shape from table configuration
+  schema?: Record<string, any>;
+  selectedFields?: string[];
+  singleMode: "exact" | "maybe" | false;
+  skipValidation?: boolean;
+  // biome-ignore lint/suspicious/noExplicitAny: Accepts any FMTable configuration
+  table?: FMTable<any, any>;
+  useEntityIds?: boolean;
 }
 
 /**

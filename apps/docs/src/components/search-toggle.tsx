@@ -3,7 +3,8 @@ import { useSearchContext } from "fumadocs-ui/contexts/search";
 import { Search } from "lucide-react";
 import type { ComponentProps } from "react";
 import { cn } from "../lib/cn";
-import { type ButtonProps, buttonVariants } from "./ui/button";
+import type { ButtonProps } from "./ui/button";
+import { buttonVariants } from "./ui/button";
 
 interface SearchToggleProps extends Omit<ComponentProps<"button">, "color">, ButtonProps {
   hideIfDisabled?: boolean;
@@ -53,7 +54,7 @@ export function LargeSearchToggle({
       type="button"
       {...props}
       className={cn(
-        "inline-flex items-center gap-2 rounded-lg border bg-fd-secondary/50 p-1.5 ps-2 text-fd-muted-foreground text-sm transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground",
+        "bg-fd-secondary/50 text-fd-muted-foreground hover:bg-fd-accent hover:text-fd-accent-foreground inline-flex items-center gap-2 rounded-lg border p-1.5 ps-2 text-sm transition-colors",
         props.className,
       )}
       onClick={() => {
@@ -64,7 +65,7 @@ export function LargeSearchToggle({
       Search
       <div className="ms-auto inline-flex gap-0.5">
         {hotKey.map((k, i) => (
-          <kbd className="rounded-md border bg-fd-background px-1.5" key={i}>
+          <kbd className="bg-fd-background rounded-md border px-1.5" key={i}>
             {k.display}
           </kbd>
         ))}

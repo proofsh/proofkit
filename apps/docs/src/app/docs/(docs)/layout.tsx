@@ -31,7 +31,7 @@ const newBadgePages = new Set<string>(["/docs/ai/persistent-data", "/docs/ai/enh
 
 function NewBadge() {
   return (
-    <span className="ms-auto rounded-full bg-blue-500/15 px-1.5 py-0.5 font-medium text-[10px] text-blue-600 uppercase leading-none tracking-wide dark:text-blue-400">
+    <span className="ms-auto rounded-full bg-blue-500/15 px-1.5 py-0.5 text-[10px] leading-none font-medium tracking-wide text-blue-600 uppercase dark:text-blue-400">
       New
     </span>
   );
@@ -81,7 +81,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       }}
       sidebar={{
         footer: (
-          <div className="mt-2 flex items-center justify-center text-muted-foreground text-xs">
+          <div className="text-muted-foreground mt-2 flex items-center justify-center text-xs">
             <p>
               Made with ❤️ by{" "}
               <a className="underline" href="https://proof.sh" rel="noopener" target="_blank">

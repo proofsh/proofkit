@@ -10,14 +10,14 @@ import type { MockResponse } from "../fixtures/responses";
 type MakeRequestResult<T> = { data: T; error: undefined } | { data: undefined; error: Error };
 
 interface MockDatabase {
+  _getDatabaseName: string;
   _makeRequest<T>(path: string, options?: RequestInit): Promise<MakeRequestResult<T>>;
+  getMetadata: () => Promise<unknown>;
   // Stub properties for type compatibility
   schema: {
     createTable: () => Promise<unknown>;
     addFields: () => Promise<unknown>;
   };
-  getMetadata: () => Promise<unknown>;
-  _getDatabaseName: string;
 }
 
 /**
