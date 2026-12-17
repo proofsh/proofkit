@@ -1,9 +1,9 @@
-import type { FFetchOptions } from "@fetchkit/ffetch";
 import type { FMTable } from "../../orm/table";
 import { getTableId as getTableIdHelper, getTableName, isUsingEntityIds } from "../../orm/table";
 import type { ExecuteOptions } from "../../types";
 import { getAcceptHeader } from "../../types";
 import { normalizeDatabasePath } from "../database-name";
+import type { FFetchRequestOptions } from "../fetch-options";
 
 /**
  * Resolves table identifier based on entity ID settings.
@@ -48,9 +48,9 @@ export function mergeEntityIdOptions<T extends Record<string, any>>(
  * Type-safe helper for merging execute options with entity ID settings
  */
 export function mergeExecuteOptions(
-  options: (RequestInit & FFetchOptions & ExecuteOptions) | undefined,
+  options: (RequestInit & FFetchRequestOptions & ExecuteOptions) | undefined,
   databaseUseEntityIds: boolean,
-): RequestInit & FFetchOptions & { useEntityIds?: boolean } {
+): RequestInit & FFetchRequestOptions & { useEntityIds?: boolean } {
   return mergeEntityIdOptions(options, databaseUseEntityIds);
 }
 

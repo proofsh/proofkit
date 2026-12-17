@@ -1,5 +1,5 @@
 /** biome-ignore-all lint/complexity/noBannedTypes: Empty object type represents no expands by default */
-import type { FFetchOptions } from "@fetchkit/ffetch";
+
 import { Effect } from "effect";
 import { requestFromService, runLayerResult } from "../effect";
 import { BuilderInvariantError } from "../errors";
@@ -33,6 +33,7 @@ import {
 } from "./builders/index";
 import { buildRecordPath, type RecordLocator } from "./builders/mutation-helpers";
 import { parseErrorResponse } from "./error-parser";
+import type { FFetchRequestOptions } from "./fetch-options";
 import type { ResolveExpandedRelations, SystemColumnsFromOption, SystemColumnsOption } from "./query/types";
 import { QueryBuilder } from "./query-builder";
 import { createClientRuntime } from "./runtime";
@@ -264,8 +265,8 @@ export class RecordBuilder<
   /**
    * Helper to merge database-level useEntityIds and includeSpecialColumns with per-request options
    */
-  private mergeExecuteOptions(options?: RequestInit & FFetchOptions & ExecuteOptions): RequestInit &
-    FFetchOptions & {
+  private mergeExecuteOptions(options?: RequestInit & FFetchRequestOptions & ExecuteOptions): RequestInit &
+    FFetchRequestOptions & {
       useEntityIds?: boolean;
       includeSpecialColumns?: boolean;
     } {

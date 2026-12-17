@@ -1,4 +1,5 @@
 import { CircuitOpenError, TimeoutError } from "@fetchkit/ffetch";
+import { circuitPlugin } from "@fetchkit/ffetch/plugins/circuit";
 import { FMServerConnection, fmTableOccurrence, SchemaLockedError, textField } from "@proofkit/fmodata";
 import { expect, it, vi } from "vitest";
 
@@ -122,4 +123,43 @@ it("respects a caller's dedupe key for otherwise identical requests", async () =
   await Promise.all([db.getMetadata(), db.getMetadata()]);
   expect(dedupeHashFn).toHaveBeenCalledTimes(2);
   expect(fetchHandler).toHaveBeenCalledTimes(2);
+});
+
+it("dedupes when enabled per request", async () => {
+  const fetchHandler = vi.fn(async () => Response.json({ value: [] }));
+  const db = new FMServerConnection({ ...config, fetchClientOptions: { fetchHandler } }).database("Test.fmp12");
+  await Promise.all([db.from(contacts).list().execute(), db.from(contacts).list().execute()]);
+  expect(fetchHandler).toHaveBeenCalledTimes(2);
+  fetchHandler.mockClear();
+  await Promise.all([
+    db.from(contacts).list().execute({ dedupe: true }),
+    db.from(contacts).list().execute({ dedupe: true }),
+  ]);
+  expect(fetchHandler).toHaveBeenCalledTimes(1);
+});
+
+it("calls legacy circuit hooks", async () => {
+  const onCircuitOpen = vi.fn();
+  const db = new FMServerConnection({
+    ...config,
+    fetchClientOptions: {
+      fetchHandler: vi.fn().mockRejectedValue(new Error("Offline")),
+      circuit: { threshold: 1, reset: 60_000 },
+      hooks: { onCircuitOpen },
+    },
+  }).database("Test.fmp12");
+  await db.from(contacts).list().execute();
+  expect(onCircuitOpen).toHaveBeenCalledWith(expect.any(Request));
+});
+
+it("installs ffetch plugins", async () => {
+  const handler = vi.fn().mockRejectedValue(new Error("Offline"));
+  const db = new FMServerConnection({
+    ...config,
+    fetchClientOptions: { fetchHandler: handler, plugins: [circuitPlugin({ threshold: 1, reset: 60_000 })] },
+  }).database("Test.fmp12");
+  await db.from(contacts).list().execute();
+  const second = await db.from(contacts).list().execute();
+  expect(second.error).toBeInstanceOf(CircuitOpenError);
+  expect(handler).toHaveBeenCalledTimes(1);
 });

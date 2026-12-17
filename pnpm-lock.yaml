@@ -333,8 +333,8 @@ importers:
   packages/fmodata:
     dependencies:
       '@fetchkit/ffetch':
-        specifier: ^4.2.0
-        version: 4.3.0
+        specifier: ^5.8.0
+        version: 5.8.0
       amazon-cognito-identity-js:
         specifier: ^6.3.22
         version: 6.3.22
@@ -342,8 +342,8 @@ importers:
         specifier: ^0.6.5
         version: 0.6.5
       commander:
-        specifier: ^14.0.2
-        version: 14.0.3
+        specifier: ^15.1.0
+        version: 15.1.0
       dotenv:
         specifier: ^16.6.1
         version: 16.6.1
@@ -540,8 +540,8 @@ importers:
         specifier: ^3.2.2
         version: 3.2.2(react@19.2.3)
       '@fetchkit/ffetch':
-        specifier: ^4.2.0
-        version: 4.3.0
+        specifier: ^5.8.0
+        version: 5.8.0
       '@headless-tree/core':
         specifier: ^1.6.2
         version: 1.8.1
@@ -1674,8 +1674,9 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fetchkit/ffetch@4.3.0':
-    resolution: {integrity: sha512-b49lxOxXLuwtIxs071pQ4OKLND6k+WEwbTQhK+vv9UKSXVWTBntkKGm1pdkD1KNhmD8dS/7AKihcgCYRBPPKTQ==}
+  '@fetchkit/ffetch@5.8.0':
+    resolution: {integrity: sha512-t0RB6dp6+0uiWapdgBTU/Vrapu1QEg+N621UnnZuWzreKOuuEbi07KhyK38SUP7hwKR3UNBx10FNLxggVfP31w==}
+    engines: {node: '>=20.6.0'}
 
   '@floating-ui/core@1.8.0':
     resolution: {integrity: sha512-0CIZ5itps/8x7BG8dEIhs53BvCUH2PCoogtakwRTut+Arm58sJooJ0AuZhLw2HJYIR5cMLNPBSS728sPho2khQ==}
@@ -9035,7 +9036,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fetchkit/ffetch@4.3.0': {}
+  '@fetchkit/ffetch@5.8.0': {}
 
   '@floating-ui/core@1.8.0':
     dependencies:

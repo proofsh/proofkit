@@ -11,9 +11,9 @@
  * or MockFMServerConnection (testing).
  */
 
-import type { FFetchOptions } from "@fetchkit/ffetch";
 import { Context, Effect, Layer } from "effect";
 import type { DatabaseNameNormalizationMode } from "./client/database-name";
+import type { FFetchRequestOptions } from "./client/fetch-options";
 import type { FMODataErrorType } from "./errors";
 import { MissingLayerServiceError } from "./errors";
 import type { InternalLogger } from "./logger";
@@ -24,7 +24,7 @@ export interface HttpClient {
   readonly request: <T>(
     url: string,
     options?: RequestInit &
-      FFetchOptions & {
+      FFetchRequestOptions & {
         normalizeDatabaseName?: boolean;
         databaseNameNormalizationMode?: DatabaseNameNormalizationMode;
         useEntityIds?: boolean;

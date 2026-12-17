@@ -8,9 +8,9 @@
  * The public API surface (Result<T>) remains unchanged.
  */
 
-import type { FFetchOptions } from "@fetchkit/ffetch";
 import { Effect, Schedule } from "effect";
 import type { DatabaseNameNormalizationMode } from "./client/database-name";
+import type { FFetchRequestOptions } from "./client/fetch-options";
 import type { FMODataErrorType } from "./errors";
 import { BuilderInvariantError, isFMODataError, isTransientError } from "./errors";
 import type {
@@ -42,7 +42,7 @@ export function fromResult<T>(promise: Promise<Result<T>>): Effect.Effect<T, FMO
 export function requestFromService<T>(
   url: string,
   options?: RequestInit &
-    FFetchOptions & {
+    FFetchRequestOptions & {
       normalizeDatabaseName?: boolean;
       databaseNameNormalizationMode?: DatabaseNameNormalizationMode;
       useEntityIds?: boolean;

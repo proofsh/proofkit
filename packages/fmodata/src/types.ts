@@ -1,5 +1,5 @@
-import type { FFetchOptions } from "@fetchkit/ffetch";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
+import type { FFetchRequestOptions } from "./client/fetch-options";
 
 export interface BasicAuth {
   username: string;
@@ -225,11 +225,10 @@ export type FetchHandler = (input: RequestInfo | URL, init?: RequestInit) => Pro
 /**
  * Combined type for execute() method options.
  *
- * Uses FFetchOptions from @fetchkit/ffetch to ensure proper type inference.
- * FFetchOptions is re-exported in the package to ensure type availability in consuming packages.
+ * Uses fmodata's per-request ffetch options (FFetchOptions without `plugins`).
  */
 export type ExecuteMethodOptions<EO extends ExecuteOptions = ExecuteOptions> = RequestInit &
-  FFetchOptions &
+  FFetchRequestOptions &
   ExecuteOptions &
   EO;
 
