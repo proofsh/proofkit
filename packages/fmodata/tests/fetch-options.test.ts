@@ -1,4 +1,5 @@
 import { CircuitOpenError, TimeoutError } from "@fetchkit/ffetch";
+import { circuitPlugin } from "@fetchkit/ffetch/plugins/circuit";
 import { FMServerConnection, fmTableOccurrence, SchemaLockedError, textField } from "@proofkit/fmodata";
 import { expect, it, vi } from "vitest";
 
@@ -122,4 +123,95 @@ it("respects a caller's dedupe key for otherwise identical requests", async () =
   await Promise.all([db.getMetadata(), db.getMetadata()]);
   expect(dedupeHashFn).toHaveBeenCalledTimes(2);
   expect(fetchHandler).toHaveBeenCalledTimes(2);
+});
+
+it("dedupes when enabled per request", async () => {
+  const fetchHandler = vi.fn(async () => Response.json({ value: [] }));
+  const db = new FMServerConnection({ ...config, fetchClientOptions: { fetchHandler } }).database("Test.fmp12");
+  await Promise.all([db.from(contacts).list().execute(), db.from(contacts).list().execute()]);
+  expect(fetchHandler).toHaveBeenCalledTimes(2);
+  fetchHandler.mockClear();
+  await Promise.all([
+    db.from(contacts).list().execute({ dedupe: true }),
+    db.from(contacts).list().execute({ dedupe: true }),
+  ]);
+  expect(fetchHandler).toHaveBeenCalledTimes(1);
+});
+
+it("calls legacy circuit hooks", async () => {
+  const onCircuitOpen = vi.fn();
+  const db = new FMServerConnection({
+    ...config,
+    fetchClientOptions: {
+      fetchHandler: vi.fn().mockRejectedValue(new Error("Offline")),
+      circuit: { threshold: 1, reset: 60_000 },
+      hooks: { onCircuitOpen },
+    },
+  }).database("Test.fmp12");
+  await db.from(contacts).list().execute();
+  expect(onCircuitOpen).toHaveBeenCalledWith(expect.any(Request));
+});
+
+it("installs ffetch plugins", async () => {
+  const handler = vi.fn().mockRejectedValue(new Error("Offline"));
+  const db = new FMServerConnection({
+    ...config,
+    fetchClientOptions: { fetchHandler: handler, plugins: [circuitPlugin({ threshold: 1, reset: 60_000 })] },
+  }).database("Test.fmp12");
+  await db.from(contacts).list().execute();
+  const second = await db.from(contacts).list().execute();
+  expect(second.error).toBeInstanceOf(CircuitOpenError);
+  expect(handler).toHaveBeenCalledTimes(1);
+});
+
+it.each([500, 429])("returns FileMaker errors from a %i that trips the legacy circuit", async (status) => {
+  const handler = vi.fn(async () =>
+    Response.json({ error: { code: "303", message: "Database schema is locked" } }, { status }),
+  );
+  const db = new FMServerConnection({
+    ...config,
+    fetchClientOptions: { fetchHandler: handler, circuit: { threshold: 1, reset: 60_000 } },
+  }).database("Test.fmp12");
+  const first = await db.from(contacts).list().execute();
+  expect(first.error).toBeInstanceOf(SchemaLockedError);
+  const second = await db.from(contacts).list().execute();
+  expect(second.error).toBeInstanceOf(CircuitOpenError);
+  expect(handler).toHaveBeenCalledTimes(1);
+});
+
+it("calls a blocked request's own onCircuitOpen hook", async () => {
+  const connectionHook = vi.fn();
+  const requestHook = vi.fn();
+  const db = new FMServerConnection({
+    ...config,
+    fetchClientOptions: {
+      fetchHandler: vi.fn().mockRejectedValue(new Error("Offline")),
+      circuit: { threshold: 1, reset: 60_000 },
+      hooks: { onCircuitOpen: connectionHook },
+    },
+  }).database("Test.fmp12");
+  await db.from(contacts).list().execute();
+  expect(connectionHook).toHaveBeenCalled();
+  const connectionCalls = connectionHook.mock.calls.length;
+  const blocked = await db
+    .from(contacts)
+    .list()
+    .execute({ hooks: { onCircuitOpen: requestHook } });
+  expect(blocked.error).toBeInstanceOf(CircuitOpenError);
+  expect(requestHook).toHaveBeenCalledWith(expect.any(Request));
+  expect(connectionHook).toHaveBeenCalledTimes(connectionCalls);
+});
+
+it("counts retried attempts toward the legacy circuit", async () => {
+  const handler = vi.fn(async () => new Response(null, { status: 503 }));
+  const db = new FMServerConnection({
+    ...config,
+    fetchClientOptions: { fetchHandler: handler, retries: 1, retryDelay: 0, circuit: { threshold: 2, reset: 60_000 } },
+  }).database("Test.fmp12");
+  const first = await db.from(contacts).list().execute();
+  expect(first.error).not.toBeInstanceOf(CircuitOpenError);
+  expect(handler).toHaveBeenCalledTimes(2);
+  const second = await db.from(contacts).list().execute();
+  expect(second.error).toBeInstanceOf(CircuitOpenError);
+  expect(handler).toHaveBeenCalledTimes(2);
 });

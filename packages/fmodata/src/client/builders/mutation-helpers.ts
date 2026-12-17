@@ -1,8 +1,8 @@
-import type { FFetchOptions } from "@fetchkit/ffetch";
 import { BuilderInvariantError, InvalidLocationHeaderError } from "../../errors";
 import type { FMTable } from "../../orm/table";
 import { getTableName } from "../../orm/table";
 import type { ExecuteOptions } from "../../types";
+import type { FFetchRequestOptions } from "../fetch-options";
 import { resolveTableId } from "./table-utils";
 
 const ROWID_MATCH_REGEX = /ROWID=(\d+)/;
@@ -41,10 +41,10 @@ export function buildRecordPath(pathPrefix: string, recordLocator: RecordLocator
 }
 
 export function mergeMutationExecuteOptions(
-  options: (RequestInit & FFetchOptions & ExecuteOptions) | undefined,
+  options: (RequestInit & FFetchRequestOptions & ExecuteOptions) | undefined,
   databaseUseEntityIds: boolean,
   databaseIncludeSpecialColumns: boolean,
-): RequestInit & FFetchOptions & { useEntityIds?: boolean; includeSpecialColumns?: boolean } {
+): RequestInit & FFetchRequestOptions & { useEntityIds?: boolean; includeSpecialColumns?: boolean } {
   return {
     ...options,
     useEntityIds: options?.useEntityIds ?? databaseUseEntityIds,

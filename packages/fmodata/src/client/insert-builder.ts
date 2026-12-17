@@ -1,4 +1,3 @@
-import type { FFetchOptions } from "@fetchkit/ffetch";
 import { Effect } from "effect";
 import { fromValidation, requestFromService, runLayerResult, tryEffect } from "../effect";
 import type { FMODataErrorType } from "../errors";
@@ -27,6 +26,7 @@ import {
 } from "./builders/mutation-helpers";
 import { normalizeDatabasePath } from "./database-name";
 import { parseErrorResponse } from "./error-parser";
+import type { FFetchRequestOptions } from "./fetch-options";
 import { createClientRuntime } from "./runtime";
 import { safeJsonParse } from "./sanitize-json";
 
@@ -77,8 +77,8 @@ export class InsertBuilder<
    * Helper to merge database-level useEntityIds with per-request options
    */
   private mergeExecuteOptions(
-    options?: RequestInit & FFetchOptions & ExecuteOptions,
-  ): RequestInit & FFetchOptions & { useEntityIds?: boolean; includeSpecialColumns?: boolean } {
+    options?: RequestInit & FFetchRequestOptions & ExecuteOptions,
+  ): RequestInit & FFetchRequestOptions & { useEntityIds?: boolean; includeSpecialColumns?: boolean } {
     return mergeMutationExecuteOptions(options, this.config.useEntityIds, this.config.includeSpecialColumns);
   }
 

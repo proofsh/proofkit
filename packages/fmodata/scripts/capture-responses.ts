@@ -35,7 +35,7 @@
 import { writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import createClient from "@fetchkit/ffetch";
+import { createClient } from "@fetchkit/ffetch";
 import { config } from "dotenv";
 
 // Regex patterns

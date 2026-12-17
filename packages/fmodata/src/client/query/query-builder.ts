@@ -1,5 +1,5 @@
 /** biome-ignore-all lint/style/useReadonlyClassProperties: properties are reassigned in cloneWithChanges() */
-import type { FFetchOptions } from "@fetchkit/ffetch";
+
 import { Effect } from "effect";
 import buildQuery, { type QueryOptions } from "odata-query";
 import { requestFromService, runLayerResult } from "../../effect";
@@ -39,6 +39,7 @@ import {
   processSelectWithRenames,
 } from "../builders/index";
 import { parseErrorResponse } from "../error-parser";
+import type { FFetchRequestOptions } from "../fetch-options";
 import { createClientRuntime } from "../runtime";
 import { safeJsonParse } from "../sanitize-json";
 import type { QueryReturnType, SystemColumnsOption, TypeSafeOrderBy } from "./types";
@@ -266,8 +267,8 @@ export class QueryBuilder<
   /**
    * Helper to merge database-level useEntityIds and includeSpecialColumns with per-request options
    */
-  private mergeExecuteOptions(options?: RequestInit & FFetchOptions & ExecuteOptions): RequestInit &
-    FFetchOptions & {
+  private mergeExecuteOptions(options?: RequestInit & FFetchRequestOptions & ExecuteOptions): RequestInit &
+    FFetchRequestOptions & {
       useEntityIds?: boolean;
       includeSpecialColumns?: boolean;
     } {

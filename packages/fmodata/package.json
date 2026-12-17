@@ -60,10 +60,10 @@
     "global:link": "pnpm link --global"
   },
   "dependencies": {
-    "@fetchkit/ffetch": "^4.2.0",
+    "@fetchkit/ffetch": "^5.8.0",
     "amazon-cognito-identity-js": "^6.3.22",
     "cli-table3": "^0.6.5",
-    "commander": "^14.0.2",
+    "commander": "^15.1.0",
     "dotenv": "^16.6.1",
     "effect": "^4.0.0",
     "es-toolkit": "^1.43.0",
@@ -93,7 +93,7 @@
     "zod": "^4.3.5"
   },
   "engines": {
-    "node": "^22.0.0 || ^24.0.0 || ^26.0.0"
+    "node": "^22.12.0 || ^24.0.0 || ^26.0.0"
   },
   "files": [
     "src",

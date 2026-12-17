@@ -9,7 +9,7 @@
 
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import createClient from "@fetchkit/ffetch";
+import { createClient } from "@fetchkit/ffetch";
 import { config } from "dotenv";
 
 const __filename = fileURLToPath(import.meta.url);

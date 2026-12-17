@@ -1,4 +1,3 @@
-import type { FFetchOptions } from "@fetchkit/ffetch";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 import { requestFromService, runLayerOrThrow, runLayerResult } from "../effect";
 import { BuilderInvariantError, MetadataNotFoundError, SchemaValidationFailedError } from "../errors";
@@ -8,6 +7,7 @@ import type { ExecutableBuilder, ExecutionContext, Metadata, Result } from "../t
 import { BatchBuilder } from "./batch-builder";
 import { stripFmp12Extension } from "./database-name";
 import { EntitySet } from "./entity-set";
+import type { FFetchRequestOptions } from "./fetch-options";
 import { SchemaManager } from "./schema-manager";
 import { WebhookManager } from "./webhook-builder";
 
@@ -114,7 +114,7 @@ export class Database<IncludeSpecialColumns extends boolean = false> {
    * @internal Used by adapter packages for raw OData requests.
    * Makes requests through the Effect DI layer.
    */
-  _makeRequest<T>(path: string, options?: RequestInit & FFetchOptions): Promise<Result<T>> {
+  _makeRequest<T>(path: string, options?: RequestInit & FFetchRequestOptions): Promise<Result<T>> {
     const pipeline = requestFromService<T>(`/${this.databaseName}${path}`, options);
     return runLayerResult(this._layer, pipeline);
   }

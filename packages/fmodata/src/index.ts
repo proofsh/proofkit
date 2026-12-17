@@ -1,7 +1,7 @@
 // Barrel file - exports all public API from the client folder
 /** biome-ignore-all lint/performance/noBarrelFile: Re-exporting all public API from the client folder */
 
-export type { FFetchOptions } from "@fetchkit/ffetch";
+export type { ClientPlugin } from "@fetchkit/ffetch";
 // Re-export ffetch errors and types
 export {
   AbortError,
@@ -14,6 +14,7 @@ export type { CountBuilder } from "./client/count-builder";
 // Type-only exports - for type annotations only, not direct instantiation
 export type { Database } from "./client/database";
 export type { EntitySet } from "./client/entity-set";
+export type { DedupeHashParams, FFetchHooks, FFetchOptions, FFetchRequestOptions } from "./client/fetch-options";
 // Main API - use these functions to create tables and occurrences
 export { FMServerConnection } from "./client/filemaker-odata";
 export type {

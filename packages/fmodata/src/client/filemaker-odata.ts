@@ -1,7 +1,7 @@
-import createClient, {
+import {
   AbortError,
   CircuitOpenError,
-  type FFetchOptions,
+  createClient,
   NetworkError,
   RetryLimitError,
   TimeoutError,
@@ -19,19 +19,10 @@ import { mergePreferHeaderValues } from "./builders/mutation-helpers";
 import { ClarisIdAuthManager } from "./claris-id";
 import { Database } from "./database";
 import { type DatabaseNameNormalizationMode, normalizeDatabasePath } from "./database-name";
+import { type FFetchOptions, type FFetchRequestOptions, toCoreFFetchOptions } from "./fetch-options";
 import { safeJsonParse } from "./sanitize-json";
 
 const TRAILING_SLASH_REGEX = /\/+$/;
-
-// ffetch's default key ignores headers, but OData serves multiple representations at the same URL.
-const odataDedupeKey: NonNullable<FFetchOptions["dedupeHashFn"]> = ({ method, url, body, headers }) => {
-  // Only share requests whose bodies can be compared without reading a stream or binary data.
-  if (body != null && typeof body !== "string") {
-    return undefined;
-  }
-  const requestHeaders = new Headers(headers);
-  return JSON.stringify([method, url, body, requestHeaders.get("Accept"), requestHeaders.get("Prefer")]);
-};
 
 export class FMServerConnection implements ExecutionContext {
   private readonly fetchClient: ReturnType<typeof createClient>;
@@ -53,11 +44,7 @@ export class FMServerConnection implements ExecutionContext {
   }) {
     this.logger = createLogger(config.logger);
     this._fetchClientOptions = config.fetchClientOptions;
-    this.fetchClient = createClient({
-      retries: 0,
-      ...config.fetchClientOptions,
-      dedupeHashFn: config.fetchClientOptions?.dedupeHashFn ?? odataDedupeKey,
-    });
+    this.fetchClient = createClient(toCoreFFetchOptions(config.fetchClientOptions));
     // Ensure the URL uses https://, is valid, and has no trailing slash
     const url = new URL(config.serverUrl);
     if (url.protocol !== "https:") {
@@ -148,7 +135,7 @@ export class FMServerConnection implements ExecutionContext {
       request: <T>(
         url: string,
         options?: RequestInit &
-          FFetchOptions & {
+          FFetchRequestOptions & {
             normalizeDatabaseName?: boolean;
             databaseNameNormalizationMode?: DatabaseNameNormalizationMode;
             useEntityIds?: boolean;
@@ -239,7 +226,7 @@ export class FMServerConnection implements ExecutionContext {
   private _makeRequestEffect<T>(
     url: string,
     options?: RequestInit &
-      FFetchOptions & {
+      FFetchRequestOptions & {
         normalizeDatabaseName?: boolean;
         databaseNameNormalizationMode?: DatabaseNameNormalizationMode;
         useEntityIds?: boolean;
@@ -315,15 +302,13 @@ export class FMServerConnection implements ExecutionContext {
         const { authorization: _authorization, ...loggableHeaders } = Object.fromEntries(headers.entries());
         logger.debug("Request headers:", loggableHeaders);
 
-        const response = await this.fetchClient(fullUrl, {
+        // ffetch gives each deduplicated caller its own Response clone.
+        return await this.fetchClient(fullUrl, {
           ...restOptions,
           headers,
           // Keep the response body available for FileMaker-specific HTTP errors below.
           throwOnHttpError: false,
         });
-        // ffetch shares a single-use Response between concurrent deduplicated callers.
-        const dedupe = restOptions.dedupe ?? this._fetchClientOptions?.dedupe;
-        return dedupe ? response.clone() : response;
       },
       catch: (err) => this._classifyError(err, fullUrl),
     });
@@ -409,7 +394,7 @@ export class FMServerConnection implements ExecutionContext {
   _makeRequest<T>(
     url: string,
     options?: RequestInit &
-      FFetchOptions & {
+      FFetchRequestOptions & {
         normalizeDatabaseName?: boolean;
         databaseNameNormalizationMode?: DatabaseNameNormalizationMode;
         useEntityIds?: boolean;

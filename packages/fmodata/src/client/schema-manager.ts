@@ -1,7 +1,7 @@
-import type { FFetchOptions } from "@fetchkit/ffetch";
 import { Effect } from "effect";
 import { requestFromService, runLayerOrThrow } from "../effect";
 import type { FMODataLayer, ODataConfig } from "../services";
+import type { FFetchRequestOptions } from "./fetch-options";
 import { createClientRuntime } from "./runtime";
 
 interface GenericField {
@@ -66,7 +66,11 @@ export class SchemaManager {
     this.config = runtime.config;
   }
 
-  createTable(tableName: string, fields: Field[], options?: RequestInit & FFetchOptions): Promise<TableDefinition> {
+  createTable(
+    tableName: string,
+    fields: Field[],
+    options?: RequestInit & FFetchRequestOptions,
+  ): Promise<TableDefinition> {
     const pipeline = Effect.gen({ self: this }, function* () {
       return yield* requestFromService<TableDefinition>(`/${this.config.databaseName}/FileMaker_Tables`, {
         method: "POST",
@@ -81,7 +85,11 @@ export class SchemaManager {
     return runLayerOrThrow(this.layer, pipeline, "fmodata.schema.createTable");
   }
 
-  addFields(tableName: string, fields: Field[], options?: RequestInit & FFetchOptions): Promise<TableDefinition> {
+  addFields(
+    tableName: string,
+    fields: Field[],
+    options?: RequestInit & FFetchRequestOptions,
+  ): Promise<TableDefinition> {
     const pipeline = Effect.gen({ self: this }, function* () {
       return yield* requestFromService<TableDefinition>(`/${this.config.databaseName}/FileMaker_Tables/${tableName}`, {
         method: "PATCH",
@@ -95,7 +103,7 @@ export class SchemaManager {
     return runLayerOrThrow(this.layer, pipeline, "fmodata.schema.addFields");
   }
 
-  async deleteTable(tableName: string, options?: RequestInit & FFetchOptions): Promise<void> {
+  async deleteTable(tableName: string, options?: RequestInit & FFetchRequestOptions): Promise<void> {
     const pipeline = Effect.gen({ self: this }, function* () {
       return yield* requestFromService(`/${this.config.databaseName}/FileMaker_Tables/${tableName}`, {
         method: "DELETE",
@@ -106,7 +114,7 @@ export class SchemaManager {
     await runLayerOrThrow(this.layer, pipeline, "fmodata.schema.deleteTable");
   }
 
-  async deleteField(tableName: string, fieldName: string, options?: RequestInit & FFetchOptions): Promise<void> {
+  async deleteField(tableName: string, fieldName: string, options?: RequestInit & FFetchRequestOptions): Promise<void> {
     const pipeline = Effect.gen({ self: this }, function* () {
       return yield* requestFromService(`/${this.config.databaseName}/FileMaker_Tables/${tableName}/${fieldName}`, {
         method: "DELETE",
@@ -120,7 +128,7 @@ export class SchemaManager {
   createIndex(
     tableName: string,
     fieldName: string,
-    options?: RequestInit & FFetchOptions,
+    options?: RequestInit & FFetchRequestOptions,
   ): Promise<{ indexName: string }> {
     const pipeline = Effect.gen({ self: this }, function* () {
       return yield* requestFromService<{ indexName: string }>(
@@ -136,7 +144,7 @@ export class SchemaManager {
     return runLayerOrThrow(this.layer, pipeline, "fmodata.schema.createIndex");
   }
 
-  async deleteIndex(tableName: string, fieldName: string, options?: RequestInit & FFetchOptions): Promise<void> {
+  async deleteIndex(tableName: string, fieldName: string, options?: RequestInit & FFetchRequestOptions): Promise<void> {
     const pipeline = Effect.gen({ self: this }, function* () {
       return yield* requestFromService(`/${this.config.databaseName}/FileMaker_Indexes/${tableName}/${fieldName}`, {
         method: "DELETE",
