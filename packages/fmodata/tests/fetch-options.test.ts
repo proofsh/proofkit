@@ -1,5 +1,5 @@
 import { CircuitOpenError, TimeoutError } from "@fetchkit/ffetch";
-import { FMServerConnection, fmTableOccurrence, textField } from "@proofkit/fmodata";
+import { FMServerConnection, fmTableOccurrence, SchemaLockedError, textField } from "@proofkit/fmodata";
 import { expect, it, vi } from "vitest";
 
 const contacts = fmTableOccurrence("contacts", { name: textField() });
@@ -67,4 +67,26 @@ it("applies the configured timeout to the handler's request signal", async () =>
   );
   const result = await db.from(contacts).list().execute();
   expect(result.error).toBeInstanceOf(TimeoutError);
+});
+
+it("shares one transport request while letting both callers read the response", async () => {
+  const fetchHandler = vi.fn(async () => Response.json({ value: [{ name: "Ada" }] }));
+  const db = new FMServerConnection({ ...config, fetchClientOptions: { fetchHandler, dedupe: true } }).database(
+    "Test.fmp12",
+  );
+  const results = await Promise.all([db.from(contacts).list().execute(), db.from(contacts).list().execute()]);
+  expect(fetchHandler).toHaveBeenCalledTimes(1);
+  for (const result of results) {
+    expect(result.data).toMatchObject([{ name: "Ada" }]);
+  }
+});
+
+it("preserves FileMaker errors with throwOnHttpError enabled", async () => {
+  const fetchHandler = async () => Response.json({ error: { code: "303", message: "Schema locked" } }, { status: 400 });
+  const db = new FMServerConnection({
+    ...config,
+    fetchClientOptions: { fetchHandler, throwOnHttpError: true },
+  }).database("Test.fmp12");
+  const result = await db.from(contacts).list().execute();
+  expect(result.error).toBeInstanceOf(SchemaLockedError);
 });

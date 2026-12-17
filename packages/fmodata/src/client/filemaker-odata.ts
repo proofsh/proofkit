@@ -304,12 +304,15 @@ export class FMServerConnection implements ExecutionContext {
         const { authorization: _authorization, ...loggableHeaders } = Object.fromEntries(headers.entries());
         logger.debug("Request headers:", loggableHeaders);
 
-        const finalOptions = {
+        const response = await this.fetchClient(fullUrl, {
           ...restOptions,
           headers,
-        };
-
-        return this.fetchClient(fullUrl, finalOptions);
+          // Keep the response body available for FileMaker-specific HTTP errors below.
+          throwOnHttpError: false,
+        });
+        // ffetch shares a single-use Response between concurrent deduplicated callers.
+        const dedupe = restOptions.dedupe ?? this._fetchClientOptions?.dedupe;
+        return dedupe ? response.clone() : response;
       },
       catch: (err) => this._classifyError(err, fullUrl),
     });
