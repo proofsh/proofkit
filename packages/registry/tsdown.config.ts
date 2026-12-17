@@ -8,6 +8,7 @@ export default defineConfig({
   entry: ["lib/index.ts"],
   outDir: "dist/lib",
   format: ["esm"],
+  fixedExtension: false,
   clean: true,
   dts: true,
   sourcemap: true,

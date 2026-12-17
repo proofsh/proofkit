@@ -80,16 +80,16 @@
   "devDependencies": {
     "@standard-schema/spec": "^1.1.0",
     "@tanstack/intent": "^0.0.19",
-    "@tanstack/vite-config": "^0.2.1",
+    "@tanstack/vite-config": "^0.7.1",
     "@types/node": "^22.19.5",
     "fast-xml-parser": "^5.3.3",
     "publint": "^0.3.16",
-    "tsdown": "^0.14.2",
+    "tsdown": "^0.23.10",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
-    "vite": "^6.4.1",
-    "vite-plugin-dts": "^4.5.4",
-    "vitest": "^4.0.17",
+    "vite": "^8.4.4",
+    "vite-plugin-dts": "^5.1.2",
+    "vitest": "^5.1.2",
     "zod": "^4.3.5"
   },
   "engines": {
