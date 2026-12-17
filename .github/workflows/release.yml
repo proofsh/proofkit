@@ -214,11 +214,10 @@ jobs:
 
       - name: Create Release Pull Request or Publish to npm
         id: changesets
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
-          version: pnpm version-packages
-          publish: pnpm release
+          version-script: pnpm version-packages
+          publish-script: pnpm release
         env:
-          GITHUB_TOKEN: ${{ github.token }}
           NPM_CONFIG_PROVENANCE: true
           PROOFKIT_BINARY_TARGETS: bun-linux-x64
