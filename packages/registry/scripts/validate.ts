@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import createJiti from "jiti";
+import { createJiti } from "jiti";
 
 // Run validation before build starts
 console.log("🔍 Validating registry before build...");
@@ -12,7 +12,7 @@ try {
   const validatorPath = path.resolve(__dirname, "../lib/validator.ts");
 
   const jiti = createJiti(__filename, {
-    requireCache: false,
+    moduleCache: false,
   });
   const validatorModule = jiti(validatorPath);
   const { validateRegistry } = validatorModule;

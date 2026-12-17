@@ -41,7 +41,7 @@
     "typescript": "^5.9.3",
     "ultracite": "7.0.8",
     "varlock": "^0.6.4",
-    "vitest": "^4.0.17"
+    "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@11.1.1",
   "engines": {

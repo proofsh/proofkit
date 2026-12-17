@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import createJiti from "jiti";
+import { createJiti } from "jiti";
 import { type TemplateFile, templateMetadataSchema } from "./types.js";
 
 // Regex to match file extension for handlebars replacement (defined at top level for performance)
@@ -105,7 +105,7 @@ export function validateRegistry(): void {
   const __dirname = path.dirname(__filename);
   const templatesPath = path.resolve(__dirname, "../templates");
   const jiti = createJiti(__filename, {
-    requireCache: false,
+    moduleCache: false,
   });
 
   try {

@@ -1,7 +1,7 @@
 import fsSync, { promises as fs } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import createJiti from "jiti";
+import { createJiti } from "jiti";
 import type { RegistryIndex, RegistryItem, TemplateMetadata } from "./types.js";
 
 // Find the templates path relative to this module
@@ -42,7 +42,7 @@ function getTemplateDirs(root: string, prefix = ""): string[] {
 function loadTemplateMeta(templatePath: string, templatesPath: string = defaultTemplatesPath) {
   const jiti = createJiti(__filename, {
     interopDefault: true,
-    requireCache: false,
+    moduleCache: false,
   });
 
   // Try _meta.ts first (source), then _meta.js (compiled)

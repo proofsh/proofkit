@@ -11,7 +11,7 @@ import type {
   LayoutMetadataOptions,
   ListOptions,
   UpdateOptions,
-} from "@proofkit/fmdapi/dist/esm/adapters/core.js";
+} from "@proofkit/fmdapi/adapters/core";
 import { fmFetch } from "./main.js";
 
 export type ExecuteScriptOptions = BaseRequest & {

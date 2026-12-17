@@ -100,14 +100,14 @@
   },
   "devDependencies": {
     "@tanstack/intent": "^0.0.19",
-    "@tanstack/vite-config": "^0.2.1",
+    "@tanstack/vite-config": "^0.7.1",
     "@types/fs-extra": "^11.0.4",
     "@types/semver": "^7.7.1",
-    "concurrently": "^8.2.2",
+    "concurrently": "^10.1.0",
     "nodemon": "^3.1.11",
     "publint": "^0.3.16",
     "typescript": "^5.9.3",
-    "vite": "^6.4.1",
-    "vitest": "^4.0.17"
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
   }
 }

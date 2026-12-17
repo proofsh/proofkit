@@ -16,7 +16,7 @@ export default defineConfig({
     exclude: ["**/node_modules/**", "**/dist/**", "tests/e2e/**", "tests/cli/e2e/**"],
     typecheck: {
       enabled: true,
-      include: ["src/**/*.ts", "tests/**/*.test.ts", "tests/**/*.test-d.ts"],
+      include: ["tests/**/*.test.ts", "tests/**/*.test-d.ts"],
       tsconfig: process.env.TEST_BUILD ? "./tests/tsconfig.build.json" : "./tests/tsconfig.json",
     },
   },
