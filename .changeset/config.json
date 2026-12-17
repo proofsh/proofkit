@@ -8,5 +8,6 @@
   "access": "public",
   "updateInternalDependencies": "patch",
   "ignore": ["@proofkit/docs", "@proofkit/typegen-web"],
-  "privatePackages": { "version": true, "tag": false }
+  "privatePackages": { "version": true, "tag": false },
+  "format": false
 }
