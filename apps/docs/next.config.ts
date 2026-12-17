@@ -9,7 +9,7 @@ const withVarlock = varlockNextConfigPlugin();
 
 const config: NextConfig = {
   reactStrictMode: true,
-  serverExternalPackages: ["typescript", "twoslash", "shiki"],
+  serverExternalPackages: ["typescript", "shiki"],
   transpilePackages: ["@proofkit/fmdapi", "@proofkit/typegen"],
   turbopack: {
     root: path.resolve(__dirname, "../.."),

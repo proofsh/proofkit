@@ -1,11 +1,24 @@
 // import { createReactComponent, iconsList,   } from "@tabler/icons-react"; // Remove this
 
-import { docs } from "fumadocs-mdx:collections/server";
 // biome-ignore lint/performance/noNamespaceImport: suggestion from docs
 import * as TablerIcons from "@tabler/icons-react"; // Add this
 import { loader } from "fumadocs-core/source";
+import { pageSchema } from "fumadocs-core/source/schema";
+import { defineDocs } from "fumadocs-mdx/macro";
 import { icons } from "lucide-react";
 import { createElement } from "react";
+import { z } from "zod";
+
+// Options: https://fumadocs.dev/docs/mdx/macro
+const docs = defineDocs({
+  dir: "content/docs",
+  docs: {
+    async: true,
+    schema: pageSchema.extend({
+      sidebarTitle: z.string().optional(),
+    }),
+  },
+});
 
 // See https://fumadocs.vercel.app/docs/headless/source-api for more info
 export const source = loader({
