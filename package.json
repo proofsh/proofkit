@@ -29,7 +29,7 @@
     "prepare": "husky"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.3.11",
+    "@biomejs/biome": "2.6.11",
     "@changesets/cli": "^2.29.8",
     "@types/node": "^22.19.5",
     "@varlock/1password-plugin": "^0.3.0",
@@ -39,7 +39,7 @@
     "textlint": "^15.5.2",
     "turbo": "^2.8.19",
     "typescript": "^5.9.3",
-    "ultracite": "7.0.8",
+    "ultracite": "8.3.2",
     "varlock": "^0.6.4",
     "vitest": "^5.1.2"
   },

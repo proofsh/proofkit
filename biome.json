@@ -8,7 +8,7 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["!**/stubs", "!**/template", "!**/__snapshots__"]
+    "includes": ["!**/stubs", "!**/template", "!**/__snapshots__", "!**/*.svg"]
   },
   "formatter": {
     "enabled": true,
@@ -20,15 +20,21 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": false,
+      "preset": "none",
       "complexity": {
         "noExcessiveCognitiveComplexity": "off",
+        "noRedundantDefaultExport": "off",
         "noUselessTypeConstraint": "error",
         "useLiteralKeys": "error",
         "useOptionalChain": "error"
       },
       "correctness": {
+        "noUndeclaredDependencies": "off",
         "noUnusedVariables": "warn"
+      },
+      "performance": {
+        "noAwaitInLoops": "off",
+        "noJsxPropsBind": "off"
       },
       "style": {
         "noCommonJs": "error",
@@ -38,7 +44,15 @@
         "useAsConstAssertion": "error",
         "useConsistentArrayType": "error",
         "useConsistentTypeDefinitions": "error",
+        "noExcessiveClassesPerFile": "off",
+        "noIncrementDecrement": "off",
+        "useDestructuring": "off",
+        "useErrorCause": "off",
         "useFilenamingConvention": "off",
+        "useImportsFirst": "off",
+        "useNamedCaptureGroup": "off",
+        "useThisInClassMethods": "off",
+        "useUnicodeRegex": "off",
         "useForOf": "error",
         "useShorthandFunctionType": "error"
       },
@@ -46,8 +60,11 @@
         "noEmptyBlockStatements": "error",
         "noExplicitAny": "error",
         "noExtraNonNullAssertion": "error",
+        "noImportCycles": "off",
         "noMisleadingInstantiator": "error",
         "noNonNullAssertedOptionalChain": "error",
+        "noShadow": "off",
+        "noUnnecessaryConditions": "off",
         "noUnsafeDeclarationMerging": "error",
         "useAdjacentOverloadSignatures": "error",
         "useAwait": "error",
@@ -75,9 +92,42 @@
       "trailingCommas": "none"
     }
   },
+  "html": {
+    "formatter": {
+      "enabled": false
+    },
+    "linter": {
+      "enabled": false
+    }
+  },
+  "markdown": {
+    "formatter": {
+      "enabled": false
+    }
+  },
+  "yaml": {
+    "formatter": {
+      "enabled": false
+    }
+  },
   "overrides": [
     {
-      "includes": ["apps/docs/env.d.ts"],
+      "includes": [
+        "**/*.{test,spec}.{ts,tsx,js,jsx}",
+        "**/tests/**",
+        "**/__tests__/**"
+      ],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noExplicitAny": "off",
+            "noUnusedExpressions": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/docs/env.d.ts", "env.d.ts"],
       "formatter": {
         "enabled": false
       },
