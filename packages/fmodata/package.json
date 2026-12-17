@@ -47,14 +47,12 @@
   "main": "./dist/esm/index.js",
   "types": "./dist/esm/index.d.ts",
   "bin": {
-    "fmodata": "dist/cli/index.js",
-    "intent": "./bin/intent.js"
+    "fmodata": "dist/cli/index.js"
   },
   "files": [
     "src",
     "dist",
     "skills",
-    "bin",
     "!skills/_artifacts"
   ],
   "scripts": {
@@ -88,7 +86,7 @@
   },
   "devDependencies": {
     "@standard-schema/spec": "^1.1.0",
-    "@tanstack/intent": "^0.0.19",
+    "@tanstack/intent": "^0.5.7",
     "@tanstack/vite-config": "^0.7.1",
     "@types/node": "^22.19.5",
     "fast-xml-parser": "^5.3.3",

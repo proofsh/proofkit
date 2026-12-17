@@ -33,7 +33,7 @@ pnpm add @proofkit/fmdapi
 
 Requires [OttoFMS](https://ottofms.com/) installed on the FileMaker Server. No token management needed — the proxy handles sessions.
 
-```ts
+```ts no-check
 import { DataApi, OttoAdapter } from "@proofkit/fmdapi";
 
 const client = DataApi({
@@ -52,7 +52,7 @@ API keys must start with `dk_` (OttoFMS) or `KEY_` (Otto v3). OttoFMS keys use t
 
 Authenticates with username/password. Manages Data API session tokens automatically.
 
-```ts
+```ts no-check
 import { DataApi, FetchAdapter } from "@proofkit/fmdapi";
 
 const client = DataApi({
@@ -90,7 +90,7 @@ Every `DataApi` client is bound to a single layout. All methods operate on that 
 
 **Find records:**
 
-```ts
+```ts no-check
 // Standard find — returns { data: FMRecord[], dataInfo }
 const response = await client.find({
   query: { city: "Portland" },
@@ -250,7 +250,7 @@ await client.containerUpload({
 
 The `schema` option accepts any [Standard Schema](https://standardschema.dev/) compliant validator (Zod, Valibot, ArkType, etc.). When set, every read method validates and transforms each record's `fieldData` (and optionally `portalData`).
 
-```ts
+```ts no-check
 import { z } from "zod/v4";
 import { DataApi, OttoAdapter } from "@proofkit/fmdapi";
 
@@ -280,7 +280,7 @@ If validation fails, the client throws with details about which fields mismatche
 ### CRITICAL: Creating DataApi without an adapter
 
 Wrong:
-```ts
+```ts expect-error=TS2345
 import { DataApi } from "@proofkit/fmdapi";
 
 const client = DataApi({

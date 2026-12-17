@@ -52,9 +52,6 @@
   },
   "main": "./dist/esm/index.js",
   "types": "./dist/esm/index.d.ts",
-  "bin": {
-    "intent": "./bin/intent.js"
-  },
   "files": [
     "src",
     "dist",
@@ -63,7 +60,6 @@
     "utils",
     "stubs",
     "skills",
-    "bin",
     "!skills/_artifacts"
   ],
   "scripts": {
@@ -90,7 +86,7 @@
     "zod": "^4.3.5"
   },
   "devDependencies": {
-    "@tanstack/intent": "^0.0.19",
+    "@tanstack/intent": "^0.5.7",
     "@tanstack/vite-config": "^0.7.1",
     "@types/fs-extra": "^11.0.4",
     "@types/node": "^22.19.5",

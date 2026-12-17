@@ -51,7 +51,7 @@ const usersAll = fmTableOccurrence("users", {
 
 ### Per-query select override
 
-```ts
+```ts no-check
 // Override defaultSelect for a single query — fetch only what you need
 const result = await db.from(users).list()
   .select({ name: users.name, email: users.email })
@@ -69,7 +69,7 @@ const result = await db.from(users).list()
 
 Fewer fields = smaller response = faster queries. Always prefer explicit `select()` when you need a subset of fields.
 
-```ts
+```ts no-check
 // Fetch only 2 fields instead of all schema fields
 const result = await db.from(users).list()
   .select({ name: users.name, email: users.email })
@@ -110,7 +110,7 @@ const allRecords = await db.from(users).list().top(5000).execute();
 
 Combine multiple queries into a single HTTP request. Write operations are transactional.
 
-```ts
+```ts no-check
 const contactsQuery = db.from(contacts).list().top(5);
 const usersQuery = db.from(users).list().top(5);
 
@@ -184,7 +184,7 @@ const result = await db.from(users).list().execute();
 ```
 
 Correct:
-```ts
+```ts no-check
 // Explicitly set top() to fetch more than 1000
 const result = await db.from(users).list().top(5000).execute();
 
@@ -218,7 +218,7 @@ const result = await db.from(users).list()
 ```
 
 Correct:
-```ts
+```ts no-check
 // Pass system columns as second argument to select()
 const result = await db.from(users).list()
   .select(

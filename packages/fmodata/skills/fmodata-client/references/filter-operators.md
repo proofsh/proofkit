@@ -78,7 +78,7 @@ Notes:
 | `desc` | `desc(column)` | `desc(users.age)` |
 
 Used in `.orderBy()`:
-```ts
+```ts no-check
 .orderBy(asc(users.name))
 .orderBy(asc(users.lastName), desc(users.firstName))
 .orderBy(users.name) // defaults to ascending
@@ -88,7 +88,7 @@ Used in `.orderBy()`:
 
 `.where()` also accepts a raw OData filter string for edge cases:
 
-```ts
+```ts no-check
 .where("status eq 'active' and age gt 18")
 ```
 
