@@ -10,7 +10,7 @@ description: >
 metadata:
   type: core
   library: proofkit
-  library_version: "0.2.1"
+  library_version: "0.3.0"
 requires:
   - fmodata-client
 sources:

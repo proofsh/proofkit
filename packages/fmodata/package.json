@@ -1,6 +1,6 @@
 {
   "name": "@proofkit/fmodata",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": false,
   "description": "FileMaker OData API client",
   "keywords": [

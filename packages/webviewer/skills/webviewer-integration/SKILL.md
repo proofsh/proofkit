@@ -8,7 +8,7 @@ description: >
 metadata:
   type: core
   library: proofkit
-  library_version: "3.3.1"
+  library_version: "3.4.0"
 sources:
   - "proofsh/proofkit:packages/webviewer/src/main.ts"
   - "proofsh/proofkit:packages/webviewer/src/adapter.ts"

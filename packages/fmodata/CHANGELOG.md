@@ -1,5 +1,30 @@
 # @proofkit/fmodata
 
+## 0.3.0
+
+### Minor Changes
+
+- 5eff065: Upgrade `@fetchkit/ffetch` to v5 and `commander` to v15.
+  
+  - **Node engines raised to `^22.12.0 || ^24.0.0 || ^26.0.0`** (commander 15 is ESM-only and needs Node 22.12+). On Node 22.0–22.11, upgrade Node.
+  - `fetchClientOptions` keeps accepting the ffetch 4 options: `dedupe`, `dedupeHashFn`, `dedupeTTL`, `dedupeSweepInterval`, `circuit`, and `hooks.onCircuitOpen`/`onCircuitClose`. fmodata translates them into ffetch 5 plugins.
+  - `circuit` keeps ffetch 4 semantics via an fmodata plugin: the 5xx/429 response that trips the circuit is still returned (so e.g. `SchemaLockedError` is reported), later requests fail with `CircuitOpenError`, and a blocked request calls its own `hooks.onCircuitOpen` (falling back to the connection's). Don't swap it for ffetch 5's `circuitPlugin` unless you want that plugin's behavior: it rejects the tripping request with `CircuitOpenError` and drops the FileMaker error. Remaining differences from ffetch 4: circuit hooks are awaited, and `onCircuitClose` now fires when a request succeeds after the circuit was open (ffetch 4 never called it).
+  - New: `fetchClientOptions.plugins` installs any ffetch 5 plugin. `FFetchOptions` is now fmodata's own type (ffetch 5 options plus the legacy ones above); new type exports `FFetchRequestOptions`, `FFetchHooks`, `DedupeHashParams`, `ClientPlugin`.
+  - ffetch 5 behavior changes: native timeouts and aborts are classified as `TimeoutError`/`AbortError`, Node network failures reject with `NetworkError` instead of `RetryLimitError`, retried requests resend their body, and errors thrown in `transformResponse`/`after` hooks now reject the request.
+  
+  Migration: only needed if you import `@fetchkit/ffetch` yourself (use `import { createClient }`, the default export was removed) or match on `RetryLimitError` for network failures (check `NetworkError` too).
+
+### Patch Changes
+
+- 47f7022: Build with Vite 8 / tsdown 0.23. Fix published `.d.ts` imports: typegen and better-auth no longer reference workspace paths (`../../fmdapi/src.js`), webviewer adapter types import `@proofkit/fmdapi/adapters/core` instead of a dist path. Exports unchanged.
+  
+  Compiled JS now targets Vite's `baseline-widely-available` browsers (Chrome 111, Edge 111, Firefox 114, Safari 16.4) instead of ES2020, so output may use native class fields, `??=` and similar syntax. If you ship `@proofkit/fmdapi` or `@proofkit/webviewer` to older browsers or WebViews without transpiling dependencies, configure your bundler to transpile them.
+- 117bcab: Fix count queries against FileMaker Server. `list().count()` now reads the OData 4.01 `@count` shorthand that FileMaker returns with `odata.metadata=none`, as well as `@odata.count`. `count()` no longer sends `Prefer: fmodata.entity-ids` on `/$count` requests, which made FileMaker Server answer 404 "Table '$count' not defined"; entity ids are still used in the URL path and filter.
+- 9cf66b1: Honor configured retries, timeouts, and other client options when using custom fetch handlers.
+- 9cf66b1: Preserve question marks and raw control characters in FileMaker JSON strings while converting bare question marks to null.
+- 9cf66b1: Expose webhook failure counters and typed pending operations, including delivery attempts and error details.
+- 6b103ee: Update intent skills packaging for @tanstack/intent 0.5. Removed the `intent` bin shim (`bin/intent.js`): it imported `@tanstack/intent/intent-library`, which 0.5 removed, so it crashed with `ERR_PACKAGE_PATH_NOT_EXPORTED`. Intent 0.5 discovers skills via the `tanstack-intent` keyword, so no bin is needed. Use `npx @tanstack/intent@latest list` / `install` instead of the package's `intent` bin. Skill code examples now pass `intent validate` type checks.
+
 ## 0.2.1
 
 ### Patch Changes
