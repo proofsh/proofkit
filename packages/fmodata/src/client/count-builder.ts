@@ -113,7 +113,11 @@ export class CountBuilder<
       });
     }
 
-    const pipeline = requestFromService(url, mergedOptions).pipe(
+    // FileMaker Server answers `/$count` with 404 "Table '$count' not defined" when the
+    // request carries `Prefer: fmodata.entity-ids`, even for a table name path. FMTIDs and
+    // FMFIDs in the URL resolve without that preference, and a count body is a bare number,
+    // so build the URL with entity ids but leave the preference off the request.
+    const pipeline = requestFromService(url, { ...mergedOptions, useEntityIds: false }).pipe(
       Effect.flatMap((data) => {
         const parsed = this.parseCountValue(data);
         return parsed instanceof ResponseStructureError ? Effect.fail(parsed) : Effect.succeed(parsed);
