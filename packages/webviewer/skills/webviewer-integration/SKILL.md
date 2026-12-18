@@ -122,7 +122,7 @@ import { WebViewerAdapter } from "@proofkit/webviewer/adapter";
 
 const adapter = new WebViewerAdapter({
   scriptName: "PK_execute_data_api",
-  batch: { windowMs: 16, maxSize: 10 }, // or `false` to opt every request out
+  batch: { windowMs: 16, maxSize: 10 }, // or `false`: requests stay unbatched unless they pass `batch: true`
 });
 
 const client = DataApi({ adapter, layout: "API_Customers" });
@@ -158,11 +158,11 @@ const file = new File([await (await fetch("/signature.png")).blob()], "signature
 try {
   await client.containerUpload({ containerFieldName: "Photo", file, recordId: 3 });
 } catch (error) {
-  if (!(error instanceof ContainerUploadTimeoutError)) {
-    throw error;
+  if (error instanceof ContainerUploadTimeoutError) {
+    // error.outcome is "unknown": FileMaker may still commit the write.
+    // Report it as unknown rather than failed, and refetch the record before retrying.
   }
-  // error.outcome is "unknown": FileMaker may still commit the write.
-  // Refetch the record before reporting failure or retrying.
+  throw error;
 }
 ```
 
