@@ -13,11 +13,20 @@
  * 3. The mock fetch will automatically match the request URL to the stored response
  */
 
-import { eq, isResponseStructureError } from "@proofkit/fmodata";
+import { eq, fmTableOccurrence, isResponseStructureError, textField } from "@proofkit/fmodata";
 import { MockFMServerConnection } from "@proofkit/fmodata/testing";
 import { assert, describe, expect, expectTypeOf, it } from "vitest";
 import { mockResponses } from "./fixtures/responses";
 import { contacts } from "./utils/test-setup";
+
+const entityIdContacts = fmTableOccurrence(
+  "contacts",
+  {
+    id: textField().primaryKey().entityId("FMFID:1"),
+    name: textField().entityId("FMFID:2"),
+  },
+  { entityId: "FMTID:100" },
+);
 
 describe("Mock Fetch Tests", () => {
   describe("List queries", () => {
@@ -120,6 +129,79 @@ describe("Mock Fetch Tests", () => {
       expect(result.error).toBeUndefined();
       expect(result.data).toBe(17);
       expect(mock.spy?.calls.at(-1)?.url).toContain("/contacts/$count");
+    });
+
+    it("should read the @count shorthand from list().count() responses", async () => {
+      const mock = new MockFMServerConnection();
+      mock.addRoute({
+        urlPattern: "/fmdapi_test.fmp12/contacts",
+        // FileMaker Server returns "@count" (OData 4.01 shorthand) with odata.metadata=none
+        response: {
+          "@count": 42,
+          value: [{ PrimaryKey: "1", name: "Alice" }],
+        },
+        status: 200,
+      });
+      const db = mock.database("fmdapi_test.fmp12");
+
+      const result = await db
+        .from(contacts)
+        .list()
+        .select({ contactName: contacts.name, contactId: contacts.PrimaryKey })
+        .top(1)
+        .skip(0)
+        .count()
+        .execute();
+
+      expect(result.error).toBeUndefined();
+      expect(result.data).toEqual({
+        count: 42,
+        records: [{ contactId: "1", contactName: "Alice" }],
+      });
+    });
+
+    it("should read @count from list().count() with entity ids", async () => {
+      const mock = new MockFMServerConnection({ enableSpy: true });
+      mock.addRoute({
+        urlPattern: "/fmdapi_test.fmp12/FMTID:100",
+        response: { "@count": 7, value: [{ "FMFID:1": "1", "FMFID:2": "Alice" }] },
+        status: 200,
+      });
+      const db = mock.database("fmdapi_test.fmp12", { useEntityIds: true });
+
+      const result = await db
+        .from(entityIdContacts)
+        .list()
+        .select({ id: entityIdContacts.id, name: entityIdContacts.name })
+        .top(1)
+        .count()
+        .execute();
+
+      expect(result.error).toBeUndefined();
+      expect(result.data).toEqual({ count: 7, records: [{ id: "1", name: "Alice" }] });
+      expect(mock.spy?.calls.at(-1)?.headers?.prefer).toBe("fmodata.entity-ids");
+    });
+
+    it("should keep entity ids in the URL but omit the entity-ids Prefer header for count()", async () => {
+      const mock = new MockFMServerConnection({ enableSpy: true });
+      mock.addRoute({
+        urlPattern: "/fmdapi_test.fmp12/FMTID:100/$count",
+        response: "5",
+        status: 200,
+        headers: { "content-type": "text/plain" },
+      });
+      const db = mock.database("fmdapi_test.fmp12", { useEntityIds: true });
+
+      const result = await db.from(entityIdContacts).count().where(eq(entityIdContacts.name, "Alice")).execute();
+
+      expect(result.error).toBeUndefined();
+      expect(result.data).toBe(5);
+      const call = mock.spy?.calls.at(-1);
+      expect(call?.url).toContain("/FMTID:100/$count");
+      expect(decodeURIComponent(call?.url ?? "")).toContain("FMFID:2 eq 'Alice'");
+      // FileMaker Server answers /$count with 404 "Table '$count' not defined" when this preference is sent
+      expect(call?.headers?.prefer).toBeUndefined();
+      expect(call?.headers?.accept).not.toBe("text/plain");
     });
 
     it("should error when list().count() response is missing @odata.count", async () => {

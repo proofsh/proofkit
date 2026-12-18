@@ -292,7 +292,9 @@ export async function processQueryResponse<T>(
       };
     }
 
-    const rawCount = response?.["@odata.count"];
+    // OData 4.01 allows the "@count" shorthand when metadata is minimal or none,
+    // and FileMaker Server returns it that way.
+    const rawCount = response?.["@odata.count"] ?? response?.["@count"];
     let parsedCount = Number.NaN;
     if (typeof rawCount === "number") {
       parsedCount = rawCount;
@@ -303,7 +305,7 @@ export async function processQueryResponse<T>(
     if (!Number.isFinite(parsedCount)) {
       return {
         data: undefined,
-        error: new ResponseStructureError("response with valid @odata.count", response),
+        error: new ResponseStructureError("response with valid @odata.count or @count", response),
       };
     }
 
