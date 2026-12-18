@@ -7,7 +7,7 @@ import type { SingleConfig } from "./config-utils";
 // Use credentials: "omit" to prevent browser from sending cookies
 // This avoids 431 errors when user has many cookies from other localhost apps
 export const client = hc<ApiApp>("/", {
-  fetch: (input, init) => fetch(input, { ...init, credentials: "omit" }),
+  fetch: (input: RequestInfo | URL, init?: RequestInit) => fetch(input, { ...init, credentials: "omit" }),
 });
 
 export async function getConfig() {

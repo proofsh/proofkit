@@ -30,6 +30,7 @@ interface ErrorDetails {
     db?: boolean;
     auth?: boolean;
     password?: boolean;
+    clarisIdPassword?: boolean;
   };
   suspectedField?: "server" | "db" | "auth";
 }
@@ -63,6 +64,7 @@ export function LayoutSelector({ configIndex, path }: { configIndex: number; pat
               db?: boolean;
               auth?: boolean;
               password?: boolean;
+              clarisIdPassword?: boolean;
             };
             fmErrorCode?: string;
             suspectedField?: "server" | "db" | "auth";

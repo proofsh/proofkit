@@ -45,13 +45,10 @@ export default defineConfig({
       "/api": {
         target: "http://localhost:3141",
         changeOrigin: true,
-        configure: (proxy, _options) => {
-          proxy.on("error", (err, _req, res) => {
-            // Suppress ECONNREFUSED errors during startup
-            if (err && "code" in err && err.code === "ECONNREFUSED" && res && !res.headersSent) {
-              // Silently handle connection refused - the retry logic will handle it
-            }
-          });
+        configure: (proxy) => {
+          // Having a listener stops Vite logging proxy errors, such as
+          // ECONNREFUSED while the API server starts. The client retries.
+          proxy.on("error", () => undefined);
         },
       },
     },
