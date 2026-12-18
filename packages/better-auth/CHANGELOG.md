@@ -1,5 +1,26 @@
 # @proofkit/better-auth
 
+## 0.5.0
+
+### Minor Changes
+
+- 418fa54: Upgrade chalk to v6 and commander/@commander-js/extra-typings to v15. Adds `engines.node` `^22.12.0 || ^24.0.0 || ^26.0.0` (commander 15 requires Node >=22.12, chalk 6 requires Node >=22); Node 20 is no longer supported.
+
+### Patch Changes
+
+- 47f7022: Build with Vite 8 / tsdown 0.23. Fix published `.d.ts` imports: typegen and better-auth no longer reference workspace paths (`../../fmdapi/src.js`), webviewer adapter types import `@proofkit/fmdapi/adapters/core` instead of a dist path. Exports unchanged.
+  
+  Compiled JS now targets Vite's `baseline-widely-available` browsers (Chrome 111, Edge 111, Firefox 114, Safari 16.4) instead of ES2020, so output may use native class fields, `??=` and similar syntax. If you ship `@proofkit/fmdapi` or `@proofkit/webviewer` to older browsers or WebViews without transpiling dependencies, configure your bundler to transpile them.
+- 6b103ee: Update intent skills packaging for @tanstack/intent 0.5. Removed the `intent` bin shim (`bin/intent.js`): it imported `@tanstack/intent/intent-library`, which 0.5 removed, so it crashed with `ERR_PACKAGE_PATH_NOT_EXPORTED`. Intent 0.5 discovers skills via the `tanstack-intent` keyword, so no bin is needed. Use `npx @tanstack/intent@latest list` / `install` instead of the package's `intent` bin. Skill code examples now pass `intent validate` type checks.
+- Updated dependencies [47f7022]
+- Updated dependencies [117bcab]
+- Updated dependencies [9cf66b1]
+- Updated dependencies [5eff065]
+- Updated dependencies [9cf66b1]
+- Updated dependencies [9cf66b1]
+- Updated dependencies [6b103ee]
+  - @proofkit/fmodata@0.3.0
+
 ## 0.4.4
 
 ### Patch Changes

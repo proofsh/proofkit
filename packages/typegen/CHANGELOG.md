@@ -1,5 +1,30 @@
 # @proofkit/typegen
 
+## 1.2.0
+
+### Minor Changes
+
+- bc9bcef: Upgrade runtime deps: @hono/node-server 2 (fixes GHSA-rmxm-3fg6-px4f), @hono/zod-validator 0.9, @clack/prompts 1, execa 10, open 11, commander 15; hono to latest 4.x. Drop unused type-fest. Now requires Node `^22.12.0 || ^24.0.0 || ^26.0.0` (new `engines` field). No change to CLI flags, programmatic API, `./webui-server` types, or generated output.
+
+### Patch Changes
+
+- 47f7022: Build with Vite 8 / tsdown 0.23. Fix published `.d.ts` imports: typegen and better-auth no longer reference workspace paths (`../../fmdapi/src.js`), webviewer adapter types import `@proofkit/fmdapi/adapters/core` instead of a dist path. Exports unchanged.
+  
+  Compiled JS now targets Vite's `baseline-widely-available` browsers (Chrome 111, Edge 111, Firefox 114, Safari 16.4) instead of ES2020, so output may use native class fields, `??=` and similar syntax. If you ship `@proofkit/fmdapi` or `@proofkit/webviewer` to older browsers or WebViews without transpiling dependencies, configure your bundler to transpile them.
+- 094fb1b: Move build-only tooling (`@tanstack/vite-config`, `vite`) out of runtime `dependencies` so installs no longer pull in `vite-plugin-dts`, `api-extractor`, and an extra copy of TypeScript. `@proofkit/fmdapi` also drops unused `chalk`, `commander`, and `ts-morph` dependencies and moves `dotenv` to dev-only.
+- ac7b022: Fix malformed Tailwind class on xs/sm icon buttons in the typegen web UI so icon sizing applies.
+- d6afebe: Typegen web UI: upgrade bundled UI dependencies (`@tanstack/react-table` 9, `@hookform/resolvers` 7, `lucide-react` 1). No behavior change intended; the data grid's pinned Actions column now uses start/end pinning.
+- Updated dependencies [47f7022]
+- Updated dependencies [117bcab]
+- Updated dependencies [9cf66b1]
+- Updated dependencies [5eff065]
+- Updated dependencies [9cf66b1]
+- Updated dependencies [9cf66b1]
+- Updated dependencies [6b103ee]
+- Updated dependencies [094fb1b]
+  - @proofkit/fmdapi@5.3.0
+  - @proofkit/fmodata@0.3.0
+
 ## 1.1.8
 
 ### Patch Changes

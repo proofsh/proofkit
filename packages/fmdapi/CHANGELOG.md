@@ -1,5 +1,18 @@
 # @proofkit/fmdapi
 
+## 5.3.0
+
+### Minor Changes
+
+- 47f7022: Build with Vite 8 / tsdown 0.23. Fix published `.d.ts` imports: typegen and better-auth no longer reference workspace paths (`../../fmdapi/src.js`), webviewer adapter types import `@proofkit/fmdapi/adapters/core` instead of a dist path. Exports unchanged.
+  
+  Compiled JS now targets Vite's `baseline-widely-available` browsers (Chrome 111, Edge 111, Firefox 114, Safari 16.4) instead of ES2020, so output may use native class fields, `??=` and similar syntax. If you ship `@proofkit/fmdapi` or `@proofkit/webviewer` to older browsers or WebViews without transpiling dependencies, configure your bundler to transpile them.
+
+### Patch Changes
+
+- 6b103ee: Update intent skills packaging for @tanstack/intent 0.5. Removed the `intent` bin shim (`bin/intent.js`): it imported `@tanstack/intent/intent-library`, which 0.5 removed, so it crashed with `ERR_PACKAGE_PATH_NOT_EXPORTED`. Intent 0.5 discovers skills via the `tanstack-intent` keyword, so no bin is needed. Use `npx @tanstack/intent@latest list` / `install` instead of the package's `intent` bin. Skill code examples now pass `intent validate` type checks.
+- 094fb1b: Move build-only tooling (`@tanstack/vite-config`, `vite`) out of runtime `dependencies` so installs no longer pull in `vite-plugin-dts`, `api-extractor`, and an extra copy of TypeScript. `@proofkit/fmdapi` also drops unused `chalk`, `commander`, and `ts-morph` dependencies and moves `dotenv` to dev-only.
+
 ## 5.2.2
 
 ### Patch Changes
